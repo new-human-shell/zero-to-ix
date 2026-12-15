@@ -54,3 +54,4 @@ version	slug	title
 9.3	demand-pages	Read the missing page when execution reaches it
 9.4	shared-text	Give two readers one clean frame
 9.5	private-writes	Let one writer leave the shared page
+10.0	compiler-workbench	Ask what a compiler needs

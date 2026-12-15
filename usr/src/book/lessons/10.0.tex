@@ -1,0 +1,5 @@
+\Boundary{10}{Build the machine on the machine}{Ask what a compiler needs}{II   /   A UNIX THAT BUILDS ITS KERNEL}
+\Body{Try to name the kernel operations hidden inside a command such as \Inline{gcc -c cell.c}. A shell has to run the compiler. The compiler reads source and headers. An assembler writes an object file. A later invocation opens that object and passes it to a linker. One program can finish and free its memory before the next begins.}
+\Body{Our current machine can run a child and keep its pages straight. It still lacks a compiler on the teaching disk. The next step is to bring a real development disk to a kernel that can drive it. We will begin with a program small enough to judge by eye. Write down 167; it will be our first correct result.}
+\Borrow{Section 9.5's shared-page experiment and the attached \Inline{src/0-volume-2/linux-history/notices/INFO-SHEET-0.11} list of development tools.}
+\AtKeys{Run the previous section's two-process test once more. The shared and private frames are the memory mechanism under the next chapter's builds.}
