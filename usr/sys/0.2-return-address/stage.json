@@ -1,0 +1,27 @@
+{
+  "image": "build/os.img",
+  "drive": "floppy",
+  "checks": [
+    {
+      "screen_at": [
+        0,
+        0,
+        "EFGH"
+      ]
+    },
+    {
+      "screen_at": [
+        1,
+        0,
+        "WXYZWXYZ"
+      ]
+    },
+    {
+      "cursor": [
+        2,
+        4
+      ]
+    }
+  ],
+  "id": "0.2"
+}
