@@ -1,0 +1,320 @@
+[
+  {
+    "name": "GPL-2.0-only.txt",
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/cc4fe1ac462bd3ad3c81a07234baf7d9541ee871/text/GPL-2.0-only.txt",
+    "bytes": 17337,
+    "sha256": "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3"
+  },
+  {
+    "name": "LGPL-2.1-only.txt",
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/cc4fe1ac462bd3ad3c81a07234baf7d9541ee871/text/LGPL-2.1-only.txt",
+    "bytes": 26001,
+    "sha256": "5749785c8bdefafcb5d798270ed0a967036fe2ca63dcedade1627565dfef81d2"
+  },
+  {
+    "name": "brotli-libs-1.2.1-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/brotli-libs-1.2.1-r0.apk",
+    "bytes": 429435,
+    "sha256": "62a7e37e43bbfc1f8525a00ad2125fd5897135dc93b849733884cb78ffd8e26c"
+  },
+  {
+    "name": "capstone-5.0.9-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/x86_64/capstone-5.0.9-r0.apk",
+    "bytes": 991925,
+    "sha256": "168f1d03ab87ba63f14bfbef720d5fd3e907efd2b242d167916bc18ad982229b"
+  },
+  {
+    "name": "codex-package-x86_64-unknown-linux-musl.tar.gz",
+    "url": "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-unknown-linux-musl.tar.gz",
+    "bytes": 191809423,
+    "sha256": "385ad23ba6e5c83fecd3dba8e01f03b1aa3f86d183e0828a0e7af8699f0db850"
+  },
+  {
+    "name": "codex.LICENSE",
+    "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.3/LICENSE",
+    "bytes": 10926,
+    "sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc"
+  },
+  {
+    "name": "codex.NOTICE",
+    "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.177.3/NOTICE",
+    "bytes": 242,
+    "sha256": "9d71575ecfd9a843fc1677b0efb08053c6ba9fd686a0de1a6f5382fd3c220915"
+  },
+  {
+    "name": "glib-2.88.4-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/glib-2.88.4-r0.apk",
+    "bytes": 2062256,
+    "sha256": "bde649b4bdef101b8f08e269eb2de0ce03172a3d191cadcfca7aea55e31bc1a2"
+  },
+  {
+    "name": "gmp-6.3.0-r4.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/gmp-6.3.0-r4.apk",
+    "bytes": 220074,
+    "sha256": "85323ef5bce8ff234736dc2d6592ea37aebdc6348a531e27430bdfe38364d256"
+  },
+  {
+    "name": "gnutls-3.8.14-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/gnutls-3.8.14-r0.apk",
+    "bytes": 971430,
+    "sha256": "1dbdcd27b41ec454a533b188fda278763d1dfb579ec0c474d16ebbd6547dc463"
+  },
+  {
+    "name": "ix.tar.gz",
+    "url": "https://codeload.github.com/new-human-shell/ix/tar.gz/8ba3a9f9512482999237db00c6a587cd44b65639",
+    "bytes": 25895,
+    "sha256": "da16d9f01864a074eb00d10b38c32436a3646ed3482077591d0284106f66a387"
+  },
+  {
+    "name": "libaio-0.3.113-r2.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libaio-0.3.113-r2.apk",
+    "bytes": 4345,
+    "sha256": "7553b494e3725e16de6a41be7a6a1608e7b87adfc4236d8cda14ab7bbfe05416"
+  },
+  {
+    "name": "libblkid-2.42.3-r1.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libblkid-2.42.3-r1.apk",
+    "bytes": 98429,
+    "sha256": "2512c2bff496ac2b8561a3c814d21d35ce10cda579b3d410f9f96da93a5aaac1"
+  },
+  {
+    "name": "libbpf-1.7.0-r1.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libbpf-1.7.0-r1.apk",
+    "bytes": 167505,
+    "sha256": "0b28a1d18657a244e493b812a3f7b9bae67166abc96e0e4dceb08bdbe09e511c"
+  },
+  {
+    "name": "libbz2-1.0.8-r6.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libbz2-1.0.8-r6.apk",
+    "bytes": 35467,
+    "sha256": "2737e2b23ed08d4911ee62cd0163b5f4bf0379cacf4dc35b23a00209584c98fd"
+  },
+  {
+    "name": "libdw-0.195-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libdw-0.195-r0.apk",
+    "bytes": 235773,
+    "sha256": "e1cc3b757cf44a38f6b160cb714bf570bc28eca11cd1ba8e8b0b54eab4837ffb"
+  },
+  {
+    "name": "libeconf-0.8.3-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libeconf-0.8.3-r0.apk",
+    "bytes": 26054,
+    "sha256": "2a791c7957961f830cf31b04f35f814a63afcf633badc9052425ff1cf2f64380"
+  },
+  {
+    "name": "libelf-0.195-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libelf-0.195-r0.apk",
+    "bytes": 43475,
+    "sha256": "78c5a1993342ab1bdcdce30639fd0937e8000f6d0d85cea171f573d31decd036"
+  },
+  {
+    "name": "libfdt-1.7.2-r1.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libfdt-1.7.2-r1.apk",
+    "bytes": 18522,
+    "sha256": "50ce67a6c7e783cac5c492ff305cb777b0abc02f4bbe7d3cdc5de2a908ae3ebe"
+  },
+  {
+    "name": "libffi-3.8.3-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libffi-3.8.3-r0.apk",
+    "bytes": 22833,
+    "sha256": "b20cb6ad84888133688e3b90e3bf10dcb11d2264e74465bcda9b728f2ffacbe4"
+  },
+  {
+    "name": "libgcc-15.2.0-r5.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libgcc-15.2.0-r5.apk",
+    "bytes": 80348,
+    "sha256": "393dcd32629f06d7d85409c272d142d0c082772d10b87ef55ee82f47de3be637"
+  },
+  {
+    "name": "libidn2-2.3.8-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libidn2-2.3.8-r0.apk",
+    "bytes": 104623,
+    "sha256": "7d038ac558dde464964b033ce5126dd2eaf84cc414dc15e77c5424a321d0ebee"
+  },
+  {
+    "name": "libintl-1.0-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libintl-1.0-r0.apk",
+    "bytes": 39537,
+    "sha256": "cb03919cba5624b5e8759d04f3b31913b02585355988b914bc31de4746ff5ef6"
+  },
+  {
+    "name": "libjpeg-turbo-3.1.3-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libjpeg-turbo-3.1.3-r0.apk",
+    "bytes": 203552,
+    "sha256": "6299627dd0a9156a7463511e4915a6294dfb592d8b4bdf85e55265adf1b8ea04"
+  },
+  {
+    "name": "libmount-2.42.3-r1.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libmount-2.42.3-r1.apk",
+    "bytes": 134799,
+    "sha256": "e2ae003260f2c1ec13666c6e108d5e8e3d64974b0667166a02432bd3be263a7a"
+  },
+  {
+    "name": "libpng-1.6.59-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libpng-1.6.59-r0.apk",
+    "bytes": 95872,
+    "sha256": "d16aeb0597f2bc43e0583ac9ff779388ec160c3e22568b640122e94ba55be6d7"
+  },
+  {
+    "name": "libsasl-2.1.28-r9.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libsasl-2.1.28-r9.apk",
+    "bytes": 65860,
+    "sha256": "ae838d4be2c0eba0d8cdc4fe5029fcc2cb187ec5814366b9bb954e41b8dcd1d6"
+  },
+  {
+    "name": "libseccomp-2.6.2-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libseccomp-2.6.2-r0.apk",
+    "bytes": 51085,
+    "sha256": "b88b940963e93a47efbb5c2fde0f9f00892f9e00707e68143738784b9f027476"
+  },
+  {
+    "name": "libslirp-4.9.8-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/x86_64/libslirp-4.9.8-r0.apk",
+    "bytes": 62111,
+    "sha256": "9ab00cbdc336914fd9eb6b78655ba8dd6af3c402da23d6a8f4f491c19010a3a5"
+  },
+  {
+    "name": "libstdc++-15.2.0-r5.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libstdc++-15.2.0-r5.apk",
+    "bytes": 961295,
+    "sha256": "14c987b556f5385a5db18376e788c75f37d85321b8dc1920d926ea7daac1d6f6"
+  },
+  {
+    "name": "libtasn1-4.21.0-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libtasn1-4.21.0-r0.apk",
+    "bytes": 33219,
+    "sha256": "407f255c5af989f4e22a5e9404c4558f6fda04f14a4209a2ca1e06c3f2ba476e"
+  },
+  {
+    "name": "libunistring-1.4.2-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/libunistring-1.4.2-r0.apk",
+    "bytes": 743597,
+    "sha256": "3aa6030e603e34d96192742f327c0509f409c6769ce2e7b1463685dede38d714"
+  },
+  {
+    "name": "liburing-2.14-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/liburing-2.14-r0.apk",
+    "bytes": 11509,
+    "sha256": "77b170b74dd0d2da3eef4a60cf75121baf6de3b308f8b3db8808d4e697602772"
+  },
+  {
+    "name": "limine-binary.tar.xz",
+    "url": "https://github.com/Limine-Bootloader/Limine/releases/download/v12.11.3/limine-binary.tar.xz",
+    "bytes": 928860,
+    "sha256": "db529e27919dfac716e59992fedc7930271debc86eb584461ebea59c6ad07b7b"
+  },
+  {
+    "name": "lzo-2.10-r5.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/lzo-2.10-r5.apk",
+    "bytes": 85093,
+    "sha256": "a7705056c24a8f37bd22eb8cc5a1f7713de7cd06d294baaa34ba148cbc0bbd2a"
+  },
+  {
+    "name": "musl-1.2.6-r3.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/musl-1.2.6-r3.apk",
+    "bytes": 415466,
+    "sha256": "e142255d0fa397f14318996bc10378093dcc069dc3dd1b6818c8f28a789c21da"
+  },
+  {
+    "name": "musl-1.2.6.tar.gz",
+    "url": "https://distfiles.alpinelinux.org/distfiles/edge/musl-1.2.6.tar.gz",
+    "bytes": 1082499,
+    "sha256": "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a"
+  },
+  {
+    "name": "musl-fts-1.2.7-r7.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/musl-fts-1.2.7-r7.apk",
+    "bytes": 7579,
+    "sha256": "10563dc485f24f7cd987e0f3c68552e2c6417b61f5c8cb6b39cbf9af46ea09a7"
+  },
+  {
+    "name": "nettle-3.10.2-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/nettle-3.10.2-r0.apk",
+    "bytes": 343067,
+    "sha256": "693c1a99b781cd17149916df30113ccd6bdddac130298c17b1286fd2ae438386"
+  },
+  {
+    "name": "nix-2.36.0-x86_64-linux.tar.xz",
+    "url": "https://releases.nixos.org/nix/nix-2.36.0/nix-2.36.0-x86_64-linux.tar.xz",
+    "bytes": 28522676,
+    "sha256": "c4d1aed088f62aa729823cffa3269e880de6ce6102fecb8909f2821eedb2f2eb"
+  },
+  {
+    "name": "numactl-2.0.19-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/numactl-2.0.19-r0.apk",
+    "bytes": 20036,
+    "sha256": "4a78670a16d9ae7377906e2084be7430197d4b4c24877d65712dd1d4597b59db"
+  },
+  {
+    "name": "p11-kit-0.26.2-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/p11-kit-0.26.2-r0.apk",
+    "bytes": 399735,
+    "sha256": "134d653aeeb4ada32746fbc3e2a7ae4201f584725de9263e4f32503658f3ddd8"
+  },
+  {
+    "name": "pcre2-10.49-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/pcre2-10.49-r0.apk",
+    "bytes": 323099,
+    "sha256": "2919897914820f42a17a8d7d37df310d2dfad1c82ebe5f539cc5c765f916752a"
+  },
+  {
+    "name": "pixman-0.46.4-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/pixman-0.46.4-r0.apk",
+    "bytes": 240294,
+    "sha256": "378550cbe348dda9b0733014375dba87a89f0077c5f3dbeba7dce8dbcdda707e"
+  },
+  {
+    "name": "qemu-11.0.5-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/x86_64/qemu-11.0.5-r0.apk",
+    "bytes": 6835190,
+    "sha256": "1fd6909f2bc6ce6abe1b09d4523c06ad2c108b61c612316af036ff67e83b448e"
+  },
+  {
+    "name": "qemu-system-x86_64-11.0.5-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/x86_64/qemu-system-x86_64-11.0.5-r0.apk",
+    "bytes": 8961640,
+    "sha256": "f6ec68f51bd96e0a078a7109cfa4d5af039c6357896a9afa8e840a286e6a65db"
+  },
+  {
+    "name": "snappy-1.2.2-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/snappy-1.2.2-r0.apk",
+    "bytes": 24065,
+    "sha256": "facf5ac4b8ae5020ac4a3851ebcd9e318a6135b1274f023fc1851fc63a4d79a0"
+  },
+  {
+    "name": "vde2-libs-2.3.3-r7.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/x86_64/vde2-libs-2.3.3-r7.apk",
+    "bytes": 27370,
+    "sha256": "27f862435eaa3dd7951228428bcbf1d3cbe52ceb3a680aca31a4eedba26ba5c3"
+  },
+  {
+    "name": "xen-libs-4.21.3-r1.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/xen-libs-4.21.3-r1.apk",
+    "bytes": 701192,
+    "sha256": "284463f824f3db6b73a59554d2ed5e884bb0fa547f1f04c96062e06187840e70"
+  },
+  {
+    "name": "xp.tar.gz",
+    "url": "https://codeload.github.com/new-human-shell/xp/tar.gz/99fbb6deedf8f4511c68f85643ebcc5a3e41bf6b",
+    "bytes": 33249,
+    "sha256": "4c72d0317d74dc67c1d7a79fa636789fc2fdb3b1ec52b6cec03ed331ab289d4f"
+  },
+  {
+    "name": "xz-libs-5.8.5-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/xz-libs-5.8.5-r0.apk",
+    "bytes": 120375,
+    "sha256": "5cd1ac132a17db86562fa5858331739d54e07186981595dd7e878e25f9f7af2c"
+  },
+  {
+    "name": "zlib-1.4-r0.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/zlib-1.4-r0.apk",
+    "bytes": 56761,
+    "sha256": "7b05bc778b8b25cd880835b40114182bd4d1581717504d0129c810c0a14291cb"
+  },
+  {
+    "name": "zstd-libs-1.6.0-r1.apk",
+    "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/zstd-libs-1.6.0-r1.apk",
+    "bytes": 347838,
+    "sha256": "69243fd7b0633f20fee47ccf566ecfe2802a7a9d18700f10abc54aa8060774ab"
+  }
+]

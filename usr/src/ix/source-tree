@@ -1,0 +1,14 @@
+#!/bin/sh
+# Return a readable upstream tree using the ix Nix port's archive decoder.
+set -eu
+case ${1-} in
+    toybox|linux|musl|tinycc|curl|wpa|git|codex|nix|qemu|xp) ;;
+    cert) printf '%s\n' /usr/src/cert/cacert.pem; exit 0 ;;
+    *) echo "usage: source-tree PORT" >&2; exit 2 ;;
+esac
+dir=/usr/src/$1
+name=$(cat "$dir/archive")
+receipt=$(nix-prefetch-url --unpack --print-path "file://$dir/$name")
+tree=$(printf '%s\n' "$receipt" | tail -n 1)
+test -d "$tree"
+printf '%s\n' "$tree"

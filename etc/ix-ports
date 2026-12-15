@@ -1,0 +1,12 @@
+sys/toybox
+sys/linux
+sys/musl
+sys/tinycc
+sys/cert
+sys/curl
+sys/wpa
+sys/git
+sys/codex
+sys/nix
+sys/qemu
+sys/xp

@@ -1,0 +1,346 @@
+[
+  {
+    "pkgname": "brotli-libs",
+    "pkgver": "1.2.1-r0",
+    "origin": "brotli",
+    "commit": "8313352127992a9d82e2c2024494f6c38a4dffb4",
+    "license": "MIT",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/8313352127992a9d82e2c2024494f6c38a4dffb4/main/brotli"
+  },
+  {
+    "pkgname": "capstone",
+    "pkgver": "5.0.9-r0",
+    "origin": "capstone",
+    "commit": "c9594a68fc477caf63d30d99855239233d7dcbbe",
+    "license": "BSD-3-Clause-Clear",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/c9594a68fc477caf63d30d99855239233d7dcbbe/community/capstone"
+  },
+  {
+    "pkgname": "glib",
+    "pkgver": "2.88.4-r0",
+    "origin": "glib",
+    "commit": "d76eb1f5547d1294ea66305d592337d246c5a62e",
+    "license": "LGPL-2.1-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/d76eb1f5547d1294ea66305d592337d246c5a62e/main/glib"
+  },
+  {
+    "pkgname": "gmp",
+    "pkgver": "6.3.0-r4",
+    "origin": "gmp",
+    "commit": "206e7b39f7884d62a174aba4d33a42454518c1c2",
+    "license": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/206e7b39f7884d62a174aba4d33a42454518c1c2/main/gmp"
+  },
+  {
+    "pkgname": "gnutls",
+    "pkgver": "3.8.14-r0",
+    "origin": "gnutls",
+    "commit": "2ddf7f7a12d7c11b6ced9c174508b9cce9879e32",
+    "license": "LGPL-2.1-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/2ddf7f7a12d7c11b6ced9c174508b9cce9879e32/main/gnutls"
+  },
+  {
+    "pkgname": "libaio",
+    "pkgver": "0.3.113-r2",
+    "origin": "libaio",
+    "commit": "4efcc59469af67dcd537e43b9a410a019803d643",
+    "license": "LGPL-2.1-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/4efcc59469af67dcd537e43b9a410a019803d643/main/libaio"
+  },
+  {
+    "pkgname": "libblkid",
+    "pkgver": "2.42.3-r1",
+    "origin": "util-linux",
+    "commit": "d98c55af59055e6ca60fbe36e171546918709965",
+    "license": "LGPL-2.1-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux"
+  },
+  {
+    "pkgname": "libbpf",
+    "pkgver": "1.7.0-r1",
+    "origin": "libbpf",
+    "commit": "4e52d88ee66dfb8d4fa39818b4dc9c3325bbfe06",
+    "license": "LGPL-2.1-only OR BSD-2-Clause",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/4e52d88ee66dfb8d4fa39818b4dc9c3325bbfe06/main/libbpf"
+  },
+  {
+    "pkgname": "libbz2",
+    "pkgver": "1.0.8-r6",
+    "origin": "bzip2",
+    "commit": "33283848034c9885d984c8e8697c645c57324938",
+    "license": "bzip2-1.0.6",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/33283848034c9885d984c8e8697c645c57324938/main/bzip2"
+  },
+  {
+    "pkgname": "libdw",
+    "pkgver": "0.195-r0",
+    "origin": "elfutils",
+    "commit": "8f13294206888f3dd44ed74a8eb3dd9934499e81",
+    "license": "GPL-3.0-or-later AND ( GPL-2.0-or-later OR LGPL-3.0-or-later )",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/8f13294206888f3dd44ed74a8eb3dd9934499e81/main/elfutils"
+  },
+  {
+    "pkgname": "libeconf",
+    "pkgver": "0.8.3-r0",
+    "origin": "libeconf",
+    "commit": "62db33049768522f381410614d59c7d732f72c3a",
+    "license": "MIT",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/62db33049768522f381410614d59c7d732f72c3a/main/libeconf"
+  },
+  {
+    "pkgname": "libelf",
+    "pkgver": "0.195-r0",
+    "origin": "elfutils",
+    "commit": "8f13294206888f3dd44ed74a8eb3dd9934499e81",
+    "license": "GPL-3.0-or-later AND ( GPL-2.0-or-later OR LGPL-3.0-or-later )",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/8f13294206888f3dd44ed74a8eb3dd9934499e81/main/elfutils"
+  },
+  {
+    "pkgname": "libfdt",
+    "pkgver": "1.7.2-r1",
+    "origin": "dtc",
+    "commit": "d7c24c471a34de95ae5f74bc3c16077a37b6ca59",
+    "license": "GPL-2.0-or-later OR BSD-2-Clause",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/d7c24c471a34de95ae5f74bc3c16077a37b6ca59/main/dtc"
+  },
+  {
+    "pkgname": "libffi",
+    "pkgver": "3.8.3-r0",
+    "origin": "libffi",
+    "commit": "45a0d26f95d0df04a333893536665219275ad52f",
+    "license": "MIT",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/45a0d26f95d0df04a333893536665219275ad52f/main/libffi"
+  },
+  {
+    "pkgname": "libgcc",
+    "pkgver": "15.2.0-r5",
+    "origin": "gcc",
+    "commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae",
+    "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc"
+  },
+  {
+    "pkgname": "libidn2",
+    "pkgver": "2.3.8-r0",
+    "origin": "libidn2",
+    "commit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+    "license": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/8240e09aa2fdd8f9979b2016be082273965aff0c/main/libidn2"
+  },
+  {
+    "pkgname": "libintl",
+    "pkgver": "1.0-r0",
+    "origin": "gettext",
+    "commit": "a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391",
+    "license": "LGPL-2.1-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/a0b12dbf67fb047e79a1b76c6dfe6f2904d0d391/main/gettext"
+  },
+  {
+    "pkgname": "libjpeg-turbo",
+    "pkgver": "3.1.3-r0",
+    "origin": "libjpeg-turbo",
+    "commit": "5fe6bebf850fc964a8525c81548397c39cb6f7cd",
+    "license": "BSD-3-Clause AND IJG AND Zlib",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/5fe6bebf850fc964a8525c81548397c39cb6f7cd/main/libjpeg-turbo"
+  },
+  {
+    "pkgname": "libmount",
+    "pkgver": "2.42.3-r1",
+    "origin": "util-linux",
+    "commit": "d98c55af59055e6ca60fbe36e171546918709965",
+    "license": "LGPL-2.1-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/d98c55af59055e6ca60fbe36e171546918709965/main/util-linux"
+  },
+  {
+    "pkgname": "libpng",
+    "pkgver": "1.6.59-r0",
+    "origin": "libpng",
+    "commit": "8f222b50cd6e31c83f7dd69ab7c00e7471e11d4b",
+    "license": "Libpng",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/8f222b50cd6e31c83f7dd69ab7c00e7471e11d4b/main/libpng"
+  },
+  {
+    "pkgname": "libsasl",
+    "pkgver": "2.1.28-r9",
+    "origin": "cyrus-sasl",
+    "commit": "fac808c0fddf93e8980ec1f55972e6f69b78ba6f",
+    "license": "BSD-3-Clause-Attribution AND BSD-4-Clause",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/fac808c0fddf93e8980ec1f55972e6f69b78ba6f/main/cyrus-sasl"
+  },
+  {
+    "pkgname": "libseccomp",
+    "pkgver": "2.6.2-r0",
+    "origin": "libseccomp",
+    "commit": "a5e691a7a99db6e621b1e45e37021167eca028ed",
+    "license": "LGPL-2.1-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/a5e691a7a99db6e621b1e45e37021167eca028ed/main/libseccomp"
+  },
+  {
+    "pkgname": "libslirp",
+    "pkgver": "4.9.8-r0",
+    "origin": "libslirp",
+    "commit": "7f74ee351d3a01a168d5410d94211a479ea298ed",
+    "license": "BSD-3-Clause",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/7f74ee351d3a01a168d5410d94211a479ea298ed/community/libslirp"
+  },
+  {
+    "pkgname": "libstdc++",
+    "pkgver": "15.2.0-r5",
+    "origin": "gcc",
+    "commit": "423a8ad043d07f2c7546c8ec3e2b0384cda360ae",
+    "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/423a8ad043d07f2c7546c8ec3e2b0384cda360ae/main/gcc"
+  },
+  {
+    "pkgname": "libtasn1",
+    "pkgver": "4.21.0-r0",
+    "origin": "libtasn1",
+    "commit": "771f180774aa0d9d3783d7f4eb9e3788c615658b",
+    "license": "LGPL-2.1-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/771f180774aa0d9d3783d7f4eb9e3788c615658b/main/libtasn1"
+  },
+  {
+    "pkgname": "libunistring",
+    "pkgver": "1.4.2-r0",
+    "origin": "libunistring",
+    "commit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+    "license": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c/main/libunistring"
+  },
+  {
+    "pkgname": "liburing",
+    "pkgver": "2.14-r0",
+    "origin": "liburing",
+    "commit": "b2acc93a60ed96de5b6e3043c505744957cc7d00",
+    "license": "LGPL-2.1-or-later OR MIT",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/b2acc93a60ed96de5b6e3043c505744957cc7d00/main/liburing"
+  },
+  {
+    "pkgname": "lzo",
+    "pkgver": "2.10-r5",
+    "origin": "lzo",
+    "commit": "03fe9a0a61940d07592e897e7a5983e2c7d91fff",
+    "license": "GPL-2.0-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/03fe9a0a61940d07592e897e7a5983e2c7d91fff/main/lzo"
+  },
+  {
+    "pkgname": "musl",
+    "pkgver": "1.2.6-r3",
+    "origin": "musl",
+    "commit": "8f79d39391b46d6dbf1800fb68b8212a21d5ee2e",
+    "license": "MIT",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/8f79d39391b46d6dbf1800fb68b8212a21d5ee2e/main/musl"
+  },
+  {
+    "pkgname": "musl-fts",
+    "pkgver": "1.2.7-r7",
+    "origin": "musl-fts",
+    "commit": "4e8cdf57b4b8e4d2ce691447ea0dc2fcf7c4e281",
+    "license": "BSD-3-Clause",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/4e8cdf57b4b8e4d2ce691447ea0dc2fcf7c4e281/main/musl-fts"
+  },
+  {
+    "pkgname": "nettle",
+    "pkgver": "3.10.2-r0",
+    "origin": "nettle",
+    "commit": "bf898e6d067c1c0ecc0f5ff39c79fc893399acd8",
+    "license": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/bf898e6d067c1c0ecc0f5ff39c79fc893399acd8/main/nettle"
+  },
+  {
+    "pkgname": "numactl",
+    "pkgver": "2.0.19-r0",
+    "origin": "numactl",
+    "commit": "ac972e48bfad3673dd72e92890f04ffd879215be",
+    "license": "LGPL-2.1-only",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/ac972e48bfad3673dd72e92890f04ffd879215be/main/numactl"
+  },
+  {
+    "pkgname": "p11-kit",
+    "pkgver": "0.26.2-r0",
+    "origin": "p11-kit",
+    "commit": "922ca1ffc9cc326f7d95b093b365e31da5cba1a9",
+    "license": "BSD-3-Clause",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/922ca1ffc9cc326f7d95b093b365e31da5cba1a9/main/p11-kit"
+  },
+  {
+    "pkgname": "pcre2",
+    "pkgver": "10.49-r0",
+    "origin": "pcre2",
+    "commit": "3d497cbb3217749c4fb85f90f3b6f7908b0c1f95",
+    "license": "BSD-3-Clause",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/3d497cbb3217749c4fb85f90f3b6f7908b0c1f95/main/pcre2"
+  },
+  {
+    "pkgname": "pixman",
+    "pkgver": "0.46.4-r0",
+    "origin": "pixman",
+    "commit": "9337ac809a431f004386ea3e279e3d55f770e7d3",
+    "license": "MIT",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/9337ac809a431f004386ea3e279e3d55f770e7d3/main/pixman"
+  },
+  {
+    "pkgname": "qemu",
+    "pkgver": "11.0.5-r0",
+    "origin": "qemu",
+    "commit": "3614ae84de5c96cee8470cc11640ee1b208c1bf1",
+    "license": "GPL-2.0-only AND LGPL-2.1-only",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/3614ae84de5c96cee8470cc11640ee1b208c1bf1/community/qemu"
+  },
+  {
+    "pkgname": "qemu-system-x86_64",
+    "pkgver": "11.0.5-r0",
+    "origin": "qemu",
+    "commit": "3614ae84de5c96cee8470cc11640ee1b208c1bf1",
+    "license": "GPL-2.0-only AND LGPL-2.1-only",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/3614ae84de5c96cee8470cc11640ee1b208c1bf1/community/qemu"
+  },
+  {
+    "pkgname": "snappy",
+    "pkgver": "1.2.2-r0",
+    "origin": "snappy",
+    "commit": "80871bcad6fe1a49274344d6c8ab140ce1bab014",
+    "license": "BSD-3-Clause",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/80871bcad6fe1a49274344d6c8ab140ce1bab014/main/snappy"
+  },
+  {
+    "pkgname": "vde2-libs",
+    "pkgver": "2.3.3-r7",
+    "origin": "vde2",
+    "commit": "85f4170a8cef6ad5b209fbac5449971784fc9811",
+    "license": "GPL",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/85f4170a8cef6ad5b209fbac5449971784fc9811/community/vde2"
+  },
+  {
+    "pkgname": "xen-libs",
+    "pkgver": "4.21.3-r1",
+    "origin": "xen",
+    "commit": "870911ace4ca77e634801960c9558c35c1a0d5d4",
+    "license": "GPL-2.0-only",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/870911ace4ca77e634801960c9558c35c1a0d5d4/main/xen"
+  },
+  {
+    "pkgname": "xz-libs",
+    "pkgver": "5.8.5-r0",
+    "origin": "xz",
+    "commit": "5504df8c8b316d71b6c1aa4eae2d6f9665326536",
+    "license": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/5504df8c8b316d71b6c1aa4eae2d6f9665326536/main/xz"
+  },
+  {
+    "pkgname": "zlib",
+    "pkgver": "1.4-r0",
+    "origin": "zlib",
+    "commit": "bdf501c870a92a05c097857401f69c48c4810384",
+    "license": "Zlib",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/bdf501c870a92a05c097857401f69c48c4810384/main/zlib"
+  },
+  {
+    "pkgname": "zstd-libs",
+    "pkgver": "1.6.0-r1",
+    "origin": "zstd",
+    "commit": "8875de0237da8c118a74218f07ab60adf722e419",
+    "license": "BSD-3-Clause OR GPL-2.0-or-later",
+    "aports_recipe": "https://gitlab.alpinelinux.org/alpine/aports/-/tree/8875de0237da8c118a74218f07ab60adf722e419/main/zstd"
+  }
+]

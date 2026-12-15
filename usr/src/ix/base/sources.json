@@ -1,0 +1,67 @@
+{
+  "toybox": {
+    "filename": "box.tgz",
+    "url": "https://codeload.github.com/new-human-shell/box/tar.gz/dbe13569f12a2b7a54f56ab0df06fc084cb78679",
+    "sha256": "a59f584998938c43194c2f0adf6e92ca6793cf3e7ce08d0328ea98cc1046c7f5"
+  },
+  "musl": {
+    "filename": "musl.tgz",
+    "url": "https://distfiles.alpinelinux.org/distfiles/edge/musl-1.2.6.tar.gz",
+    "sha256": "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a"
+  },
+  "cert": {
+    "filename": "cert.pem",
+    "url": "https://curl.se/ca/cacert-2026-11-05.pem",
+    "sha256": "427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285"
+  },
+  "curl": {
+    "filename": "curl.txz",
+    "url": "https://curl.se/download/curl-8.24.0.tar.xz",
+    "sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174"
+  },
+  "wpa": {
+    "filename": "wpa.tgz",
+    "url": "https://w1.fi/releases/wpa_supplicant-2.12.2.tar.gz",
+    "sha256": "69355cba5418b1beefbb0ab1dee8516ad863b19abab942b22535b6cd113012c5"
+  },
+  "git": {
+    "filename": "git.txz",
+    "url": "https://www.kernel.org/pub/software/scm/git/git-2.54.0.tar.xz",
+    "sha256": "f689162364c10de79ef89aa8dbf48731eb057e34edbbd20aca510ce0154681a3"
+  },
+  "libre": {
+    "filename": "libre.tgz",
+    "url": "https://cdn.openbsd.org/pub/OpenBSD/LibreSSL/libressl-4.4.1.tar.gz",
+    "sha256": "290cdf1b53c086255dc302f118b98602a444e9ae6d11e9bfdd8c9b1b60aa3a22"
+  },
+  "zlib": {
+    "filename": "zlib.tgz",
+    "url": "https://zlib.net/fossils/zlib-1.3.2.tar.gz",
+    "sha256": "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
+  },
+  "nl": {
+    "filename": "nl.tar.zst",
+    "url": "https://downloads.openwrt.org/sources/libnl-tiny-2025.03.19~c0df580a.tar.zst",
+    "sha256": "1064a27824d99a93cbf8dbc808caf2cb277f1825b378ec6076d2ecfb8866a81f"
+  },
+  "make": {
+    "filename": "make.tgz",
+    "url": "https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz",
+    "sha256": "dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3"
+  },
+  "nl-license": {
+    "filename": "nl-license.txt",
+    "url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt",
+    "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95"
+  },
+  "tinycc": {
+    "filename": "tcc.tgz",
+    "url": "https://codeload.github.com/TinyCC/tinycc/tar.gz/6b8bc7fc03fc49d4bbf85bf675b17a3eba4ff634",
+    "sha256": "0ab627ecd62b8e9a036f8d7b5d48a61c5bec305e99576beed08897290357a122"
+  },
+  "ix": {
+    "filename": "ix.tgz",
+    "url": "https://codeload.github.com/new-human-shell/ix/tar.gz/8ba3a9f9512482999237db00c6a587cd44b65639",
+    "sha256": "da16d9f01864a074eb00d10b38c32436a3646ed3482077591d0284106f66a387"
+  }
+}

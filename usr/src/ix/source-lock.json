@@ -1,0 +1,98 @@
+{
+  "toybox": {
+    "version": "dbe1356",
+    "file": "box.tar.gz",
+    "url": "https://codeload.github.com/new-human-shell/box/tar.gz/dbe13569f12a2b7a54f56ab0df06fc084cb78679",
+    "sha256": "a59f584998938c43194c2f0adf6e92ca6793cf3e7ce08d0328ea98cc1046c7f5",
+    "origin": "https://codeload.github.com/new-human-shell/box/tar.gz/dbe13569f12a2b7a54f56ab0df06fc084cb78679",
+    "proof": "toys/posix/cat.c"
+  },
+  "musl": {
+    "version": "1.2.6",
+    "file": "musl.tar.gz",
+    "url": "https://distfiles.alpinelinux.org/distfiles/edge/musl-1.2.6.tar.gz",
+    "sha256": "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a",
+    "origin": "https://distfiles.alpinelinux.org/distfiles/edge/musl-1.2.6.tar.gz",
+    "proof": "src/stdio/puts.c"
+  },
+  "tinycc": {
+    "version": "6b8bc7f",
+    "file": "tinycc.tar.gz",
+    "url": "https://codeload.github.com/TinyCC/tinycc/tar.gz/6b8bc7fc03fc49d4bbf85bf675b17a3eba4ff634",
+    "sha256": "0ab627ecd62b8e9a036f8d7b5d48a61c5bec305e99576beed08897290357a122",
+    "origin": "https://codeload.github.com/TinyCC/tinycc/tar.gz/6b8bc7fc03fc49d4bbf85bf675b17a3eba4ff634",
+    "proof": "tcc.c"
+  },
+  "cert": {
+    "version": "2026-11-05",
+    "file": "cacert.pem",
+    "url": "https://curl.se/ca/cacert-2026-11-05.pem",
+    "sha256": "427c064216761a1e72a8b30f0d954d08cb6e4435a82091fb865afd20c8497285",
+    "origin": "https://curl.se/ca/cacert-2026-11-05.pem",
+    "proof": ""
+  },
+  "curl": {
+    "version": "8.24.0",
+    "file": "curl.tar.xz",
+    "url": "https://curl.se/download/curl-8.24.0.tar.xz",
+    "sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174",
+    "origin": "https://curl.se/download/curl-8.24.0.tar.xz",
+    "proof": "src/tool_main.c"
+  },
+  "wpa": {
+    "version": "2.12.2",
+    "file": "wpa_supplicant.tar.gz",
+    "url": "https://w1.fi/releases/wpa_supplicant-2.12.2.tar.gz",
+    "sha256": "69355cba5418b1beefbb0ab1dee8516ad863b19abab942b22535b6cd113012c5",
+    "origin": "https://w1.fi/releases/wpa_supplicant-2.12.2.tar.gz",
+    "proof": "wpa_supplicant/main.c"
+  },
+  "git": {
+    "version": "2.54.0",
+    "file": "git.tar.xz",
+    "url": "https://www.kernel.org/pub/software/scm/git/git-2.54.0.tar.xz",
+    "sha256": "f689162364c10de79ef89aa8dbf48731eb057e34edbbd20aca510ce0154681a3",
+    "origin": "https://www.kernel.org/pub/software/scm/git/git-2.54.0.tar.xz",
+    "proof": "git.c"
+  },
+  "codex": {
+    "version": "0.177.3",
+    "file": "codex-0.177.3.tar.gz",
+    "url": "https://codeload.github.com/openai/codex/tar.gz/refs/tags/rust-v0.177.3",
+    "sha256": "dbdb81e2aedd59ed9e0fdcef95455e7a678eab42126622d42b7014291a590678",
+    "origin": "https://github.com/openai/codex/tree/rust-v0.177.3",
+    "proof": "codex-rs/Cargo.toml"
+  },
+  "qemu": {
+    "version": "11.0.5",
+    "file": "qemu-11.0.5.tar.gz",
+    "url": "https://codeload.github.com/qemu/qemu/tar.gz/refs/tags/v11.0.5",
+    "sha256": "42f53cb3199214c886cc6324f6a1909719c5550a2e2bae91da4d1bb8509ebbe2",
+    "origin": "https://github.com/qemu/qemu/tree/v11.0.5",
+    "proof": "system/vl.c"
+  },
+  "nix": {
+    "version": "2.36.0",
+    "file": "nix-2.36.0.tar.gz",
+    "url": "https://codeload.github.com/NixOS/nix/tar.gz/refs/tags/2.36.0",
+    "sha256": "9e1efb11f65046ea2b02d2a57c07369e354ac619938d638051fff083fcdc5be3",
+    "origin": "https://github.com/NixOS/nix/tree/2.36.0",
+    "proof": "src/nix/main.cc"
+  },
+  "xp": {
+    "version": "99fbb6d",
+    "file": "xp.tar.gz",
+    "url": "https://codeload.github.com/new-human-shell/xp/tar.gz/99fbb6deedf8f4511c68f85643ebcc5a3e41bf6b",
+    "sha256": "4c72d0317d74dc67c1d7a79fa636789fc2fdb3b1ec52b6cec03ed331ab289d4f",
+    "origin": "https://github.com/new-human-shell/xp/commit/99fbb6deedf8f4511c68f85643ebcc5a3e41bf6b",
+    "proof": "bin/xp-minimal"
+  },
+  "linux": {
+    "version": "7.3.8",
+    "file": "linux-7.3.8.tar.xz",
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.8.tar.xz",
+    "sha256": "92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec",
+    "origin": "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.8.tar.xz",
+    "proof": "init/main.c"
+  }
+}

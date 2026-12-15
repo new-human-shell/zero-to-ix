@@ -1,0 +1,43 @@
+#!/bin/sh
+set -eu
+url=$(awk -v port="$1" '$1 == port {print $2; exit}' "$IX/logos")
+case $url in https://*|http://*|file://*) ;; *) echo "$1 needs a URL in logos" >&2; exit 1;; esac
+
+if [ -f src/url ] && [ "$(cat src/url)" = "$url" ]; then
+    [ "$2" = update ] || exit 0
+    if [ -d src/tree/.git ]; then
+        git -C src/tree pull --ff-only
+        rm -rf src/root
+        exit
+    fi
+fi
+
+echo "get $1"
+if [ "$2" = get ] && [ -f seed/url ] && [ "$(cat seed/url)" = "$url" ]; then
+    rm -rf src
+    cp -R seed src
+    exit
+fi
+mkdir -p src
+tmp=$(mktemp -d src/.get.XXXXXX)
+trap 'rm -rf "$tmp"' EXIT
+tree=$tmp/tree
+if GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "$url" HEAD >/dev/null 2>&1; then
+    git clone -q --depth 1 "$url" "$tree"
+else
+    curl -fsSL --retry 2 "$url" -o "$tmp/file"
+    mkdir "$tree"
+    if tar tf "$tmp/file" >/dev/null 2>&1; then
+        tar xf "$tmp/file" -C "$tree"
+    elif unzip -tq "$tmp/file" >/dev/null 2>&1; then
+        unzip -q "$tmp/file" -d "$tree"
+    else
+        mv "$tmp/file" "$tree/.download"
+    fi
+    set -- "$tree"/*
+    if [ "$#" = 1 ] && [ -d "$1" ]; then tree=$1; fi
+fi
+
+rm -rf src/*
+mv "$tree" src/tree
+printf '%s\n' "$url" > src/url
