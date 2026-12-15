@@ -33,3 +33,4 @@ version	slug	title
 6.3	write	Lend the console to a caller
 6.4	schedule	Use a tick to change who runs
 6.5	fork	Make one instruction return twice
+6.6	copy-on-write	Postpone the copy until the first write

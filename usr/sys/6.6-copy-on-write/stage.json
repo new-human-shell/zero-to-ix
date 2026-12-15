@@ -1,0 +1,34 @@
+{
+  "id": "6.6",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_contains": "copied one shared page"
+    },
+    {
+      "memory": [
+        "0x31010",
+        "4433221102000000"
+      ]
+    },
+    {
+      "memory": [
+        "0x33010",
+        "4533221100000000"
+      ]
+    },
+    {
+      "memory": [
+        "0x22001",
+        "000300"
+      ]
+    },
+    {
+      "memory": [
+        "0x23001",
+        "000300"
+      ]
+    }
+  ]
+}

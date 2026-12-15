@@ -1,0 +1,7 @@
+\Step{6.6}{Postpone the copy until the first write}
+\Body{Fork copied both pages even if the child would only read them. Keep a mapping in each task but point both mappings at the same physical frames and clear the writable bit. A write by user code now arrives as a protection fault. The handler can copy just the affected page to the writer's frame, repair its entry and retry.}
+\Body{Run exactly the parent and child experiment from the previous section. Its visible results should survive the new implementation. Then examine a page that neither process modified. Its two page-table entries still name the same physical frame. Looking at both a changed page and an unchanged one lets us test the saving as well as the result.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/mm/memory.c}, copy\_\allowbreak{}page\_\allowbreak{}tables(), un\_\allowbreak{}wp\_\allowbreak{}page() and do\_\allowbreak{}wp\_\allowbreak{}page().}
+\Credit{The checkpoint implementation. \Inline{kernel/pages.c}, 39–42.}
+\Lines[C]{6.6-copy-on-write}{kernel/pages.c}{39}{42}
+\AtKeys{Watch for copied one shared page. The monitor checks that the untouched program page still has matching frame addresses.}
