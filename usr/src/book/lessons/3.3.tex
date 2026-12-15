@@ -1,0 +1,8 @@
+\Step{3.3}{Make an interrupt produce a letter}
+\Body{One keyboard already works by polling. Another version of the kernel already knows when an interrupt arrives. Put the two together. Locate the call to terminal\_\allowbreak{}handle\_\allowbreak{}keyboard\_\allowbreak{}input inside the assembly handler. This is the reason a driver can change its scheduling without rewriting the alphabet or the cursor rules.}
+\Body{On entry, save the registers belonging to the interrupted code. Let C handle the byte. Then acknowledge the request by sending the end-of-interrupt command to the master PIC. Restore the registers and return with IRET so the foreground has its instruction pointer and flags again. Omitting the acknowledgment may let the first key look correct while later ones disappear. Try more than one event.}
+\Body{Repeat the exact sequence from the polling lesson. The startup diagnostics put the first typed row one line farther down. The relation between the keystrokes stays the same. We have changed how the byte gets the CPU’s attention while preserving what the person at the keyboard experiences.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at 4e38d3e, pmode.asm and keyboard.c: use the terminal’s existing decoder from the interrupt handler and acknowledge IRQ1.}
+\Credit{Jason Wilkes, jwnix 4e38d3e. \Inline{pmode.asm}, 188–195.}
+\Lines[A]{3.3-irq-echo}{pmode.asm}{188}{195}
+\AtKeys{Type ab, Enter, c. Check that ab appears on row four and c on row five at column zero.}

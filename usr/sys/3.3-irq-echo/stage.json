@@ -1,0 +1,49 @@
+{
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_at": [
+        3,
+        0,
+        "Successfully linked with C!"
+      ]
+    },
+    {
+      "type": "ab"
+    },
+    {
+      "screen_at": [
+        4,
+        0,
+        "ab"
+      ]
+    },
+    {
+      "cursor": [
+        4,
+        2
+      ]
+    },
+    {
+      "key": "ret"
+    },
+    {
+      "cursor": [
+        5,
+        0
+      ]
+    },
+    {
+      "key": "c"
+    },
+    {
+      "screen_at": [
+        5,
+        0,
+        "c"
+      ]
+    }
+  ],
+  "id": "3.3"
+}
