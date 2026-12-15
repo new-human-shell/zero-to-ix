@@ -1,0 +1,7 @@
+\Step{8.3}{Cut a command loop out of the kernel}
+\Body{Print a prompt and read one completed line from descriptor zero. Compare the bytes with the names of two commands. For cat, open the sample file and use the read/write loop already tested. For probe, fork and let the child call exec. The parent waits before printing the next prompt, so the child's output lands in a predictable place.}
+\Body{Try issuing the commands in the opposite order and repeat one of them. The kernel entry point is no longer a script with a fixed ending. You can choose what happens next without rebuilding it. The shell still fits in an assembly file that starts with the kernel. The next step is to make the shell itself an executable on disk.}
+\Borrow{First Edition Unix, \Inline{src/unix-v1/sh.s}; attached \Inline{src/unix/unix-in-c/sh.c}'s child command loop.}
+\Credit{The checkpoint implementation. \Inline{user/init.asm}, 9–14.}
+\Lines[C]{8.3-prompt}{user/init.asm}{9}{14}
+\AtKeys{At j\$ type cat, then probe, then cat again. The prompt returns after each command.}
