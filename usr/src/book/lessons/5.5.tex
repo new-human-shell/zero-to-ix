@@ -1,0 +1,7 @@
+\Step{5.5}{Reserve an address for somebody else}
+\Body{Our kernel can now arrange for one address to name another. Use a new directory entry to reserve two pages starting at virtual address 0x400000. The page directory and its table must both allow user access. Keep the previous low kernel mappings outside that grant. The first new page will hold a program and the second will give its stack somewhere to grow.}
+\Body{Have the kernel write the four letters of user through the new window. Inspect the chosen physical frame. Nobody has entered user mode yet. That makes a failed test unambiguous: look at the table entry, its permissions and its frame address before trying to debug a change of privilege.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/mm/memory.c}, put\_\allowbreak{}page() and its user-accessible table entries.}
+\Credit{The checkpoint implementation. \Inline{kernel/user.c}, 5–7.}
+\Lines[C]{5.5-user-window}{kernel/user.c}{5}{7}
+\AtKeys{Inspect the test's memory observation at 0x30000. Its four bytes spell user.}
