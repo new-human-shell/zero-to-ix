@@ -1,0 +1,8 @@
+\Step{3.2}{Give a keypress an interrupt gate}
+\Body{In protected mode an interrupt descriptor occupies eight bytes. It names a code selector, describes the kind of gate and splits the handler address across fields. The keyboard uses IRQ1. After remapping the master interrupt controller so its first request becomes vector 0x20, IRQ1 arrives at 0x21. The gate at that index must be ready before STI allows delivery.}
+\Body{For this experiment Jason parks the foreground in a loop. Instead of translating the key, the handler prints a fixed sentence. When you press and release a, the keyboard sends a make event and a break event. Seeing the sentence twice tells you that the handler returned and the controller delivered another request.}
+\Body{Keep two kinds of enable separate in your head. The mask on the interrupt controller selects which devices may reach the CPU. The interrupt-enable flag on the CPU controls whether external requests are accepted. The test reads that flag and also sends a real QEMU key event; checking the flag alone could miss a miswired gate.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at fe4ac29, pmode.asm: put a 32-bit interrupt gate at vector 0x21 and unmask keyboard interrupts. The teaching port corrects the NASM port-write macro’s argument numbers.}
+\Credit{Jason Wilkes, jwnix fe4ac29. \Inline{pmode.asm}, 145–149.}
+\Lines[A]{3.2-keyboard-gate}{pmode.asm}{145}{149}
+\AtKeys{Press and release a. The handler’s diagnostic appears on two consecutive lines, one for each event.}

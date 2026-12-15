@@ -1,0 +1,38 @@
+{
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_at": [
+        2,
+        0,
+        "Protected mode software interrupts are working!"
+      ]
+    },
+    {
+      "register": [
+        "efl",
+        "0x200",
+        "0x200"
+      ]
+    },
+    {
+      "key": "a"
+    },
+    {
+      "screen_at": [
+        4,
+        0,
+        "Keyboard interrupt handler 1 called"
+      ]
+    },
+    {
+      "screen_at": [
+        5,
+        0,
+        "Keyboard interrupt handler 1 called"
+      ]
+    }
+  ],
+  "id": "3.2"
+}

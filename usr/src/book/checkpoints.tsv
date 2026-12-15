@@ -13,3 +13,4 @@ version	slug	title
 2.4	terminal-in-c	Let C own one character cell
 3.0	output-only	Give the reader a place to type
 3.1	poll-keyboard	Ask the controller until it answers
+3.2	keyboard-gate	Give a keypress an interrupt gate
