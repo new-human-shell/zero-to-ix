@@ -52,3 +52,4 @@ version	slug	title
 9.1	same-disk	Change the floppy and keep the reader
 9.2	eager-pages	Catch the loader doing work too soon
 9.3	demand-pages	Read the missing page when execution reaches it
+9.4	shared-text	Give two readers one clean frame

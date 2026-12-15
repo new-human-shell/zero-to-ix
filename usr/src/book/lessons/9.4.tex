@@ -1,0 +1,8 @@
+\Step{9.4}{Give two readers one clean frame}
+\Body{Execute the same file twice. Each process gets its own instruction pointer and stack. Both want the same bytes at the entry point. What would change for them if those bytes came from one physical page?}
+\Body{On a file-backed fault, search for another task holding the same executable inode. Check the other translation. The page must be present and clean. Copy its frame number into the newcomer's page table, take write permission away from both mappings and add a reference to the frame. Later, when one process exits, that count keeps the other process's memory alive.}
+\Body{Our first program waits with its third page mapped, then launches another instance. Watch both address spaces during the second wait. The linear addresses are different. The test walks both page tables and compares their physical frame numbers. The comparison and the cleared write bits establish exactly what the pair now share.}
+\Borrow{Linux 0.11, \Inline{mm/memory.c} try\_\allowbreak{}to\_\allowbreak{}share and share\_\allowbreak{}page; attached \Inline{src/0-volume-2} at ad61830 transplants these routines before the full release crossing.}
+\Credit{Linus Torvalds, try\_\allowbreak{}to\_\allowbreak{}share in the early Linux memory manager. \Inline{linux/mm/memory.c}, 302–305.}
+\Lines[B]{9.4-shared-text}{linux/mm/memory.c}{302}{305}
+\AtKeys{Run \Inline{/bin/pages}, press Enter, then type \Inline{t} and Enter at the second stop. Read \Inline{second exec waiting}. Press Enter to release the child.}
