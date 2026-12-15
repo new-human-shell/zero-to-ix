@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+PATH=/usr/local/bin:/bin:/usr/bin
+export PATH
+cd /usr/src/lab
+for product in cell.o show.o show; do
+        if test -f "$product"; then rm "$product"; fi
+done
+echo '#define COLUMNS 80' > width.h
+make show > first.log
+./show
+sleep 2
+echo '#define COLUMNS 40' > width.h
+make show > second.log
+grep 'cell.c' second.log > /dev/null
+if grep 'show.c' second.log > /dev/null; then exit 1; fi
+./show > actual
+echo 'row two, column seven = 87' > expected
+cmp actual expected
+cat actual
+echo 'lab5 ok'

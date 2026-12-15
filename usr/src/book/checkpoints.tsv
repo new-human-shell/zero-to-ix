@@ -56,3 +56,4 @@ version	slug	title
 9.5	private-writes	Let one writer leave the shared page
 10.0	compiler-workbench	Ask what a compiler needs
 10.1	native-compiler	Build and link a library at the guest prompt
+10.2	dependencies	Tell make which object depends on a header
