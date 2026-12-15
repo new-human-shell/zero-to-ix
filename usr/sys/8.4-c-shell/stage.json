@@ -1,0 +1,39 @@
+{
+  "id": "8.4",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_at": [
+        1,
+        0,
+        "j$ "
+      ]
+    },
+    {
+      "type": "sh\n"
+    },
+    {
+      "screen_contains": "ix$"
+    },
+    {
+      "type": "cat\n"
+    },
+    {
+      "screen_contains": "hello from the Minix disk"
+    },
+    {
+      "type": "probe\n"
+    },
+    {
+      "screen_contains": "same bytes, new kernel"
+    },
+    {
+      "screen_contains": "child exited 0"
+    }
+  ],
+  "qemu_args": [
+    "-drive",
+    "file=build/root.img,if=ide,index=1,format=raw"
+  ]
+}

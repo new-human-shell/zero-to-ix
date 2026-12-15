@@ -46,3 +46,4 @@ version	slug	title
 8.1	wait	Deliver the child's last word
 8.2	exec	Replace the program inside one process
 8.3	prompt	Cut a command loop out of the kernel
+8.4	c-shell	Compile the prompt as an ordinary program

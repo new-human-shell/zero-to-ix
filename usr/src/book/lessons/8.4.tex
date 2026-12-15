@@ -1,0 +1,7 @@
+\Step{8.4}{Compile the prompt as an ordinary program}
+\Body{Move the command loop into a small C program and place the executable at \Inline{/bin/sh}. At the j\$ prompt, enter sh. The assembly program calls exec and the C shell's ix\$ prompt appears in the same process. Try the existing probe. The new shell can still make a child and wait while that child runs a disk executable.}
+\Body{To make these files useful on another kernel, give the user program an address space that starts at zero. Link its text there. User code and data selectors translate its offsets to the actual window; kernel system calls translate user pointers themselves before dereferencing them. Preserve the user's data selectors across interrupts. This section combines those mechanical changes so the same C binary can run unchanged on the early Linux machine ahead.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/kernel/fork.c} copy\_\allowbreak{}mem() and \Inline{fs/exec.c}; First Edition Unix \Inline{src/unix-v1/sh.s}; V7 \Inline{usr/src/cmd/cat.c}.}
+\Credit{The checkpoint implementation. \Inline{rootfs/user/sh.c}, 16–21.}
+\Lines[C]{8.4-c-shell}{rootfs/user/sh.c}{16}{21}
+\AtKeys{Type sh at j\$, then cat and probe at ix\$. Check that the probe exits and you can issue another command.}
