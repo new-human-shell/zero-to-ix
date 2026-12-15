@@ -1,0 +1,8 @@
+\Step{3.1}{Ask the controller until it answers}
+\Body{Type a, then b. Read \Inline{keyboard.c} while considering how much machinery hides behind those two characters. Port 0x64 supplies status. The low bit reports that the output buffer contains a byte for the CPU. Only then does the kernel read port 0x60. A scan code identifies a key event. A table and the modifier state turn that into a character.}
+\Body{The main function calls the terminal input handler in a loop. The visible response is quick because the processor can keep asking as long as it needs to. The price is equally clear: every moment spent waiting for the next key is a moment inside that polling loop. The guest has no second program to run yet.}
+\Body{Now hit Enter. The desired behavior has two parts. The row increases and the column returns to zero. Typing c makes both conditions observable: it must land beneath a rather than beneath the old cursor after b. This is the first round trip in the book in which the reader supplies the data.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at 44b3ae8, kmain.c, keyboard.c and terminal.c: poll the PS/2 status port, translate scan codes and echo input.}
+\Credit{Jason Wilkes, jwnix 44b3ae8. \Inline{kmain.c}, 11–19.}
+\Lines[A]{3.1-poll-keyboard}{kmain.c}{11}{19}
+\AtKeys{Type ab, Enter, c. You should find ab together on row three, c at column zero on row four and the cursor one cell to its right.}
