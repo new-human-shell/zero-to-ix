@@ -1,0 +1,7 @@
+\Step{6.1}{Return to a program for the first time}
+\Body{An interrupt return can restore a less privileged execution context. Prepare a return frame with the new stack selector and pointer, flags, user code selector and first instruction address. Load the task-state register so the processor knows which kernel stack to use on the way back. Arrange the saved user selectors consistently with the new page permissions.}
+\Body{The tiny program reads CS and records it in its own memory. QEMU can see the two low privilege bits of the selector even if the program has no way to print. In this checkpoint the selector is 0x1b. Its low two bits are three. That is our first observation made by instructions running as a user.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/include/asm/system.h}, move\_\allowbreak{}to\_\allowbreak{}user\_\allowbreak{}mode(); \Inline{kernel/sched.c}'s TSS setup.}
+\Credit{The checkpoint implementation. \Inline{user/init.asm}, 3–5.}
+\Lines[C]{6.1-ring-three}{user/init.asm}{3}{5}
+\AtKeys{Run the test and compare the stored selector with QEMU's live CS. Both say 0x1b.}
