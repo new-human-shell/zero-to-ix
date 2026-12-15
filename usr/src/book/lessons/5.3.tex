@@ -1,0 +1,7 @@
+\Step{5.3}{Write a letter through a second address}
+\Body{Keep the direct VGA address. Now replace entry 1022 in the low page table with the physical page containing the same display. Which virtual address selects that entry? Multiply 1022 by 4096. The result is 0x3fe000. Reload CR3 so an older cached translation cannot hide the change.}
+\Body{Store the word 0x0e56 at that high address. The low byte is the letter V and the next byte is its attribute. The physical display and the original mapping should show the same cell. We have changed the meaning of an address while leaving the device and the instruction for storing a word intact.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/mm/memory.c}, put\_\allowbreak{}page(); jwnix's original top-left VGA demonstration.}
+\Credit{The checkpoint implementation. \Inline{kernel/pages.c}, 24–26.}
+\Lines[C]{5.3-alias}{kernel/pages.c}{24}{26}
+\AtKeys{Look for V at the top left. The test independently reads 56 0e from physical address 0xb8000.}

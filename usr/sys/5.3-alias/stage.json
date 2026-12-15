@@ -1,0 +1,30 @@
+{
+  "id": "5.3",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_contains": "same screen, paging on"
+    },
+    {
+      "screen_at": [
+        0,
+        0,
+        "V"
+      ]
+    },
+    {
+      "memory": [
+        "0xb8000",
+        "560e"
+      ]
+    },
+    {
+      "register": [
+        "cr0",
+        "0x80000000",
+        "0x80000000"
+      ]
+    }
+  ]
+}
