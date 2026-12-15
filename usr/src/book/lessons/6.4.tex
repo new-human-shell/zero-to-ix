@@ -1,0 +1,7 @@
+\Step{6.4}{Use a tick to change who runs}
+\Body{Give two execution contexts the same initial program and distinct physical frames. A task record needs a place to save the interrupted register frame. When a timer arrives from user mode, save the outgoing frame, choose the other runnable task, restore its saved frame and select its memory mappings. The interrupt return now resumes the chosen task.}
+\Body{Both programs use the same virtual location to record their pid. A single screen message could come from either. The test reads two different physical locations and checks for different pids there. This demonstrates that the goal was larger than sharing processor time. Each program also has its own view of memory.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/kernel/sched.c}, do\_\allowbreak{}timer() and schedule(); First Edition Unix, \Inline{src/unix-v1/u4.s} clock.}
+\Credit{The checkpoint implementation. \Inline{kernel/task.c}, 22–25.}
+\Lines[C]{6.4-schedule}{kernel/task.c}{22}{25}
+\AtKeys{The test finds pid 1 and pid 2 in different physical frames, and both have recorded the completion of write.}

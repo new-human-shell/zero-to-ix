@@ -31,3 +31,4 @@ version	slug	title
 6.1	ring-three	Return to a program for the first time
 6.2	system-call	Ask the kernel for one number
 6.3	write	Lend the console to a caller
+6.4	schedule	Use a tick to change who runs
