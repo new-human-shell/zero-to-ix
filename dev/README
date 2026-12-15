@@ -1,0 +1,1 @@
+In the running guest, /dev contains kernel devices. An ordinary source checkout cannot contain privileged device nodes. At 12.1 the filesystems and device nodes are created in the guest at boot. See the device numbers and boot recipes under usr/sys.
