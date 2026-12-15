@@ -1,0 +1,56 @@
+{
+  "drive": "floppy",
+  "ram_mb": 8,
+  "qemu_args": [
+    "-drive",
+    "file=build/root.img,format=raw,if=none,id=rootdisk",
+    "-device",
+    "ide-hd,drive=rootdisk,bus=ide.0,unit=0,cyls=32,heads=16,secs=63"
+  ],
+  "checks": [
+    {
+      "screen_contains": "ix$"
+    },
+    {
+      "type": "/bin/pages\n"
+    },
+    {
+      "screen_contains": "first page waiting"
+    },
+    {
+      "pte": [
+        "0x10000000",
+        1,
+        1
+      ]
+    },
+    {
+      "pte": [
+        "0x10002000",
+        1,
+        1
+      ]
+    },
+    {
+      "key": "ret"
+    },
+    {
+      "screen_contains": "third page waiting"
+    },
+    {
+      "pte": [
+        "0x10002000",
+        1,
+        1
+      ]
+    },
+    {
+      "key": "ret"
+    },
+    {
+      "screen_contains": "child exited 0"
+    }
+  ],
+  "id": "9.2",
+  "image": "build/kernel/os.img"
+}

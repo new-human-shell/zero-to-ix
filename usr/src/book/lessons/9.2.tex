@@ -1,0 +1,8 @@
+\Step{9.2}{Catch the loader doing work too soon}
+\Body{Put two short pieces of code eight kilobytes apart in one file. The first piece prints a message and waits for Enter. The second piece prints a different message. Put a question to the machine before touching the keyboard: does the second piece already occupy physical memory?}
+\Body{The lab installs the new executable on a copy of our familiar Minix disk. Its 0.10 kernel takes the BIOS drive parameters from setup. This release crossing gives us the same file-based experiment on a later kernel with a stable memory layout. The assembler pads the gap between the two pieces so an accidental fall through the first page cannot explain our result.}
+\Body{When the first message appears, the test reads the present bit in the guest's page tables for linear addresses \Inline{0x10000000} and \Inline{0x10002000}. Both bits are one. Find \Inline{read_area} inside \Inline{do_execve}. The caller hands it the sum of the text and initialized data lengths. The kernel has already paid for the second page before our program takes its first step toward it.}
+\Borrow{Linux 0.10, \Inline{fs/exec.c}, read\_\allowbreak{}area; attached \Inline{src/0-volume-2} at 3723d85, \Inline{rootfs/user/pages.asm}. Compare Linux 0.01 \Inline{fs/exec.c} for the earlier eager read.}
+\Credit{Linus Torvalds, Linux 0.10 eager executable read. \Inline{linux/fs/exec.c}, 420–423.}
+\Lines[B]{9.2-eager-pages}{linux/fs/exec.c}{420}{423}
+\AtKeys{Type \Inline{/bin/pages}. Observe \Inline{first page waiting}. Press Enter for \Inline{third page waiting}, and Enter again for the child status. Run \Inline{make test} to inspect the translations during the pauses.}
