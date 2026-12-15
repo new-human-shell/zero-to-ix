@@ -38,3 +38,4 @@ version	slug	title
 7.1	line	Return one edited line
 7.2	disk	Read sector zero of the other drive
 7.3	superblock	Ask the disk which format it speaks
+7.4	names	Follow a name to its contents

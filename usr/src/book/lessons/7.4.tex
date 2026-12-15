@@ -1,0 +1,7 @@
+\Step{7.4}{Follow a name to its contents}
+\Body{An inode identifies bytes, but the word hello lives in a directory. Start at the root inode, numbered one. Scan the root directory a fixed-size entry at a time. Each entry holds a short name and an inode number. On a matching component, fetch that inode and continue from it. The next slash means repeat the same operation in the directory just found.}
+\Body{Read the data zones of the inode for /hello and send the resulting bytes to the terminal. Keep a scratch block for disk I/O and a separate copy of the inode. Otherwise the next block read could overwrite the very map you are using. This reader handles direct zones, which is enough for the small files placed on this disk.}
+\Borrow{First Edition Unix, \Inline{src/unix-v1/u2.s} namei and u5.s iget; Linux 0.01, \Inline{src/linux-0.01/fs/namei.c}; V7 \Inline{usr/sys/sys/nami.c}.}
+\Credit{The checkpoint implementation. \Inline{kernel/minix.c}, 73–78.}
+\Lines[C]{7.4-names}{kernel/minix.c}{73}{78}
+\AtKeys{Look for hello from the Minix disk after mount. Its bytes are data in the second drive's filesystem.}
