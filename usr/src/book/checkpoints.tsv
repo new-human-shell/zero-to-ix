@@ -49,3 +49,4 @@ version	slug	title
 8.4	c-shell	Compile the prompt as an ordinary program
 8.5	manual	Ask the system how to use itself
 9.0	take-the-disk	Take the disk with us
+9.1	same-disk	Change the floppy and keep the reader

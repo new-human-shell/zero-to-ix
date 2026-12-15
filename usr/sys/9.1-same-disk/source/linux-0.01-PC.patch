@@ -1,0 +1,229 @@
+--- a/fs/bitmap.c
++++ b/fs/bitmap.c
+@@ -11,12 +11,12 @@
+ 	::"a" (0),"c" (BLOCK_SIZE/4),"D" ((long) (addr)):"cx","di")
+ 
+ #define set_bit(nr,addr) ({\
+-register int res __asm__("ax"); \
++int res; \
+ __asm__("btsl %2,%3\n\tsetb %%al":"=a" (res):"0" (0),"r" (nr),"m" (*(addr))); \
+ res;})
+ 
+ #define clear_bit(nr,addr) ({\
+-register int res __asm__("ax"); \
++int res; \
+ __asm__("btrl %2,%3\n\tsetnb %%al":"=a" (res):"0" (0),"r" (nr),"m" (*(addr))); \
+ res;})
+ 
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -52,7 +52,7 @@
+  */
+ static int match(int len,const char * name,struct dir_entry * de)
+ {
+-	register int same __asm__("ax");
++	int same;
+ 
+ 	if (!de || !de->inode || len > NAME_LEN)
+ 		return 0;
+--- a/fs/super.c
++++ b/fs/super.c
+@@ -7,7 +7,7 @@
+ 
+ /* set_bit uses setb, as gas doesn't recognize setc */
+ #define set_bit(bitnr,addr) ({ \
+-register int __res __asm__("ax"); \
++int __res; \
+ __asm__("bt %2,%3;setb %%al":"=a" (__res):"a" (0),"r" (bitnr),"m" (*(addr))); \
+ __res; })
+ 
+--- a/include/linux/config.h
++++ b/include/linux/config.h
+@@ -26,7 +26,7 @@
+ 
+ /* Root device at bootup. */
+ #if	defined(LINUS_HD)
+-#define ROOT_DEV 0x306
++#define ROOT_DEV 0x301
+ #elif	defined(LASU_HD)
+ #define ROOT_DEV 0x302
+ #else
+@@ -45,7 +45,7 @@
+ #if	defined(LASU_HD)
+ #define HD_TYPE { 7,35,915,65536,920,0 }
+ #elif	defined(LINUS_HD)
+-#define HD_TYPE { 5,17,980,300,980,0 },{ 5,17,980,300,980,0 }
++#define HD_TYPE { 16,63,32,0,32,8 }
+ #else
+ #error "must define a hard-disk type"
+ #endif
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -31,7 +31,7 @@
+ extern void sched_init(void);
+ extern void schedule(void);
+ extern void trap_init(void);
+-extern void panic(const char * str);
++extern volatile void panic(const char * str);
+ extern int tty_write(unsigned minor,char * buf,int count);
+ 
+ typedef int (*fn_ptr)();
+--- a/include/string.h
++++ b/include/string.h
+@@ -87,7 +87,7 @@
+ 
+ extern inline int strcmp(const char * cs,const char * ct)
+ {
+-register int __res __asm__("ax");
++register int __res;
+ __asm__("cld\n"
+ 	"1:\tlodsb\n\t"
+ 	"scasb\n\t"
+@@ -106,7 +106,7 @@
+ 
+ extern inline int strncmp(const char * cs,const char * ct,int count)
+ {
+-register int __res __asm__("ax");
++register int __res;
+ __asm__("cld\n"
+ 	"1:\tdecl %3\n\t"
+ 	"js 2f\n\t"
+@@ -127,7 +127,7 @@
+ 
+ extern inline char * strchr(const char * s,char c)
+ {
+-register char * __res __asm__("ax");
++register char * __res;
+ __asm__("cld\n\t"
+ 	"movb %%al,%%ah\n"
+ 	"1:\tlodsb\n\t"
+@@ -144,7 +144,7 @@
+ 
+ extern inline char * strrchr(const char * s,char c)
+ {
+-register char * __res __asm__("dx");
++register char * __res;
+ __asm__("cld\n\t"
+ 	"movb %%al,%%ah\n"
+ 	"1:\tlodsb\n\t"
+@@ -160,7 +160,7 @@
+ 
+ extern inline int strspn(const char * cs, const char * ct)
+ {
+-register char * __res __asm__("si");
++register char * __res;
+ __asm__("cld\n\t"
+ 	"movl %4,%%edi\n\t"
+ 	"repne\n\t"
+@@ -184,7 +184,7 @@
+ 
+ extern inline int strcspn(const char * cs, const char * ct)
+ {
+-register char * __res __asm__("si");
++register char * __res;
+ __asm__("cld\n\t"
+ 	"movl %4,%%edi\n\t"
+ 	"repne\n\t"
+@@ -208,7 +208,7 @@
+ 
+ extern inline char * strpbrk(const char * cs,const char * ct)
+ {
+-register char * __res __asm__("si");
++register char * __res;
+ __asm__("cld\n\t"
+ 	"movl %4,%%edi\n\t"
+ 	"repne\n\t"
+@@ -235,7 +235,7 @@
+ 
+ extern inline char * strstr(const char * cs,const char * ct)
+ {
+-register char * __res __asm__("ax");
++register char * __res;
+ __asm__("cld\n\t" \
+ 	"movl %4,%%edi\n\t"
+ 	"repne\n\t"
+@@ -262,7 +262,7 @@
+ 
+ extern inline int strlen(const char * s)
+ {
+-register int __res __asm__("cx");
++register int __res;
+ __asm__("cld\n\t"
+ 	"repne\n\t"
+ 	"scasb\n\t"
+@@ -276,7 +276,7 @@
+ 
+ extern inline char * strtok(char * s,const char * ct)
+ {
+-register char * __res __asm__("si");
++register char * __res;
+ __asm__("testl %1,%1\n\t"
+ 	"jne 1f\n\t"
+ 	"testl %0,%0\n\t"
+@@ -362,7 +362,7 @@
+ 
+ extern inline int memcmp(const void * cs,const void * ct,int count)
+ {
+-register int __res __asm__("ax");
++register int __res;
+ __asm__("cld\n\t"
+ 	"repe\n\t"
+ 	"cmpsb\n\t"
+@@ -378,7 +378,7 @@
+ 
+ extern inline void * memchr(const void * cs,char c,int count)
+ {
+-register void * __res __asm__("di");
++register void * __res;
+ if (!count)
+ 	return NULL;
+ __asm__("cld\n\t"
+--- a/kernel/hd.c
++++ b/kernel/hd.c
+@@ -178,10 +178,11 @@
+ 		unsigned int head,unsigned int cyl,unsigned int cmd,
+ 		void (*intr_addr)(void))
+ {
+-	register int port asm("dx");
++	int port;
+ 
+ 	if (drive>1 || head>15)
+ 		panic("Trying to write bad sector");
++	outb_p(0xA0|(drive<<4)|head,HD_CURRENT);
+ 	if (!controller_ready())
+ 		panic("HD controller not ready");
+ 	do_hd = intr_addr;
+@@ -327,6 +328,7 @@
+ static void add_request(struct hd_request * req)
+ {
+ 	struct hd_request * tmp;
++	unsigned long flags;
+ 
+ 	if (req->nsector != 2)
+ 		panic("nsector!=2 not implemented");
+@@ -337,6 +339,8 @@
+  * This is not too high a price to pay for the ability of not
+  * disabling interrupts.
+  */
++	/* Publish the queue and start the first command as a single IRQ-safe change. */
++	__asm__ volatile ("pushfl; popl %0; cli" : "=r" (flags) : : "memory");
+ 	sorting=1;
+ 	if (!(tmp=this_request))
+ 		this_request=req;
+@@ -363,6 +367,7 @@
+  */
+ 	if (!do_hd)
+ 		do_request();
++	__asm__ volatile ("pushl %0; popfl" : : "r" (flags) : "memory");
+ }
+ 
+ void rw_abs_hd(int rw,unsigned int nr,unsigned int sec,unsigned int head,
+@@ -407,7 +412,7 @@
+ 		hd[i*5].nr_sects = hd_info[i].head*
+ 				hd_info[i].sect*hd_info[i].cyl;
+ 	}
+-	set_trap_gate(0x2E,&hd_interrupt);
++	set_intr_gate(0x2E,&hd_interrupt);
+ 	outb_p(inb_p(0x21)&0xfb,0x21);
+ 	outb(inb_p(0xA1)&0xbf,0xA1);
+ }

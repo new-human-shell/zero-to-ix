@@ -1,0 +1,38 @@
+{
+  "drive": "floppy",
+  "ram_mb": 8,
+  "qemu_args": [
+    "-drive",
+    "file=build/root.img,format=raw,if=none,id=rootdisk",
+    "-device",
+    "ide-hd,drive=rootdisk,bus=ide.0,unit=0,cyls=32,heads=16,secs=63"
+  ],
+  "checks": [
+    {
+      "screen_contains": "ix$"
+    },
+    {
+      "type": "probe\n"
+    },
+    {
+      "screen_contains": "same bytes, new kernel"
+    },
+    {
+      "screen_contains": "child exited 0"
+    },
+    {
+      "type": "man cat\n"
+    },
+    {
+      "screen_contains": "CAT(1)"
+    },
+    {
+      "type": "cat\n"
+    },
+    {
+      "screen_contains": "hello from the Minix disk"
+    }
+  ],
+  "id": "9.1",
+  "image": "build/kernel/os.img"
+}
