@@ -1,0 +1,26 @@
+{
+  "id": "7.7",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_contains": "inherited: from"
+    },
+    {
+      "memory": [
+        "0x30800",
+        "68656c6c6f"
+      ]
+    },
+    {
+      "memory": [
+        "0x32800",
+        "2066726f6d"
+      ]
+    }
+  ],
+  "qemu_args": [
+    "-drive",
+    "file=build/root.img,if=ide,index=1,format=raw"
+  ]
+}
