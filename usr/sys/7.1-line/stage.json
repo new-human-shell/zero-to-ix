@@ -1,0 +1,22 @@
+{
+  "id": "7.1",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_contains": "type a line"
+    },
+    {
+      "type": "abc\n"
+    },
+    {
+      "screen_contains": "reader got: abc"
+    },
+    {
+      "type": "xy\n"
+    },
+    {
+      "screen_contains": "reader got: xy"
+    }
+  ]
+}
