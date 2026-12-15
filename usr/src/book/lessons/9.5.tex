@@ -1,0 +1,8 @@
+\Step{9.5}{Let one writer leave the shared page}
+\Body{What happens if one reader writes? Its page-table entry is present and read-only, so the processor traps before the store takes effect. Enter \Inline{un_wp_page}. When another mapping still needs the frame, allocate a fresh page, decrement the old reference count, point the writer at the new frame and copy the old contents. Return to the same store instruction.}
+\Body{Keep the parent alive while the child changes one byte. The harness first sees two read-only entries for the same frame. After the store it finds two different frames. In the writer's entry the hardware has raised the dirty bit. The parent checks the original byte directly and reports its own observation.}
+\Body{The previous kernel already had a mechanism for breaking write protection. This section puts it under a new experiment. It also exercises an important rule for the next reader: a frame that has acquired private changes can no longer stand for the file's untouched contents.}
+\Borrow{Linux 0.11, \Inline{mm/memory.c} un\_\allowbreak{}wp\_\allowbreak{}page and try\_\allowbreak{}to\_\allowbreak{}share (dirty and present bits); attached \Inline{src/0-volume-2} at 7368338 supplies the two-reader write probe.}
+\Credit{Linus Torvalds, Linux 0.11 private-copy sequence in the staged memory manager. \Inline{linux/mm/memory.c}, 206–210.}
+\Lines[B]{9.5-private-writes}{linux/mm/memory.c}{206}{210}
+\AtKeys{Start \Inline{/bin/pages}. Give it Enter, then \Inline{t} and Enter, then \Inline{w} and Enter. Expect \Inline{private byte written}. Press Enter for \Inline{parent byte intact}.}
