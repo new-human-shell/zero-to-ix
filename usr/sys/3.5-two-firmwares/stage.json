@@ -1,0 +1,75 @@
+{
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_at": [
+        3,
+        0,
+        "Successfully linked with C!"
+      ]
+    },
+    {
+      "screen_at": [
+        7,
+        0,
+        "Number of columns (text mode): 0x0050"
+      ]
+    },
+    {
+      "register": [
+        "cr0",
+        "0x80000001",
+        "1"
+      ]
+    },
+    {
+      "cursor": [
+        11,
+        0
+      ]
+    },
+    {
+      "key": "a"
+    },
+    {
+      "screen_at": [
+        11,
+        0,
+        "a"
+      ]
+    },
+    {
+      "cursor": [
+        11,
+        1
+      ]
+    },
+    {
+      "key": "ret"
+    },
+    {
+      "cursor": [
+        12,
+        0
+      ]
+    },
+    {
+      "key": "b"
+    },
+    {
+      "screen_at": [
+        12,
+        0,
+        "b"
+      ]
+    },
+    {
+      "cursor": [
+        12,
+        1
+      ]
+    }
+  ],
+  "id": "3.5"
+}
