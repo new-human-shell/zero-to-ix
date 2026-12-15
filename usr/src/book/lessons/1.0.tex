@@ -1,0 +1,8 @@
+\Boundary{1}{Read a second stage}{Count the bytes you already own}{I   /   JWNIX}
+\Body{Boot the last machine again. This is the opening checkpoint of the disk chapter. It has exactly the same boot sector as 0.2. This time look at the file from the firmware’s end. NASM can place a label as far from the start of a file as you like. A BIOS that loads one sector has made a much smaller promise.}
+\Body{Read the final padding expression in the assembly. The dollar sign is the current assembly position, and the double dollar sign is the start of the section. Their difference is the byte count so far. Subtract it from 510 to leave the last word for the signature. Add too much code and the assembler can tell you immediately that the result would require negative padding.}
+\Body{Now imagine putting a second file after the signature. On disk the two files would be neighbors. In RAM, only the first would be present. The next section supplies the missing operation.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at c70e2a0, jasonwnix.asm: make the exception and cursor demonstration fit inside the sector the BIOS loads.}
+\Credit{Jason Wilkes, jwnix c70e2a0. \Inline{jasonwnix.asm}, 170–175.}
+\Lines[A]{1.0-one-sector}{jasonwnix.asm}{170}{175}
+\AtKeys{In this snapshot run \Inline{make image}, then \Inline{wc -c build/boot.bin}. It reports 512. Boot it and compare its display with 0.2.}

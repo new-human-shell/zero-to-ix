@@ -2,3 +2,4 @@ version	slug	title
 0.0	one-cell	Put A where you can see it
 0.1	vector	Give one interrupt two jobs
 0.2	return-address	Choose the instruction that runs next
+1.0	one-sector	Count the bytes you already own
