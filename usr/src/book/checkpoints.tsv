@@ -15,3 +15,4 @@ version	slug	title
 3.1	poll-keyboard	Ask the controller until it answers
 3.2	keyboard-gate	Give a keypress an interrupt gate
 3.3	irq-echo	Make an interrupt produce a letter
+3.4	jwnix	Let the computer describe the console

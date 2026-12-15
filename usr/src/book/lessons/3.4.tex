@@ -1,0 +1,8 @@
+\Step{3.4}{Let the computer describe the console}
+\Body{At the end of the 2014 thread there are directories called boot, drivers, include and kernel. The bootstrap reads the kernel to physical address 0x8000. The C entry initializes its cursor, writes the banner and prints a short report from low memory. On our PC guest the firmware left 0x0050 at the field for the number of text columns. Hexadecimal 50 is decimal 80. The terminal had been relying on that geometry all along.}
+\Body{Compare the addresses in the report with the earlier byte stores. The VGA aperture contains what you are seeing now. The BIOS Data Area contains information the firmware left for later programs. A field has a width as well as an address; some historical reads use a char pointer where the specification calls for a word. The expected report here describes this guest and these sources.}
+\Body{After the report the idle loop executes HLT. A key interrupt wakes the CPU. Jason’s recovered snapshots also contain experiments with disk layout, drive numbers, real laptops and host compiler defaults. This checkpoint folds those trials into their working result. The attached repository’s git-import notes explain how the dated directories became commits.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at f42a560 and a8d92e3, \Inline{kernel/main.c} and \Inline{drivers/keyboard.c}: read the BIOS Data Area, keep the interrupt-driven terminal and idle with HLT. The 2018 import records the original project endpoint.}
+\Credit{Jason Wilkes, jwnix a8d92e3. \Inline{kernel/main.c}, 56–64.}
+\Lines[A]{3.4-jwnix}{kernel/main.c}{56}{64}
+\AtKeys{Find the 0x0050 column count, type a, Enter, b and watch the hardware cursor advance. Its first input position is row eleven.}
