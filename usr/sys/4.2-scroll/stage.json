@@ -1,0 +1,36 @@
+{
+  "id": "4.2",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "cursor": [
+        11,
+        0
+      ]
+    },
+    {
+      "type": "top\n\n\n\n\n\n\n\n\n\n\n\n\n\nbottom"
+    },
+    {
+      "screen_at": [
+        10,
+        0,
+        "top"
+      ]
+    },
+    {
+      "screen_at": [
+        24,
+        0,
+        "bottom"
+      ]
+    },
+    {
+      "cursor": [
+        24,
+        6
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+\Step{4.2}{Find room for line twenty-six}
+\Body{Write a word near the bottom of the screen and keep pressing Enter. The display still has twenty-five rows. To make another one, move the contents of row one into row zero, then row two into row one, and continue down the screen. A cell is a character and its color together. Copy the whole cell so colored words move with their ink.}
+\Body{Put the operation in newline(). When a lower row exists, set the column to zero and advance. On the last row, keep the row number, shift the cells, then fill the exposed row with spaces. The forward copy is intentional: a higher source row survives until its turn to be read.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/kernel/console.c}, lf() and scrup(); jwnix's 80-column VGA terminal.}
+\Credit{The checkpoint implementation. \Inline{kernel/terminal.c}, 96–99.}
+\Lines[C]{4.2-scroll}{kernel/terminal.c}{96}{99}
+\AtKeys{At the initial typing position enter top, fourteen newlines, then bottom. The test reads top at row 10 and bottom at row 24.}
