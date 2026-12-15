@@ -25,3 +25,4 @@ version	slug	title
 5.1	page-tables	Write the map on paper, then in RAM
 5.2	translate	Make instruction fetch use the map
 5.3	alias	Write a letter through a second address
+5.4	fault	Let the CPU ask for the missing page

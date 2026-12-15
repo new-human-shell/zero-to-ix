@@ -1,0 +1,23 @@
+{
+  "id": "5.4",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_contains": "mapped the missing page"
+    },
+    {
+      "memory": [
+        "0x27000",
+        "adfbcade"
+      ]
+    },
+    {
+      "register": [
+        "cr2",
+        "0xffffffff",
+        "0x3ff000"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+\Step{5.4}{Let the CPU ask for the missing page}
+\Body{Leave the final entry of the low page table empty. Put a handler on exception vector 14 before attempting a write to that page. The processor saves the instruction position, supplies an error code, and records the address that failed in CR2. The handler has enough information to distinguish this deliberately absent page from an unexpected fault.}
+\Body{For the known address and error code, supply a writable frame at 0x27000, refresh the translation and return. The CPU retries the original store. The handler prints a message, but the stronger witness is the word deposited by the retried instruction. If the handler skipped the instruction by mistake, that word would be missing.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/mm/page.s} and \Inline{mm/memory.c}, do\_\allowbreak{}no\_\allowbreak{}page().}
+\Credit{The checkpoint implementation. \Inline{kernel/pages.c}, 36–40.}
+\Lines[C]{5.4-fault}{kernel/pages.c}{36}{40}
+\AtKeys{The test reads CR2 as 0x3ff000 and finds ad fb ca de in the newly mapped physical frame.}
