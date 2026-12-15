@@ -65,3 +65,4 @@ version	slug	title
 12.0	the-source-machine	Decide what survives the power switch
 12.1	installation-medium	Boot the installer from a USB stick
 12.2	blank-disk	Give an empty disk its first boot menu
+12.3	shared-esp	Add one entry to Turing’s menu

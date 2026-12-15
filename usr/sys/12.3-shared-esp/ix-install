@@ -1,0 +1,88 @@
+#!/bin/sh
+# Run in the live installer. xp owns the root copy and validates both partitions.
+set -eu
+export PATH=/bin LC_ALL=C
+fail() { echo "ix-install: $*" >&2; exit 1; }
+help() { fail 'usage: ix-install blank WHOLE-DISK | ix-install share EXT4-PARTITION EFI-PARTITION'; }
+confirm() {
+    printf 'Type %s to continue: ' "$1"
+    IFS= read -r answer && [ "$answer" = "$1" ] || fail 'cancelled'
+}
+mkdir -p /target /esp
+exec 9>/tmp/ix-install.lock
+flock -n 9 || fail 'an installation is already running'
+
+prepare_blank() {
+    disk=$(realpath -e "$1") || fail 'unknown disk'
+    name=${disk##*/}
+    node=/sys/class/block/$name
+    [ -b "$disk" ] && [ -f "$node/size" ] && [ ! -e "$node/partition" ] || fail 'select a whole disk'
+    case $name in sd*|vd*|nvme*n*) ;; *) fail 'select a SATA, SCSI, NVMe or virtio disk';; esac
+    [ "$(cat "$node/ro")" = 0 ] || fail 'read-only disk'
+    for child in "$node"/*/partition "$node"/holders/*; do [ ! -e "$child" ] || fail 'disk is partitioned or in use'; done
+    signatures=$(wipefs --noheadings --output TYPE "$disk") || fail 'cannot inspect disk'
+    [ -z "$signatures" ] || fail 'disk contains a filesystem or partition table'
+    [ "$(cat "$node/size")" -ge 4194304 ] || fail 'blank installation requires a disk of at least 2 GiB'
+    echo "New GPT, FAT ESP and ext4 root on blank $disk."
+    confirm "$disk"
+    sfdisk --wipe never --wipe-partitions never "$disk" <<'LAYOUT'
+label: gpt
+
+size=128MiB, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, name="ix-esp"
+type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="ix-root"
+LAYOUT
+    case $disk in *[0-9]) prefix=${disk}p ;; *) prefix=$disk ;; esac
+    root=${prefix}2; esp=${prefix}1
+    for tick in 1 2 3 4 5; do [ -b "$root" ] && break; sleep 1; done
+    mkfs.fat -F 32 -n IXBOOT "$esp"
+    mke2fs -q -t ext4 -L IXROOT "$root"
+    mount -t vfat "$esp" /esp
+    mkdir -p /esp/EFI/BOOT /esp/EFI/systemd /esp/loader/entries
+    cp /lib/systemd-bootx64.efi /esp/EFI/BOOT/BOOTX64.EFI
+    cp /lib/systemd-bootx64.efi /esp/EFI/systemd/systemd-bootx64.efi
+    printf 'default ix.conf\ntimeout 2\n' > /esp/loader/loader.conf
+    umount /esp
+}
+case ${1:-} in
+    blank) [ "$#" = 2 ] || help; prepare_blank "$2" ;;
+    share) [ "$#" = 3 ] || help; root=$(realpath -e "$2"); esp=$(realpath -e "$3") ;;
+    *) help ;;
+esac
+[ -b "$root" ] && [ -b "$esp" ] && [ "$esp" != "$root" ] || fail 'select separate block partitions'
+[ "$(blkid -s TYPE -o value "$root")" = ext4 ] || fail 'the destination must be ext4'
+# xp checks GPT type, partition identity, empty root, and /EFI/ix collisions.
+# Only the installer runs this command. A shared ESP is never formatted.
+for dev in "$root" "$esp"; do
+    num=$(cat "/sys/class/block/${dev##*/}/dev")
+    awk -v d="$num" '$3==d {exit 1}' /proc/self/mountinfo || fail "$dev is mounted; inspect it and unmount it first"
+done
+/payload/bin/xp minimal plan "$root" "$esp" /payload
+trap 'umount /esp 2>/dev/null || :; umount /target 2>/dev/null || :' EXIT
+mount -t vfat -o ro "$esp" /esp
+[ -s /esp/EFI/systemd/systemd-bootx64.efi ] && [ -d /esp/loader/entries ] || fail 'select the systemd-boot ESP'
+[ ! -e /esp/loader/entries/ix.conf ] || fail 'existing ix.conf; choose a free entry name before installing'
+umount /esp
+/payload/bin/xp minimal install "$root" "$esp" /payload
+mount -t vfat "$esp" /esp
+mount -t ext4 "$root" /target
+printf 'title ix\nefi /EFI/ix/ix.efi\n' >/tmp/xp-entry
+cmp -s /esp/loader/entries/ix.conf /tmp/xp-entry || fail 'the expected new xp entry is absent; stop before editing'
+if [ -d /payload/book ]; then cp -a /payload/book /target/book; fi
+cp /lib/ix-start /target/etc/ix-start
+root_id=$(blkid -s PARTUUID -o value "$root")
+esp_id=$(blkid -s PARTUUID -o value "$esp")
+printf '%s\n' "$esp_id" >/target/etc/ix-esp
+case " $(cat /proc/cmdline) " in *' console=ttyS0'*) console=ttyS0,115200 ;; *) console=tty0 ;; esac
+draft=$(mktemp /esp/loader/entries/.ix-XXXXXX)
+{
+    printf 'title ιχ\n'
+    printf 'linux /EFI/ix/linux\n'
+    printf 'options root=PARTUUID=%s rootfstype=ext4 rw rootwait init=/etc/ix-start console=%s quiet mac80211_hwsim.radios=0\n' "$root_id" "$console"
+} > "$draft"
+sync
+mv -f "$draft" /esp/loader/entries/ix.conf
+sync
+umount /esp
+umount /target
+trap - EXIT
+echo INSTALLED-ON-DISK
