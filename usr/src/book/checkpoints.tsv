@@ -51,3 +51,4 @@ version	slug	title
 9.0	take-the-disk	Take the disk with us
 9.1	same-disk	Change the floppy and keep the reader
 9.2	eager-pages	Catch the loader doing work too soon
+9.3	demand-pages	Read the missing page when execution reaches it
