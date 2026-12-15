@@ -1,0 +1,8 @@
+\Step{1.1}{Fetch an instruction from the next sector}
+\Body{Give the second file one job: spell HAHA in a known row. If that word appears, we have executed instructions that were absent when the BIOS first jumped into our sector. Find the four stores in \Inline{stagetwo.asm}. They step by two bytes so that each letter gets its own VGA attribute as well.}
+\Body{Now look at the caller. The bootstrap puts the address of a disk-address packet in SI, selects BIOS service 42 hexadecimal in AH and calls interrupt 13 hexadecimal. The packet describes the starting logical block, the count and a destination segment and offset. Read the packet before reading the jump. The two instructions have to agree on where the bytes went.}
+\Body{The destination in this experiment is segment 1000 hexadecimal, offset zero. Multiply the segment by sixteen to get physical address 0x10000. The far jump installs that segment and offset as CS:IP. Writing an X before the jump gives the first stage its own witness. HAHA belongs to the second.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at 6196bd3, jasonwnix.asm and stagetwo.asm: use BIOS extended disk reads to place a separate instruction stream in RAM.}
+\Credit{Jason Wilkes, jwnix 6196bd3. \Inline{stagetwo.asm}, 7–13.}
+\Lines[A]{1.1-disk-read}{stagetwo.asm}{7}{13}
+\AtKeys{Boot it and find HAHA on row two. The automated check also finds X on row three and reads CS equal to 0x1000.}
