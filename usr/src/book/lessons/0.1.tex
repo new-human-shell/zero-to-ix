@@ -1,0 +1,8 @@
+\Step{0.1}{Give one interrupt two jobs}
+\Body{Imagine being able to change what an instruction does by writing four bytes somewhere else. In real mode the interrupt vector table begins at physical address zero. An entry contains a 16-bit offset followed by a 16-bit segment. For vector 0x80 the entry begins at 0x200. Jason sets DS to zero so these numbers name the physical addresses in his experiment.}
+\Body{Follow the first assignment to the vector. It leads to four hand-assembled bytes at 0x2000 that clear ECX and return with IRET. The program loads two registers with recognizable values and calls \Inline{int 0x80}. If only the expected register changes, it asks the BIOS to print C. Then it points that very same vector at 0x5000. This time the handler clears EDX. Seeing D means that the second register test also passed.}
+\Body{You can now use letters to locate a failure. In a disposable copy change the second address to 0x5003, the address of the return instruction. The second handler should leave EDX alone. Look for the first missing letter.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at 9bc7b65, jasonwnix.asm: install two different handlers behind real-mode vector 0x80.}
+\Credit{Jason Wilkes, jwnix 9bc7b65. \Inline{jasonwnix.asm}, 150–155.}
+\Lines[A]{0.1-vector}{jasonwnix.asm}{150}{155}
+\AtKeys{The intact image prints ABCD. The test also reads the vector and the four bytes at 0x5000.}

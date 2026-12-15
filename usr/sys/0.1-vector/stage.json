@@ -1,0 +1,22 @@
+{
+  "image": "build/os.img",
+  "drive": "floppy",
+  "checks": [
+    {
+      "screen_contains": "ABCD"
+    },
+    {
+      "memory": [
+        "0x200",
+        "00 50 00 00"
+      ]
+    },
+    {
+      "memory": [
+        "0x5000",
+        "66 31 d2 cf"
+      ]
+    }
+  ],
+  "id": "0.1"
+}
