@@ -1,0 +1,34 @@
+{
+  "image": "build/os.img",
+  "drive": "floppy",
+  "checks": [
+    {
+      "screen_at": [
+        0,
+        0,
+        "A"
+      ]
+    },
+    {
+      "memory": [
+        "0xb8000",
+        "41 07"
+      ]
+    },
+    {
+      "register": [
+        "cr0",
+        "0x1",
+        "0x0"
+      ]
+    },
+    {
+      "register": [
+        "eip",
+        "0xffff",
+        "0x7c0d"
+      ]
+    }
+  ],
+  "id": "0.0"
+}

@@ -1,0 +1,8 @@
+\Boundary{0}{Make the machine leave a mark}{Put A where you can see it}{I   /   JWNIX}
+\Body{Give QEMU a disk containing a single instruction stream. Its PC BIOS reads the first sector into memory at physical address 0x7c00 and transfers control there in 16-bit real mode. NASM’s \Inline{org 0x7c00} tells the assembler where our first byte will be. The last two bytes in the sector are 55 aa. Between the instructions and that signature there is room for zeros.}
+\Body{In color text mode the top-left cell begins at physical address 0xb8000. A segment register in real mode contributes sixteen times its value, so putting 0xb800 in ES makes offset zero exactly the address we want. Write the word 0x0741. The x86 stores its low byte first. The display takes 41 as the letter A and 07 as light gray on black.}
+\Body{The jump at the end points back to itself. Without it the processor would keep fetching the zero padding as instructions. For the first experiment, change 41 to 42, assemble again, and predict which of the two bytes QEMU will now show at 0xb8000.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at 9bc7b65, jasonwnix.asm: a visible letter witnesses execution. This new one-sector program borrows the direct VGA store from b1a8279, jasonwnix.asm.}
+\Credit{Teaching assembly, after Jason Wilkes’s VGA experiment. \Inline{boot.asm}, 1–12.}
+\Lines[C]{0.0-one-cell}{boot.asm}{1}{12}
+\AtKeys{Run \Inline{make 0.0} to see A at row zero, column zero. The checkpoint test also checks the two cell bytes and that CR0.PE is clear.}

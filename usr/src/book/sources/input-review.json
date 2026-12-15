@@ -1,0 +1,631 @@
+{
+  "archive": "zero-to-ix.tar.gz",
+  "sha256": "b1a5a36a0efcafd520432e0271323e7f2f44689ccf819b019ed1bf01086fab03",
+  "tar_entries": 3234,
+  "regular_files": 2703,
+  "regular_bytes": 497195100,
+  "text_files": 2182,
+  "source_archives": {
+    "src/0-volume-1/book/sources/jwnix-through-2018.bundle": {
+      "heads": "a8d92e3fb5cf4dff6e7d3b06810fc98726b0d938 refs/heads/through-2018\na8d92e3fb5cf4dff6e7d3b06810fc98726b0d938 HEAD",
+      "sha256": "80889b1c52f63fe979fed6a11a881f9bdb44faaa35f8bf010b4d2bda987041a4"
+    },
+    "src/0-volume-2/book/sources/jwnix-through-2018.bundle": {
+      "heads": "a8d92e3fb5cf4dff6e7d3b06810fc98726b0d938 refs/heads/through-2018\na8d92e3fb5cf4dff6e7d3b06810fc98726b0d938 HEAD",
+      "sha256": "80889b1c52f63fe979fed6a11a881f9bdb44faaa35f8bf010b4d2bda987041a4"
+    },
+    "src/0-volume-2/linux-history/archives/linux-0.11.tar.gz": {
+      "files": 100,
+      "bytes": 319681,
+      "content_index_sha256": "00912ad84f67c09678f98ba88025828b613dcce59392d9fe0eff8aa9aa732884",
+      "sha256": "660997a6b1f03ee5aadce0ac806ffa653dedf1dea6d82c6731f9c9ddf0092673",
+      "top": [
+        [
+          "include",
+          32
+        ],
+        [
+          "kernel",
+          28
+        ],
+        [
+          "fs",
+          18
+        ],
+        [
+          "lib",
+          13
+        ],
+        [
+          "boot",
+          3
+        ],
+        [
+          "mm",
+          3
+        ],
+        [
+          "Makefile",
+          1
+        ],
+        [
+          "init",
+          1
+        ]
+      ]
+    },
+    "src/0-volume-2/linux-history/reference/linux-0.10.tar.gz": {
+      "files": 98,
+      "bytes": 296080,
+      "content_index_sha256": "1b5d9641c1e330025574f844803f2b9e53bf10d3bb9a919f0ecd179800adfdae",
+      "sha256": "5e62911ba2b8ac809121a52f54ac1d68f903852e2079ac3e373786a521894bf9",
+      "top": [
+        [
+          "linux",
+          10
+        ],
+        [
+          "blk_drv",
+          6
+        ],
+        [
+          "chr_drv",
+          6
+        ],
+        [
+          "sys",
+          5
+        ],
+        [
+          "Makefile",
+          4
+        ],
+        [
+          "asm",
+          4
+        ],
+        [
+          "open.c",
+          2
+        ],
+        [
+          ".",
+          1
+        ]
+      ]
+    },
+    "src/0-volume-3/book/sources/jwnix-through-2018.bundle": {
+      "heads": "a8d92e3fb5cf4dff6e7d3b06810fc98726b0d938 refs/heads/through-2018\na8d92e3fb5cf4dff6e7d3b06810fc98726b0d938 HEAD",
+      "sha256": "80889b1c52f63fe979fed6a11a881f9bdb44faaa35f8bf010b4d2bda987041a4"
+    },
+    "src/0-volume-3/linux-history/archives/linux-0.11.tar.gz": {
+      "files": 100,
+      "bytes": 319681,
+      "content_index_sha256": "00912ad84f67c09678f98ba88025828b613dcce59392d9fe0eff8aa9aa732884",
+      "sha256": "660997a6b1f03ee5aadce0ac806ffa653dedf1dea6d82c6731f9c9ddf0092673",
+      "top": [
+        [
+          "include",
+          32
+        ],
+        [
+          "kernel",
+          28
+        ],
+        [
+          "fs",
+          18
+        ],
+        [
+          "lib",
+          13
+        ],
+        [
+          "boot",
+          3
+        ],
+        [
+          "mm",
+          3
+        ],
+        [
+          "Makefile",
+          1
+        ],
+        [
+          "init",
+          1
+        ]
+      ]
+    },
+    "src/0-volume-3/linux-history/reference/linux-0.10.tar.gz": {
+      "files": 98,
+      "bytes": 296080,
+      "content_index_sha256": "1b5d9641c1e330025574f844803f2b9e53bf10d3bb9a919f0ecd179800adfdae",
+      "sha256": "5e62911ba2b8ac809121a52f54ac1d68f903852e2079ac3e373786a521894bf9",
+      "top": [
+        [
+          "linux",
+          10
+        ],
+        [
+          "blk_drv",
+          6
+        ],
+        [
+          "chr_drv",
+          6
+        ],
+        [
+          "sys",
+          5
+        ],
+        [
+          "Makefile",
+          4
+        ],
+        [
+          "asm",
+          4
+        ],
+        [
+          "open.c",
+          2
+        ],
+        [
+          ".",
+          1
+        ]
+      ]
+    },
+    "src/0-volume-3/volume3/history/archives/image-1.2.13-4.deb": {
+      "files_and_directories": 47,
+      "sha256": "dca909481c94e3ec0cd0d97d8caf98ed39f111c5e801be5a64fa3db48a888d45"
+    },
+    "src/0-volume-3/volume3/history/archives/ld.so-1.7.8-2.deb": {
+      "files_and_directories": 30,
+      "sha256": "e6a6d1283eeda07d6afc77e7245599233a522c906036a1a2296fcfe833681d97"
+    },
+    "src/0-volume-3/volume3/history/archives/libc-4.6.27-6.deb": {
+      "files_and_directories": 263,
+      "sha256": "2dfd6ec8f58b8cafd5c207d65293e6043e12dedde1cb16186c6789245be7bb91"
+    },
+    "src/0-volume-3/volume3/history/archives/modules-1.2.8-1.deb": {
+      "files_and_directories": 32,
+      "sha256": "c5b1af9af0083a7d464471a0bfb52e7d7f0e9dc09d4845dbcd40871d25b925eb"
+    },
+    "src/0-volume-3/volume3/modern/images/linux-layer.tar.gz": {
+      "files": 1862,
+      "bytes": 21701018,
+      "content_index_sha256": "cb1411d2bcfe87861420b2990ecda5658748e20cf67e7ccbc12817a77b95c64c",
+      "sha256": "2dce8060f2818d12848b36f2556529d48a3a4c1687b3b10ce326838effd44621",
+      "top": [
+        [
+          "src",
+          942
+        ],
+        [
+          "include",
+          917
+        ],
+        [
+          "boot",
+          2
+        ],
+        [
+          "bin",
+          1
+        ]
+      ]
+    },
+    "src/0-volume-3/volume3/modern/images/probe.cpio.gz": {
+      "files_and_directories": 8,
+      "sha256": "50ea1ec93e59e8adb1f43493382ccb9dfb97d874cc1930ab648057f2f864cc2e"
+    },
+    "src/0-volume-3/volume3/modern/reference/linux-7.3.8.tar.xz": {
+      "files": 96006,
+      "bytes": 1643068915,
+      "content_index_sha256": "9313d69e04648a54c69c08c3a3f7b663eabc335062607ae13ed44141e0a7625e",
+      "sha256": "92e118f37ec9971bb20f91144cc5907fac4af7899f60109681ce2462e0e22eec",
+      "top": [
+        [
+          "drivers",
+          37991
+        ],
+        [
+          "arch",
+          18683
+        ],
+        [
+          "Documentation",
+          11439
+        ],
+        [
+          "tools",
+          9628
+        ],
+        [
+          "include",
+          6730
+        ],
+        [
+          "sound",
+          2996
+        ],
+        [
+          "fs",
+          2354
+        ],
+        [
+          "net",
+          1907
+        ]
+      ]
+    }
+  },
+  "repositories": {
+    ".": {
+      "head": "a9d404141fd59e59027c6074a2bef9664be9bdd9",
+      "on_head": 1,
+      "all_commits": 1,
+      "objects": {
+        "tree": 1,
+        "blob": 1,
+        "commit": 1
+      },
+      "tracked": 1,
+      "history_sha256": "3fcdb5e302f5b927e224e97a6c4705b45a2ca7c4a74dafffcd37b15706260a8b",
+      "fsck": "passed",
+      "remote": null
+    },
+    "src/0-volume-1": {
+      "head": "e9e9cb3a4e8c335283a8a3cfd236709fe038af74",
+      "on_head": 80,
+      "all_commits": 80,
+      "objects": {
+        "blob": 831,
+        "tree": 424,
+        "commit": 80
+      },
+      "tracked": 401,
+      "history_sha256": "db3735d7f76132c94bca4003d0d615931b992e3df62fb5cea5ca7d4617f955ed",
+      "fsck": "passed",
+      "remote": null
+    },
+    "src/0-volume-2": {
+      "head": "f23fd1a79f993a68bfcbd1ac7a1393bb3f9d4c3a",
+      "on_head": 107,
+      "all_commits": 107,
+      "objects": {
+        "blob": 1222,
+        "tree": 690,
+        "commit": 107
+      },
+      "tracked": 621,
+      "history_sha256": "e127477d00d1970b0ca7236d2d8a8227c0e072dba710065514f3a1acc2b69829",
+      "fsck": "passed",
+      "remote": null
+    },
+    "src/0-volume-3": {
+      "head": "72bb7ca5de46d8a063a6c3fb089e16f2b3674256",
+      "on_head": 135,
+      "all_commits": 136,
+      "objects": {
+        "blob": 1563,
+        "tree": 944,
+        "commit": 136
+      },
+      "tracked": 861,
+      "history_sha256": "4e4300eecd319de903ab17ced485edfab8d1066fa4c7d9f30ff4618e7dbfc065",
+      "fsck": "passed",
+      "remote": null
+    },
+    "src/git": {
+      "head": "bf7799aa888fe52a581e1dee88251303c823ac18",
+      "on_head": 3,
+      "all_commits": 3,
+      "objects": {
+        "blob": 16,
+        "tree": 3,
+        "commit": 3
+      },
+      "tracked": 12,
+      "history_sha256": "a1d44ee026988961c3039d1c5244c594eea77c68e272c174101a2914452a4e84",
+      "fsck": "passed",
+      "remote": "remote.origin.url https://github.com/old-world-code/git.git"
+    },
+    "src/jwnix": {
+      "head": "10a7b5c64726a00910cb54ebdfca972f54df3095",
+      "on_head": 52,
+      "all_commits": 68,
+      "objects": {
+        "blob": 430,
+        "tree": 188,
+        "commit": 68
+      },
+      "tracked": 50,
+      "history_sha256": "dcdea1d7d1a6ba0b6605f3244134242fd72ac50960ac7e9854a13d71b42b3951",
+      "fsck": "passed",
+      "remote": "remote.origin.url https://github.com/old-world-code/jwnix.git"
+    },
+    "src/ken": {
+      "head": "7edf81786a59945f3c62af459297ead97132d0d4",
+      "on_head": 2,
+      "all_commits": 2,
+      "objects": {
+        "blob": 5,
+        "commit": 2,
+        "tree": 2
+      },
+      "tracked": 4,
+      "history_sha256": "c2361e87f3ab584c445ab71bc7fc12c3d788d177f11215617ba5014c3dfd2c63",
+      "fsck": "passed",
+      "remote": "remote.origin.url https://github.com/old-world-code/ken.git"
+    },
+    "src/linux-0.01": {
+      "head": "0ecec396074b4303eecf8ad06ecd2805918766b5",
+      "on_head": 4,
+      "all_commits": 4,
+      "objects": {
+        "blob": 157,
+        "tree": 35,
+        "commit": 4
+      },
+      "tracked": 99,
+      "history_sha256": "8fee83bf2d8d031bde98693ea8b929d6275e6fd9b5b3f97425f3c9a612a91cef",
+      "fsck": "passed",
+      "remote": "remote.origin.url https://github.com/old-world-code/linux-0.01.git"
+    },
+    "src/noelf": {
+      "head": "a4928b4c78404be0b54ecb0383ee1b5dbb2ecf5a",
+      "on_head": 7,
+      "all_commits": 7,
+      "objects": {
+        "tree": 8,
+        "blob": 19,
+        "commit": 7
+      },
+      "tracked": 7,
+      "history_sha256": "c866a01cd3a23ee117dfa56e585caa248fc8a64a2d3520cea168ffdb9fb48a56",
+      "fsck": "passed",
+      "remote": "remote.origin.url https://github.com/old-world-code/noelf.git"
+    },
+    "src/unix": {
+      "head": "506e3801aa2de7284d81b662b4566089c705138a",
+      "on_head": 2,
+      "all_commits": 2,
+      "objects": {
+        "blob": 57,
+        "tree": 9,
+        "commit": 2
+      },
+      "tracked": 56,
+      "history_sha256": "d3b821fbf196df5501640053aa7e02da4759a5f4d54fb311f1a02d430e6068e8",
+      "fsck": "passed",
+      "remote": "remote.origin.url https://github.com/old-world-code/unix.git"
+    },
+    "src/unix-man-1971": {
+      "head": "07efb582455be66418f1cee60992225df67b4c06",
+      "on_head": 2,
+      "all_commits": 2,
+      "objects": {
+        "blob": 4,
+        "commit": 2,
+        "tree": 2
+      },
+      "tracked": 3,
+      "history_sha256": "a050e2ed0d5abebc7dc6c711e5a5ec7ec12d536cf62fc07cb7b346cea3b49e9b",
+      "fsck": "passed",
+      "remote": "remote.origin.url https://github.com/old-world-code/unix-man-1971.git"
+    },
+    "src/unix-v1": {
+      "head": "1d6a3a89b7cdf90219545f201e51ae58535edef5",
+      "on_head": 9,
+      "all_commits": 9,
+      "objects": {
+        "blob": 97,
+        "commit": 9,
+        "tree": 4
+      },
+      "tracked": 18,
+      "history_sha256": "12d2f899d74dc47afa32098a37d44aa29144c7a05bf84965f33efddc3527e18a",
+      "fsck": "passed",
+      "remote": "remote.origin.url https://github.com/old-world-code/unix-v1.git"
+    }
+  },
+  "documents": {
+    "src/0-from-zero-to-linux.pdf": {
+      "pages": 88,
+      "characters": 139808,
+      "unique_text": "cd593f7c222ce077765686dce50e7e4b02ad76be222875e5632b5461744b0236",
+      "bookmarks": 96,
+      "sha256": "8480604c6c6233ed8fe774a561a400f77abb153d0e16adab70d07c32e762c6c4"
+    },
+    "src/0-volume-1/book/sources/Caldera-license.pdf": {
+      "pages": 1,
+      "characters": 2823,
+      "unique_text": "be08c1382425d9bb76b56c5f1643054087371a12a1edb69ce4e5d05e1c0a4c72",
+      "bookmarks": 0,
+      "sha256": "16514a4d9ea6426b85a9c4baea883dce2d71e5342eea0ebb6a32a40efc7035e3"
+    },
+    "src/0-volume-1/build/book/book.pdf": {
+      "pages": 88,
+      "characters": 139808,
+      "unique_text": "cd593f7c222ce077765686dce50e7e4b02ad76be222875e5632b5461744b0236",
+      "bookmarks": 96,
+      "sha256": "42ff813360644c7150904cc9eb3ddf945eab87b9bfa2e93be400fed63fe4a83a"
+    },
+    "src/0-volume-2/book/sources/Caldera-license.pdf": {
+      "pages": 1,
+      "characters": 2823,
+      "unique_text": "be08c1382425d9bb76b56c5f1643054087371a12a1edb69ce4e5d05e1c0a4c72",
+      "bookmarks": 0,
+      "sha256": "16514a4d9ea6426b85a9c4baea883dce2d71e5342eea0ebb6a32a40efc7035e3"
+    },
+    "src/0-volume-2/build/book-v2/book.pdf": {
+      "pages": 32,
+      "characters": 56798,
+      "unique_text": "386f3ba25dec246d188b80536933056be2a5317b1a245228329d7518f38faa9c",
+      "bookmarks": 38,
+      "sha256": "a972cf17a65e7b1ea4bd71abf618ad6d732f15e6b10aa69bedf9a4223099c7cf"
+    },
+    "src/0-volume-3/book/sources/Caldera-license.pdf": {
+      "pages": 1,
+      "characters": 2823,
+      "unique_text": "be08c1382425d9bb76b56c5f1643054087371a12a1edb69ce4e5d05e1c0a4c72",
+      "bookmarks": 0,
+      "sha256": "16514a4d9ea6426b85a9c4baea883dce2d71e5342eea0ebb6a32a40efc7035e3"
+    },
+    "src/0-volume-3/build/book-v3/book.pdf": {
+      "pages": 34,
+      "characters": 55743,
+      "unique_text": "df279caae3deb54db2206848b0c47622744ea5597e5758a65c8f55fa489fb40c",
+      "bookmarks": 40,
+      "sha256": "c3306c14ce107e99c4bc25cefba22a901ef7fd1d8aeed3698c3af995775c38f8"
+    },
+    "src/1-from-linux-to-self-hosting.pdf": {
+      "pages": 32,
+      "characters": 56798,
+      "unique_text": "386f3ba25dec246d188b80536933056be2a5317b1a245228329d7518f38faa9c",
+      "bookmarks": 38,
+      "sha256": "362a49439063f83960c8205ad6d9ee5eff4f9727fa3fa5a3197d24c5215d6c59"
+    },
+    "src/2-from-self-hosting-to-ix.pdf": {
+      "pages": 34,
+      "characters": 55743,
+      "unique_text": "df279caae3deb54db2206848b0c47622744ea5597e5758a65c8f55fa489fb40c",
+      "bookmarks": 40,
+      "sha256": "0f4540786fcdf9bb7a3a40c01acae280f4adf745dfef498eb733f79e3e3e2b7f"
+    },
+    "src/unix-v1/ALU-USA-statement.pdf": {
+      "pages": 1,
+      "characters": 1338,
+      "unique_text": "024cd759a035a811b9754d9f3ceadd25956a82c6579d0a603dd31cd0156bcba6",
+      "bookmarks": 0,
+      "sha256": "f55143cf51bbe036820b4c3425d114aa0926bf8379f0e6b16bf02dd791da5d48"
+    },
+    "src/unix-v1/Caldera-license.pdf": {
+      "pages": 1,
+      "characters": 2823,
+      "unique_text": "be08c1382425d9bb76b56c5f1643054087371a12a1edb69ce4e5d05e1c0a4c72",
+      "bookmarks": 0,
+      "sha256": "16514a4d9ea6426b85a9c4baea883dce2d71e5342eea0ebb6a32a40efc7035e3"
+    }
+  },
+  "groups": {
+    ".": {
+      "regular_files": 27,
+      "bytes": 29461,
+      "git-metadata": 26,
+      "text_lines": 1,
+      "text": 1
+    },
+    "0-from-zero-to-linux.pdf": {
+      "regular_files": 1,
+      "bytes": 2590341,
+      "pdf": 1
+    },
+    "0-volume-1": {
+      "regular_files": 509,
+      "bytes": 27622398,
+      "git-metadata": 106,
+      "text_lines": 20733,
+      "text": 387,
+      "binary": 13,
+      "pdf": 2,
+      "git-bundle": 1
+    },
+    "0-volume-2": {
+      "regular_files": 670,
+      "bytes": 30013035,
+      "git-metadata": 28,
+      "text_lines": 41891,
+      "text": 619,
+      "binary": 18,
+      "pdf": 2,
+      "git-bundle": 1,
+      "compressed-source": 2
+    },
+    "0-volume-3": {
+      "regular_files": 1021,
+      "bytes": 423054996,
+      "git-metadata": 50,
+      "text_lines": 65640,
+      "text": 939,
+      "binary": 20,
+      "pdf": 2,
+      "git-bundle": 1,
+      "compressed-source": 4,
+      "debian": 4,
+      "initramfs": 1
+    },
+    "1-from-linux-to-self-hosting.pdf": {
+      "regular_files": 1,
+      "bytes": 238511,
+      "pdf": 1
+    },
+    "2-from-self-hosting-to-ix.pdf": {
+      "regular_files": 1,
+      "bytes": 243075,
+      "pdf": 1
+    },
+    "git": {
+      "regular_files": 40,
+      "bytes": 80879,
+      "git-metadata": 28,
+      "text_lines": 1254,
+      "text": 12
+    },
+    "jwnix": {
+      "regular_files": 78,
+      "bytes": 12138722,
+      "git-metadata": 28,
+      "text_lines": 2530,
+      "text": 39,
+      "binary": 11
+    },
+    "ken": {
+      "regular_files": 32,
+      "bytes": 34748,
+      "git-metadata": 28,
+      "text_lines": 48,
+      "text": 4
+    },
+    "linux-0.01": {
+      "regular_files": 127,
+      "bytes": 415783,
+      "git-metadata": 28,
+      "text_lines": 10840,
+      "text": 99
+    },
+    "noelf": {
+      "regular_files": 35,
+      "bytes": 44272,
+      "git-metadata": 28,
+      "text_lines": 274,
+      "text": 7
+    },
+    "unix": {
+      "regular_files": 84,
+      "bytes": 205749,
+      "git-metadata": 28,
+      "text_lines": 5271,
+      "text": 56
+    },
+    "unix-man-1971": {
+      "regular_files": 31,
+      "bytes": 33593,
+      "git-metadata": 28,
+      "text_lines": 37,
+      "text": 3
+    },
+    "unix-v1": {
+      "regular_files": 46,
+      "bytes": 449537,
+      "git-metadata": 28,
+      "pdf": 2,
+      "text_lines": 5407,
+      "text": 16
+    }
+  }
+}

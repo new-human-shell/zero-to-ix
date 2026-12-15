@@ -1,0 +1,44 @@
+[
+  {
+    "purpose": "Research V1 cold boot",
+    "path": "u0.s",
+    "revision": "c5f80c96b19c60b2f1ef089b03eab7c0a986c4de",
+    "blob": "43f7d1a920309223e144dd3d4c09dd4337d2dad7",
+    "url": "https://github.com/dspinellis/unix-history-repo/blob/c5f80c96b19c60b2f1ef089b03eab7c0a986c4de/u0.s"
+  },
+  {
+    "purpose": "Research V1 interactive shell",
+    "path": "sh.s",
+    "revision": "c5f80c96b19c60b2f1ef089b03eab7c0a986c4de",
+    "blob": "63a1c79b2c9d6d73ada6c13f1679b5a9a1cac804",
+    "url": "https://github.com/dspinellis/unix-history-repo/blob/c5f80c96b19c60b2f1ef089b03eab7c0a986c4de/sh.s"
+  },
+  {
+    "purpose": "Research V7 pathname resolution",
+    "path": "usr/sys/sys/nami.c",
+    "revision": "e005199fcbe9d3676ddf72c1d31dd42f7216ad8a",
+    "blob": "b310575c50ba07e4be5254074d6aef40f0940382",
+    "url": "https://github.com/dspinellis/unix-history-repo/blob/e005199fcbe9d3676ddf72c1d31dd42f7216ad8a/usr/sys/sys/nami.c"
+  },
+  {
+    "purpose": "Research V7 manual lookup",
+    "path": "usr/man/man1/man.1",
+    "revision": "e005199fcbe9d3676ddf72c1d31dd42f7216ad8a",
+    "blob": "cadea03708e1bf40130aef7fdc136db0b75b33d3",
+    "url": "https://github.com/dspinellis/unix-history-repo/blob/e005199fcbe9d3676ddf72c1d31dd42f7216ad8a/usr/man/man1/man.1"
+  },
+  {
+    "purpose": "Research V7 process record",
+    "path": "usr/sys/h/proc.h",
+    "revision": "e005199fcbe9d3676ddf72c1d31dd42f7216ad8a",
+    "blob": "7d6c1b19664986d966ec4fb5683701d67d95fde3",
+    "url": "https://github.com/dspinellis/unix-history-repo/blob/e005199fcbe9d3676ddf72c1d31dd42f7216ad8a/usr/sys/h/proc.h"
+  },
+  {
+    "purpose": "Research V7 read and write loop",
+    "path": "usr/src/cmd/cat.c",
+    "revision": "e005199fcbe9d3676ddf72c1d31dd42f7216ad8a",
+    "blob": "e0f4ef6263a120d60ae86466d5883b3fa5a64b80",
+    "url": "https://github.com/dspinellis/unix-history-repo/blob/e005199fcbe9d3676ddf72c1d31dd42f7216ad8a/usr/src/cmd/cat.c"
+  }
+]

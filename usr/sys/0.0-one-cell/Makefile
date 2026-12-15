@@ -1,0 +1,25 @@
+.DEFAULT_GOAL := run
+NASM ?= nasm
+QEMU ?= qemu-system-i386
+.PHONY: image run clean
+image: build/os.img
+
+build:
+	mkdir -p $@
+
+build/boot.bin: boot.asm $(wildcard boot/*.asm) $(wildcard *-interrupts.asm gdt.asm) | build
+	$(NASM) -f bin -o $@ $<
+
+build/os.img: build/boot.bin
+	cat $^ > $@
+	truncate -s 1474560 $@
+
+
+clean:
+	rm -rf build
+
+.PHONY: run test
+run: image
+	python3 test.py --run
+test: image
+	python3 test.py

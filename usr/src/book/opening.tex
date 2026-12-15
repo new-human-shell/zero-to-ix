@@ -1,0 +1,16 @@
+\Front{opening}{One letter is enough}
+\Body{What is the smallest question you can ask a computer and still tell, from the other side of the room, whether it answered? Put an A in the top-left cell. Stop there. Before the machine has a keyboard driver, a filesystem, a process, or even a second sector of code, you already have a test.}
+\Body{Jason Wilkes kept his early answers to questions like this one in jwnix. We'll follow his commits until a person can type at the machine. Then we'll open the Unix and Linux source beside it. A character at a time is enough for echo. A line at a time is better for a shell. A shell becomes much more interesting when two commands really are two different programs, and both can open the same file. Each step begins with something you can already do.}
+\Body{The way to read this book is with two terminals. Leave the emulator in one. In the other, compare two directories, change one small thing and boot it again. In the first lesson, change the letter. Later, change what a child returns to its parent. When there is a compiler inside the guest, give its kernel a new message and ask the computer to build the machine that will print it.}
+\Body{At the far end, ιχ has a compiler, networking, a real Codex client and an installer. There is a deliberate jump from the self-hosting teaching kernel to a prepared modern Linux kernel. The numbered page at that jump identifies exactly what we bring across. You can still put the last little kernel and the first modern one on the bench side by side.}
+\Front{numbers}{The number is the machine}
+\Body{From the repository's top directory, try these commands. The first opens the guest. The second boots the same code and has the test harness inspect it.}
+\RunLine{make 0.0}
+\RunLine{make test AT=0.0}
+\Body{A whole number is the entrance to its chapter. For example, \Inline{make 1} and \Inline{make 1.0} boot the machine you earned at the end of chapter zero. The first change belonging to chapter one is \Inline{make 1.1}. Every entrance has its own commit, full source directory and boot test.}
+\RunLine{make list}
+\RunLine{make where AT=1.1}
+\RunLine{make diff AT=1.1}
+\Body{The versioned directories live under \Inline{usr/sys}. You can give any two of them directly to \Inline{diff -ru}. Build products go under \Inline{usr/obj}, leaving the two source trees easy to compare. \Inline{make} boots the last version in the current checkout. \Inline{make book} builds its manuscript and \Inline{make test-all} boots its entire history.}
+\Body{To start on an x86-64 Linux host you need Python 3.11 or newer, GNU Make, NASM and QEMU for x86. The C chapters add GCC and GNU binutils. The short host manual in \Inline{usr/src/book/BUILD.md} lists the tools for the historical compiler, firmware, final media and LuaLaTeX.}
+\Body{Black is Jason's voice and the default for new text. Historical source from Ken, Linus and their collaborators is red. The new explanations, tests and teaching code are blue. Each section names the idea's source independently of the ink used for its implementation.}

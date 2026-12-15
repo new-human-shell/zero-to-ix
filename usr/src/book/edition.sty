@@ -1,0 +1,85 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{edition}[2026/12/15 Zero to ix]
+\RequirePackage{iftex}
+\RequireLuaTeX
+\RequirePackage{fontspec}
+\RequirePackage[paperwidth=7in,paperheight=10in,inner=.78in,outer=.66in,top=.57in,bottom=.71in,includefoot]{geometry}
+\RequirePackage{xcolor}
+\RequirePackage{ragged2e}
+\RequirePackage{needspace}
+\RequirePackage[unicode,hidelinks]{hyperref}
+\RequirePackage{bookmark}
+\IfFontExistsTF{FreeSerif}{\setmainfont{FreeSerif}}{\setmainfont{Latin Modern Roman}}
+\IfFontExistsTF{DejaVu Sans Mono}{\setmonofont[Scale=.83,Ligatures=NoCommon]{DejaVu Sans Mono}}{\setmonofont{Latin Modern Mono}}
+% Default print inks and speaker layer, transcribed from master.tex,
+% the-book-of-we/we-the-nameless@8afcac99fdefd5b9cde0b40a1f1a9e9bcfb9ee69
+% lines 1054–1065, 1200–1202 and 4362–4382.
+\definecolor{Kcolor}{RGB}{0,0,0}
+\definecolor{Redcolor}{RGB}{130,0,0}
+\definecolor{Bluecolor}{RGB}{0,70,170}
+\newcommand{\cK}[1]{{\color{Kcolor}#1}}
+\newcommand{\cR}[1]{{\color{Redcolor}#1}}
+\newcommand{\cB}[1]{{\color{Bluecolor}#1}}
+\def\commentarysize{\normalsize}
+\NewDocumentCommand{\as}{ m O{l} +m }{%
+    \begingroup
+    \commentarysize
+    \rmfamily
+    #1{#3}%
+    \endgroup
+}
+\newcommand{\DeclareSpeakerShortcut}[2]{%
+  \expandafter\NewDocumentCommand\csname a#1\endcsname{ O{l} +m }{\as{#2}[##1]{##2}}%
+}
+\DeclareSpeakerShortcut{A}{\cK}
+\DeclareSpeakerShortcut{B}{\cR}
+\DeclareSpeakerShortcut{C}{\cB}
+\AtBeginDocument{\color{Kcolor}}
+
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\RunningName}{}
+\newcommand{\ps@lab}{%
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\aC{\fontsize{8.6}{10}\selectfont\RunningName}\hfill\aC{\fontsize{10}{11}\selectfont\thepage}}
+  \def\@evenfoot{\aC{\fontsize{10}{11}\selectfont\thepage}\hfill\aC{\fontsize{8.6}{10}\selectfont\RunningName}}}
+\pagestyle{lab}
+\newcommand{\Cover}{%
+  \thispagestyle{empty}\vspace*{.6in}
+  \aC{\fontsize{15}{18}\selectfont A bootable book\par}\vspace{.22in}
+  \aC{\fontsize{49}{52}\selectfont Zero to ιχ\par}
+  \vspace{.22in}\aC{\fontsize{17}{22}\selectfont From a letter on the screen to\newline a system that can run Codex\par}
+  \vfill
+  \aC{\fontsize{10}{14}\selectfont JWNIX\hspace{1.1em}/\hspace{1.1em}RESEARCH UNIX\hspace{1.1em}/\hspace{1.1em}LINUX\hspace{1.1em}/\hspace{1.1em}ιχ\par}\clearpage}
+\newcommand{\Front}[2]{\clearpage\renewcommand{\RunningName}{#2}\pdfbookmark[0]{#2}{#1}
+  \aC{\fontsize{27}{30}\selectfont\raggedright #2\par}\vspace{.38em}}
+\newcommand{\PartOfBook}[1]{\aC{\fontsize{9.5}{12}\selectfont\bfseries #1\par}\vspace{.3em}}
+\newcommand{\Boundary}[4]{%
+  \clearpage\renewcommand{\RunningName}{Chapter #1\quad #2}
+  \phantomsection\addcontentsline{toc}{chapter}{#1\hspace{.65em}#2}
+  \PartOfBook{#4}\aC{\fontsize{13}{16}\selectfont Chapter #1\enspace /\enspace #2\par}\vspace{.4em}
+  \StepHead{#1.0}{#3}}
+\newcommand{\Step}[2]{\clearpage\StepHead{#1}{#2}}
+\newcommand{\StepHead}[2]{%
+  \renewcommand{\RunningName}{#1\enspace #2}\phantomsection\addcontentsline{toc}{section}{#1\hspace{.75em}#2}
+  \aC{\fontsize{23.2}{25.3}\selectfont\raggedright #2\par}\vspace{.30em}
+  \aC{\fontsize{10}{12}\selectfont\texttt{make #1}\par}\vspace{.5em}}
+\newcommand{\Body}[1]{\par\addvspace{.40\baselineskip}\aC{#1\par}}
+\newcommand{\Borrow}[1]{\par\addvspace{.52\baselineskip}\aC{\fontsize{10.1}{12.2}\selectfont\RaggedRight\textbf{Where the idea comes from.}\enspace #1\par}}
+\newcommand{\AtKeys}[1]{\par\addvspace{.46\baselineskip}\aC{\RaggedRight\textbf{At the keyboard.}\enspace #1\par}}
+\newcommand{\Credit}[1]{\par\Needspace{2.5\baselineskip}\addvspace{.50\baselineskip}\aC{\fontsize{9.25}{11.4}\selectfont\itshape #1\par}\nobreak\vspace{.12em}}
+\newcommand{\SourceLine}[2]{\par\begingroup\leftskip=.72em\rightskip=0pt plus 1fil\relax
+   \csname a#1\endcsname{\fontsize{10.3}{12.0}\selectfont\texttt{\strut #2}\par}\endgroup}
+\newcommand{\RunLine}[1]{\SourceLine{C}{#1}}
+\directlua{dofile("print.lua")}
+\NewDocumentCommand{\Inline}{m}{\texttt{\directlua{print_inline("\luaescapestring{\detokenize{#1}}")}}}
+\NewDocumentCommand{\Lines}{O{A}mmmm}{\directlua{print_slice("\luaescapestring{#1}","\luaescapestring{#2}","\luaescapestring{#3}",#4,#5)}}
+\renewcommand*{\l@chapter}[2]{\par\Needspace{2.8\baselineskip}\addvspace{.48\baselineskip}\begingroup
+  \aC{\fontsize{12.5}{14.4}\selectfont\bfseries #1\nobreak\hfill\makebox[1.8em][r]{#2}\par}\endgroup\nobreak}
+\renewcommand*{\l@section}[2]{\par\begingroup\leftskip=.8em\rightskip=1.9em\parfillskip=-1.9em
+  \aC{\fontsize{10.0}{11.9}\selectfont #1\nobreak\hfill\makebox[1.8em][r]{#2}\par}\endgroup}
+\newcommand{\Contents}{\Front{contents}{Contents}\vspace{.2em}\@starttoc{toc}}
+\newcommand{\LinkRecord}[3]{\par\addvspace{.48\baselineskip}\aC{\RaggedRight\href{#2}{\textbf{#1}}\quad #3\par}}
+\pdfstringdefDisableCommands{\def\hspace#1{ }\def\enspace{ }\def\aC#1{#1}\def\texttt#1{#1}}
+\endinput
