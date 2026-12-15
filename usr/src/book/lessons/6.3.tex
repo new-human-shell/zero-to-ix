@@ -1,0 +1,7 @@
+\Step{6.3}{Lend the console to a caller}
+\Body{Pass four register values across the gate: the write service number, the output descriptor, a buffer address and a byte count. The kernel can draw the characters because its own terminal code already works. Before touching the buffer, check that the descriptor names an output stream and the complete interval lies inside the user's window. Checking the length against the remaining space avoids an overflowing end address.}
+\Body{The caller writes its greeting without knowing where VGA memory lives. Then it saves the byte count returned by the kernel. The count matters as much as the greeting. A useful I/O interface can tell the caller how far the operation got.}
+\Borrow{First Edition Unix, \Inline{src/unix-v1/u1.s} syswrite and u6.s wtty; Linux 0.01, \Inline{src/linux-0.01/fs/read_write.c} sys\_\allowbreak{}write().}
+\Credit{The checkpoint implementation. \Inline{kernel/syscall.c}, 15–19.}
+\Lines[C]{6.3-write}{kernel/syscall.c}{15}{19}
+\AtKeys{Read hello from ring three on the screen. The memory check sees a return value of 22 bytes.}

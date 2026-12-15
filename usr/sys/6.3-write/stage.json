@@ -1,0 +1,16 @@
+{
+  "id": "6.3",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_contains": "hello from ring three"
+    },
+    {
+      "memory": [
+        "0x31008",
+        "16000000"
+      ]
+    }
+  ]
+}

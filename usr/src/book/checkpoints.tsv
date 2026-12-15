@@ -30,3 +30,4 @@ version	slug	title
 6.0	mapped-memory	Who may change the map?
 6.1	ring-three	Return to a program for the first time
 6.2	system-call	Ask the kernel for one number
+6.3	write	Lend the console to a caller
