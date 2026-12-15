@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+PATH=/usr/local/bin:/bin:/usr/bin
+export PATH
+cd /usr/src/lab
+as86 -0 -a -o boot.o bootsect.s
+ld86 -0 -s -o boot.out boot.o
+as86 -0 -a -o setup.o setup.s
+ld86 -0 -s -o setup.out setup.o
+gcc -O -o pack build.c
+test -s setup.out
+dd if=boot.out of=sector bs=32 skip=1 2>/dev/null
+test "`ls -l sector | awk '{print $5}'`" = 512
+echo 'boot sector assembled in guest'
+gas -o first.o first.s
+gld -s -x -o system first.o
+./pack boot.out setup.out system /dev/hd1 > Image
+dd if=system of=expected bs=1024 skip=1 2>/dev/null
+dd if=Image of=actual bs=512 skip=5 2>/dev/null
+cmp expected actual
+echo 'image builder compiled in guest'
+echo 'lab6 ok'

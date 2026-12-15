@@ -58,3 +58,4 @@ version	slug	title
 10.1	native-compiler	Build and link a library at the guest prompt
 10.2	dependencies	Tell make which object depends on a header
 10.3	guest-kernel	Compile a kernel and let the BIOS start it
+10.4	self-host	Let the product compile its successor
