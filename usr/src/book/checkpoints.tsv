@@ -27,3 +27,4 @@ version	slug	title
 5.3	alias	Write a letter through a second address
 5.4	fault	Let the CPU ask for the missing page
 5.5	user-window	Reserve an address for somebody else
+6.0	mapped-memory	Who may change the map?
