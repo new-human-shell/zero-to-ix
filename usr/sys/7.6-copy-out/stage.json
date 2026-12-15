@@ -1,0 +1,26 @@
+{
+  "id": "7.6",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_contains": "fd3: hello"
+    },
+    {
+      "memory": [
+        "0x30800",
+        "51"
+      ]
+    },
+    {
+      "memory": [
+        "0x32800",
+        "68656c6c6f"
+      ]
+    }
+  ],
+  "qemu_args": [
+    "-drive",
+    "file=build/root.img,if=ide,index=1,format=raw"
+  ]
+}
