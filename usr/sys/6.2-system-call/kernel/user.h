@@ -1,0 +1,11 @@
+#ifndef USER_H
+#define USER_H
+#include <types.h>
+#define USER_BASE 0x400000u
+#define USER_TOP  (USER_BASE + 2 * 4096)
+#define USER_FRAME(slot) (0x30000u + (slot) * 8192)
+void user_pages(unsigned slot);
+void user_select(unsigned slot);
+void user_prepare(void);
+void user_enter(void);
+#endif

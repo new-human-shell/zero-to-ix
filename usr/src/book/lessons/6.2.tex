@@ -1,0 +1,7 @@
+\Step{6.2}{Ask the kernel for one number}
+\Body{Install an interrupt gate at vector 0x80 with a privilege level that lets a user instruction invoke it. Put a service number in EAX before executing the interrupt. Inside the handler, save the register frame, inspect the number and write the return value into the saved EAX. Restoring the frame delivers the value to the caller.}
+\Body{Start with getpid. There is one process and its answer is one. The number the user passed selects an operation; the return value identifies this process. Those two numbers can later change independently. Compare the small dispatch here with the First Edition trap table. The calling instruction is different on a PDP-11, yet a short number still names a kernel service.}
+\Borrow{First Edition Unix, \Inline{src/unix-v1/u1.s} sysent; Linux 0.01, \Inline{src/linux-0.01/kernel/system_call.s} and \Inline{include/linux/sys.h}.}
+\Credit{First Edition Unix, \Inline{src/unix-v1/u1.s} sysent. \Inline{archive/unix-v1/u1.s}, 1–4.}
+\Lines[B]{6.2-system-call}{archive/unix-v1/u1.s}{1}{4}
+\AtKeys{The user stores its return value at the second observed word. The test finds 1 and checks that execution returned to ring three.}

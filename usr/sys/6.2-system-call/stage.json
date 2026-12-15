@@ -1,0 +1,26 @@
+{
+  "id": "6.2",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "memory": [
+        "0x31000",
+        "1b00"
+      ]
+    },
+    {
+      "memory": [
+        "0x31004",
+        "01000000"
+      ]
+    },
+    {
+      "register": [
+        "cs",
+        "0xffff",
+        "0x1b"
+      ]
+    }
+  ]
+}
