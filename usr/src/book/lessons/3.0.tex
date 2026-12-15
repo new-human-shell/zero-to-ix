@@ -1,0 +1,8 @@
+\Boundary{3}{Give the keyboard a turn}{Give the reader a place to type}{I   /   JWNIX}
+\Body{Boot 2.4 once more. An output routine can finish and leave a perfectly convincing cursor behind. That cursor tells you where a writer last put it. It does not imply that anybody in the machine will look at a keystroke.}
+\Body{Make an inventory of what a keyboard path would need. A device has to make a byte available. Something has to notice that the byte arrived. A decoder has to turn a key number into a printable character or a control action, and the terminal must update its own position. We have the last of those mechanisms for ordinary letters. We can reuse it for echo.}
+\Body{The next exercises will change who waits. First the kernel asks the controller again and again for a byte. Later the processor runs the keyboard handler only when the device requests attention. Keep the same short typing experiment for both builds. If a and b appear in adjacent cells and Enter takes the next character to the left edge, each piece of that path has left something you can see.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at 33dc83d, kmain.c: measure the empty input position with the hardware cursor before adding a reader.}
+\Credit{Jason Wilkes, jwnix 33dc83d. \Inline{kmain.c}, 57–61.}
+\Lines[A]{3.0-output-only}{kmain.c}{57}{61}
+\AtKeys{Compare this image with 2.4. The test verifies the same banner and cursor on this opening checkpoint.}
