@@ -57,3 +57,4 @@ version	slug	title
 10.0	compiler-workbench	Ask what a compiler needs
 10.1	native-compiler	Build and link a library at the guest prompt
 10.2	dependencies	Tell make which object depends on a header
+10.3	guest-kernel	Compile a kernel and let the BIOS start it

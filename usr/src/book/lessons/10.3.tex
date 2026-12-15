@@ -1,0 +1,8 @@
+\Step{10.3}{Compile a kernel and let the BIOS start it}
+\Body{The file we want this time is called \Inline{Image}. Find its rule in the guest source under \Inline{/usr/sys/ix}. One prerequisite is a program built from \Inline{tools/build.c}. The rule runs that program on the boot sector, setup code and linked kernel. A compiler alone cannot make a disk boot. Those pieces have to meet in the places the loader expects.}
+\Body{Copy only the build inputs into a new directory on the compiler disk. Give the kernel a fresh short message to print at startup. The seed floppy was built on the host before we chose that message. Inside QEMU, the guest runs its own make, GCC 1.40, assemblers, archiver and linker. The host reads the finished file from the stopped guest and pads it to floppy size.}
+\Body{Now the decisive operation: start a new PC with that floppy. Look for the fresh message and send a short word from the emulated keyboard. A working login on the first machine could never have shown what this reboot shows. You are now running code that a Linux guest compiled.}
+\Borrow{Linux 0.11 Makefile, the Image rule, and \Inline{tools/build.c} assemble boot sector, setup and linked system; attached \Inline{src/0-volume-2} at 09f7de7 supplies the native witness procedure.}
+\Credit{Linus Torvalds, Linux 0.11 Image recipe. \Inline{linux/Makefile}, 41–42.}
+\Lines[B]{10.3-guest-kernel}{linux/Makefile}{41}{42}
+\AtKeys{At the guest prompt try \Inline{cd /usr/sys/ix} and \Inline{make}. For the complete compile, extraction and independent reboot, run the section's host test. The evidence includes the compiler version, build transcript and Image digest.}
