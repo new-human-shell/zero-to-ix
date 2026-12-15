@@ -1,0 +1,5 @@
+\Boundary{5}{An address can have two names}{Before an address changes}{II   /   A UNIX THAT BUILDS ITS KERNEL}
+\Body{Look at a character in the top-left corner of the VGA screen. In the current kernel a store to 0xb8000 reaches that cell. There are two questions hidden in that sentence. Which address did the instruction issue? Which address reached the device? At the moment both answers happen to be the same number.}
+\Body{Keep a working console throughout this chapter. First put the future translation into RAM where QEMU can inspect it. Then ask the processor to use it. Only after those two changes have booted separately will we deliberately make the two answers different.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/boot/head.s}, setup\_\allowbreak{}paging; start with the jwnix timer console.}
+\AtKeys{Boot the chapter entrance. The three-tick message and keyboard still work.}
