@@ -1,0 +1,14 @@
+#!/bin/sh
+# Linux has mounted the ext4 root. Recover the shared ESP by its GPT identity.
+PATH=/bin; export PATH
+[ -c /dev/console ] || mount -t devtmpfs dev /dev
+mount -t sysfs sys /sys
+id=$(cat /etc/ix-esp)
+for entry in /sys/class/block/*/uevent; do
+    grep -qx "PARTUUID=$id" "$entry" || continue
+    disk=$(sed -n 's/^DEVNAME=//p' "$entry")
+    mount -t vfat -o umask=0077 "/dev/$disk" /boot || echo 'ix: ESP unavailable'
+    break
+done
+umount /sys
+exec /init

@@ -1,0 +1,9 @@
+\Step{12.2}{Give an empty disk its first boot menu}
+\Body{An installation has to leave two readers happy. Firmware can read FAT. The running kernel needs a writable filesystem that handles Unix permissions and links. Give the first reader an EFI System Partition and the second a separate ext4 root.}
+\Body{Attach a fresh virtual disk of at least 2 GiB. At the live prompt type \Inline{ix-install blank /dev/vda}. Read the proposed disk name before typing it back. The installer writes a GUID partition table, makes a 128 MiB FAT partition and formats the remaining partition as ext4. xp prints the identity of both partitions. Confirm the new root when xp asks. It copies the twelve-port tree, including the source archives, while leaving its source mounted read-only.}
+\Body{Remove the stick. Fresh x86-64 firmware looks for \Inline{/EFI/BOOT/BOOTX64.EFI}. Here that file contains systemd-boot. Its loader directory contains an entry titled ιχ, pointing to an EFI-stub Linux kernel on the same FAT volume. The options identify the root by GPT partition UUID. The kernel finds ext4 even if a later boot gives the drive a different device name.}
+\Body{Run \Inline{make install-test} for an expendable disk that you can keep. Use \Inline{make run-installed} to return to it. Once ix starts, read /proc/mounts and \Inline{/boot/loader/entries/ix.conf}. The disk has become the only input the emulator needs besides firmware.}
+\Borrow{The partition identity checks and root copy come from new-human-shell/xp at 99fbb6d, \Inline{bin/xp-minimal}, as carried in the attached Volume III port. The boot menu uses the Boot Loader Specification Type 1 linux directive and systemd-boot.}
+\Credit{Prepare the two filesystems and put systemd-boot at the standalone fallback path. \Inline{ix-install}, 37–41.}
+\Lines[C]{12.2-blank-disk}{ix-install}{37}{41}
+\AtKeys{Cold-boot the retained disk with the ISO removed. Read \Inline{/boot/loader/entries/ix.conf} and \Inline{/etc/ix-ports}.}
