@@ -44,3 +44,4 @@ version	slug	title
 7.7	shared-offset	Pass a file position across fork
 8.0	open-files	Who waits at the prompt?
 8.1	wait	Deliver the child's last word
+8.2	exec	Replace the program inside one process

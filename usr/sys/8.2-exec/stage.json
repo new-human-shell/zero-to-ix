@@ -1,0 +1,23 @@
+{
+  "id": "8.2",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_contains": "same bytes, new kernel"
+    },
+    {
+      "screen_contains": "parent reaped child"
+    },
+    {
+      "memory": [
+        "0x31040",
+        "0000000002000000"
+      ]
+    }
+  ],
+  "qemu_args": [
+    "-drive",
+    "file=build/root.img,if=ide,index=1,format=raw"
+  ]
+}

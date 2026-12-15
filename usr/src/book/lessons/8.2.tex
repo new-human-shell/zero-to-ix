@@ -1,0 +1,7 @@
+\Step{8.2}{Replace the program inside one process}
+\Body{A file on disk now contains a familiar executable header followed by machine instructions. Open its inode and check the mode, magic, sizes and entry offset. Read the entire image into a kernel buffer before touching the running program. A failed read must still be able to return an error to the caller. A successful exec will never return to its old instruction stream.}
+\Body{Copy the validated bytes into the child's user pages, zero the remaining space, install its entry address and a fresh user stack, and return from the system call. The new program writes a line and exits. The pid still belongs to the same child, so the old parent can collect its status in the usual way.}
+\Borrow{First Edition Unix, \Inline{src/unix-v1/u2.s} sysexec; Linux 0.01, \Inline{src/linux-0.01/fs/exec.c} do\_\allowbreak{}execve().}
+\Credit{First Edition Unix, \Inline{src/unix-v1/u2.s} sysexec. \Inline{archive/unix-v1/u2.s}, 1–4.}
+\Lines[B]{8.2-exec}{archive/unix-v1/u2.s}{1}{4}
+\AtKeys{The new program prints same bytes, new kernel. Its waiting parent receives status zero.}
