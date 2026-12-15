@@ -9,3 +9,4 @@ version	slug	title
 2.0	real-mode	Name what the next stage inherits
 2.1	selector	Turn a segment into a selector
 2.2	protected-handoff	Move the switch across the handoff
+2.3	call-c	Make the smallest possible round trip through C

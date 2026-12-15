@@ -1,0 +1,8 @@
+\Step{2.3}{Make the smallest possible round trip through C}
+\Body{Write a C function with no arguments. Give it one statement that calls another function with no arguments. Put that second function in NASM. This is a deliberately small test: there is no stack argument whose order we can reverse, no structure whose alignment we can disagree about and no library startup routine to locate.}
+\Body{Build the assembly entry and the C file as 32-bit objects. At this point each object can name a function defined in the other, but neither object has an address for that function. The linker assigns both addresses and fixes the calls. The supplied linker script arranges the output for the physical address that the bootstrap chose. The BIOS continues to load ordinary sectors.}
+\Body{Follow the path to the printed line. The processor reaches assembly, calls gccfunc, and the compiler’s instructions call nasmfunc. If “Successfully linked with C!” appears, control crossed the language boundary. You could still have broken agreement on the calling convention for arguments; we have proved exactly the small case we arranged.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at e56b43d, protectedmode.asm and test.c: call a C symbol from assembly and an assembly symbol from C.}
+\Credit{Jason Wilkes, jwnix e56b43d. \Inline{test.c}, 10–15.}
+\Lines[A]{2.3-call-c}{test.c}{10}{15}
+\AtKeys{Run the checkpoint and find “Successfully linked with C!” on row two. In test.c follow the declaration of nasmfunc to its call.}
