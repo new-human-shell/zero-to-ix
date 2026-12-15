@@ -1,0 +1,7 @@
+\Step{6.5}{Make one instruction return twice}
+\Body{In the previous machine the kernel prepared two independent tasks in advance. Start this one with a single task. When it asks for fork, allocate the second task's memory and copy the caller's bytes and saved registers. Both contexts will resume after the same interrupt instruction. Change the child's saved EAX to zero, and arrange for the parent's EAX to hold the child's pid.}
+\Body{One user program can now choose two paths by looking at the answer. Let the child change a byte in its own copy. Stop the machine and read both physical frames. The distinct data bytes, pids and fork return values test different promises of the same call.}
+\Borrow{First Edition Unix, \Inline{src/unix-v1/u1.s} sysfork; Linux 0.01, \Inline{src/linux-0.01/kernel/fork.c} copy\_\allowbreak{}process().}
+\Credit{The checkpoint implementation. \Inline{kernel/task.c}, 15–18.}
+\Lines[C]{6.5-fork}{kernel/task.c}{15}{18}
+\AtKeys{Compare the data at 0x31010 with 0x33010 in the test. The parent keeps its old byte; the child records its change.}
