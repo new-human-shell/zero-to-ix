@@ -1,0 +1,7 @@
+\Step{7.7}{Pass a file position across fork}
+\Body{A process owns its descriptor slots. The file record those slots name can outlive any one slot. Split these two objects. Keep one slot in each task; point both at the same open-file record after fork. That record owns the byte position and a count of references. Closing a descriptor drops one reference. Reuse the record once its last reference is gone.}
+\Body{Read hello in the first process and let the other continue. If fork copied the whole record by value, both reads would start at position zero. The correct second chunk begins with a space and the word from. We just spent a section making memory private. Here sharing the right object is exactly the point.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/kernel/fork.c} copy\_\allowbreak{}process() file counts and \Inline{fs/read_write.c}; V7 \Inline{usr/sys/h/file.h}.}
+\Credit{The checkpoint implementation. \Inline{kernel/files.c}, 24–26.}
+\Lines[C]{7.7-shared-offset}{kernel/files.c}{24}{26}
+\AtKeys{Look for inherited: followed by the next file bytes. The test reads hello and the following five bytes from the separate process buffers.}

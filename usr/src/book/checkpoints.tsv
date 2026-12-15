@@ -41,3 +41,4 @@ version	slug	title
 7.4	names	Follow a name to its contents
 7.5	descriptor	Remember the next unread byte
 7.6	copy-out	Give the kernel's write a private destination
+7.7	shared-offset	Pass a file position across fork
