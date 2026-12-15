@@ -1,0 +1,23 @@
+{
+  "id": "8.1",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_contains": "parent reaped child"
+    },
+    {
+      "memory": [
+        "0x31040",
+        "0025000002000000"
+      ]
+    },
+    {
+      "screen_contains": "inherited: from"
+    }
+  ],
+  "qemu_args": [
+    "-drive",
+    "file=build/root.img,if=ide,index=1,format=raw"
+  ]
+}

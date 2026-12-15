@@ -43,3 +43,4 @@ version	slug	title
 7.6	copy-out	Give the kernel's write a private destination
 7.7	shared-offset	Pass a file position across fork
 8.0	open-files	Who waits at the prompt?
+8.1	wait	Deliver the child's last word
