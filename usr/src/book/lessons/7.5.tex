@@ -1,0 +1,7 @@
+\Step{7.5}{Remember the next unread byte}
+\Body{Make the pathname lookup happen once, at open. Put the resulting inode into an open-file record with a position initially equal to zero. Give the calling program a small integer naming that record. Standard input and the two output descriptors already occupy zero, one and two, so this first regular file gets three.}
+\Body{Have the user program request five bytes at a time. The kernel returns the number actually read and advances the stored position by that many bytes. On the last request the count can be smaller than five. A subsequent read returns zero at end of file. If you forget to update the position, the program keeps finding hello at the start.}
+\Borrow{First Edition Unix, \Inline{src/unix-v1/u1.s} sysread; attached \Inline{src/unix/unix-in-c/s2.c} sys\_\allowbreak{}read; V7 \Inline{usr/sys/sys/rdwri.c} readi().}
+\Credit{The checkpoint implementation. \Inline{kernel/files.c}, 22–24.}
+\Lines[C]{7.5-descriptor}{kernel/files.c}{22}{24}
+\AtKeys{The guest prints fd3: hello from the Minix disk, assembled from several requests through the same descriptor.}
