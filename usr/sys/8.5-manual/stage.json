@@ -1,0 +1,69 @@
+{
+  "id": "8.5",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_at": [
+        1,
+        0,
+        "j$ "
+      ]
+    },
+    {
+      "type": "sh\n"
+    },
+    {
+      "screen_contains": "ix$"
+    },
+    {
+      "type": "cat\n"
+    },
+    {
+      "screen_contains": "hello from the Minix disk"
+    },
+    {
+      "type": "probe\n"
+    },
+    {
+      "screen_contains": "same bytes, new kernel"
+    },
+    {
+      "screen_contains": "child exited 0"
+    },
+    {
+      "type": "man cat\n"
+    },
+    {
+      "screen_contains": "CAT(1)"
+    },
+    {
+      "type": "man missing\n"
+    },
+    {
+      "screen_contains": "no manual entry"
+    },
+    {
+      "type": "/bin/man man\n"
+    },
+    {
+      "screen_contains": "MAN(1)"
+    },
+    {
+      "type": "/bin/man\n"
+    },
+    {
+      "screen_contains": "usage: man NAME"
+    },
+    {
+      "type": "help\n"
+    },
+    {
+      "screen_contains": "commands:"
+    }
+  ],
+  "qemu_args": [
+    "-drive",
+    "file=build/root.img,if=ide,index=1,format=raw"
+  ]
+}

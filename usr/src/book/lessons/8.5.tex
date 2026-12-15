@@ -1,0 +1,7 @@
+\Step{8.5}{Ask the system how to use itself}
+\Body{Put two little files under \Inline{/usr/man/man1}, one for cat and one for man. Put a real executable at \Inline{/bin/man}. Its whole job is to build a pathname from the topic, open the file and copy its bytes to standard output. The shell now accepts man and a name, or an absolute executable path and one argument. The program that knows where pages live is on disk alongside the pages.}
+\Body{How does the word cat survive exec? It lives in the old shell's memory, which we are about to replace. Collect the short argument strings before committing the new image. Copy them into the child's new stack, then construct the argc, argv and empty-envp words that Linux 0.01 expects. The assembly entry clears the x86 direction flag before calling C with that stack. GCC may use a forward string copy for the pathname prefix; a set flag would make it copy backwards. In the guest, run man cat and man missing. One command finds a real directory entry. The other exercises the failed lookup and returns to the shell.}
+\Borrow{Research V7, \Inline{usr/man/man1/man.1} and \Inline{bin/man}; Linux 0.01, \Inline{src/linux-0.01/fs/exec.c} create\_\allowbreak{}tables(); Thompson and Ritchie's First Edition Unix Programmer’s Manual, attached \Inline{src/unix-man-1971/README.md}.}
+\Credit{The checkpoint implementation. \Inline{rootfs/user/man.c}, 31–34.}
+\Lines[C]{8.5-manual}{rootfs/user/man.c}{31}{34}
+\AtKeys{Enter sh, then man cat, man missing, and \Inline{/bin/man} man. Expect CAT(1), no manual entry, and MAN(1).}

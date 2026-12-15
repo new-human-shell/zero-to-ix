@@ -1,0 +1,7 @@
+#!/bin/sh
+# Display the very same manual bytes that the 8.5 Minix image installs.
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+case "${1:-}" in cat|man) exec cat "$root/usr/man/man1/$1.1";; esac
+echo 'usage: bin/man cat | bin/man man' >&2
+exit 2
