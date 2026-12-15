@@ -1,0 +1,20 @@
+{
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_at": [
+        2,
+        0,
+        "Successfully linked with C!"
+      ]
+    },
+    {
+      "cursor": [
+        2,
+        27
+      ]
+    }
+  ],
+  "id": "2.4"
+}
