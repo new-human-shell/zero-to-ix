@@ -1,0 +1,5 @@
+\Boundary{7}{A name can outlive the kernel}{Hand one process a stream of bytes}{II   /   A UNIX THAT BUILDS ITS KERNEL}
+\Body{One process already knows how to write. Its next useful act might be to read a command. We have a keyboard, but a scan code is an awkward thing for a program to depend on. A program would rather say where to put some bytes and how many it can accept. Later the very same request should be able to read a file on a disk.}
+\Body{Keep three things separate as you build this chapter: where bytes live, which open file an integer denotes, and how many bytes the caller has already consumed. A line of input will get us started before we attach another drive.}
+\Borrow{First Edition Unix, \Inline{src/unix-v1/u6.s} readi and rtty; the attached \Inline{src/unix/unix-in-c/s2.c} sys\_\allowbreak{}read translation.}
+\AtKeys{Boot the entrance and repeat the copy-on-write test. The two processes still have distinct private results.}

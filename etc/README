@@ -1,0 +1,1 @@
+The installed ix system reads /etc/ix-ports to find its ports. This source tree acquires the corresponding manifest at the modern kernel handoff. Earlier Minix root builders live with the version of the kernel that consumes their images.

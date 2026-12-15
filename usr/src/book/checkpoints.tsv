@@ -34,3 +34,4 @@ version	slug	title
 6.4	schedule	Use a tick to change who runs
 6.5	fork	Make one instruction return twice
 6.6	copy-on-write	Postpone the copy until the first write
+7.0	two-processes	Hand one process a stream of bytes
