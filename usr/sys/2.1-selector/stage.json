@@ -1,0 +1,28 @@
+{
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_at": [
+        1,
+        77,
+        "32!"
+      ]
+    },
+    {
+      "register": [
+        "cr0",
+        "0x1",
+        "0x1"
+      ]
+    },
+    {
+      "register": [
+        "cs",
+        "0xffff",
+        "0x8"
+      ]
+    }
+  ],
+  "id": "2.1"
+}

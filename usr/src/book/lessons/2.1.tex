@@ -1,0 +1,8 @@
+\Step{2.1}{Turn a segment into a selector}
+\Body{Find the jump with 0x0008 to the left of the colon. Earlier we would multiply that number by sixteen. Here its upper bits select entry one in the global descriptor table. The table entry gives the processor the base, limit and attributes for this code segment. A flat base lets the kernel keep talking about familiar addresses after the switch.}
+\Body{Read the three operations leading up to the jump. LGDT publishes the table’s location and length. Reading and rewriting CR0 enables protected mode while preserving its other settings. The far jump reloads the code segment using the new descriptor. A NASM BITS directive affects encoding; it cannot perform any of these runtime jobs.}
+\Body{There is a point during the sequence at which an interrupt would arrive under an agreement the kernel has not finished establishing. Jason keeps external interrupts disabled through the handoff. The 32-bit code paints a short signature at the edge of the screen. The test reads CR0 and CS as a second, independent way of telling which mode produced it.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at 29454d2, stagetwo.asm: load a descriptor table, set CR0.PE and reload CS. Jason compares this sequence with Linux 0.01 in his own comments.}
+\Credit{Jason Wilkes, jwnix 29454d2. \Inline{stagetwo.asm}, 49–52.}
+\Lines[A]{2.1-selector}{stagetwo.asm}{49}{52}
+\AtKeys{Look for 32! at the right edge of row one. CR0 bit zero should be set and CS should read 0x0008.}
