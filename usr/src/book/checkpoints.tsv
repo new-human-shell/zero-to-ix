@@ -20,3 +20,4 @@ version	slug	title
 4.0	jwnix-console	What does a key do?
 4.1	erase	Erase one cell
 4.2	scroll	Find room for line twenty-six
+4.3	tick	Wait without spinning

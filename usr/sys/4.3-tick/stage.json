@@ -1,0 +1,16 @@
+{
+  "id": "4.3",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_contains": "three timer interrupts"
+    },
+    {
+      "type": "xyz"
+    },
+    {
+      "screen_contains": "xyz"
+    }
+  ]
+}
