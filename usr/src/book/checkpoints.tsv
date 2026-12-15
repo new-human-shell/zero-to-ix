@@ -8,3 +8,4 @@ version	slug	title
 1.3	second-entry	Give the second file an entry point
 2.0	real-mode	Name what the next stage inherits
 2.1	selector	Turn a segment into a selector
+2.2	protected-handoff	Move the switch across the handoff

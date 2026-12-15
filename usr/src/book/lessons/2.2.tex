@@ -1,0 +1,8 @@
+\Step{2.2}{Move the switch across the handoff}
+\Body{The preceding stage did two jobs in its second file. It entered protected mode and then used it. Open the two versions of \Inline{boot.asm} beside each other. The descriptor-table load and the CR0 change now come before the transfer to the loaded program. One far jump can both install the selector and land at the load address.}
+\Body{The disk still has to be read while BIOS services are available. Follow the first stage in chronological order: set up real-mode addresses, fill in the disk packet, issue the BIOS read, load the descriptor table and enable protected mode. Once execution crosses the far jump, the second file can assume that the code selector is already valid. It must still establish the data and stack state its instructions require.}
+\Body{This small division of labor is why we can introduce another language next. C will have one entry contract. It will not need a prelude that knows how to change a real-mode code segment into a protected-mode selector.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at 0d932f3, boot.asm and stagetwo.asm: let the bootstrap enter protected mode and hand its new environment to the loaded program.}
+\Credit{Jason Wilkes, jwnix 0d932f3. \Inline{boot.asm}, 73–76.}
+\Lines[A]{2.2-protected-handoff}{boot.asm}{73}{76}
+\AtKeys{Boot and read “Entered protected mode!” on the second row. The test looks for the separate 32! signature on that row as well.}
