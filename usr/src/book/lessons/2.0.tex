@@ -1,0 +1,8 @@
+\Boundary{2}{Call a C function}{Name what the next stage inherits}{I   /   JWNIX}
+\Body{Here is the opening state of the C chapter. Reboot the exact image from 1.3. It already has a way to find bytes on disk, place them in memory and execute the first byte. Write down what is still implicit. Instructions are decoded in a 16-bit default environment. A segment and an offset participate in finding a physical address. The second file can use these rules because both halves happened to agree on them.}
+\Body{A C compiler needs a more precise agreement. It will emit a particular instruction set and expect a particular stack, register convention and placement of addresses. We will give it a 32-bit execution environment in two steps: first change mode inside the second file, then move that responsibility into the bootstrap so the loaded file can begin life in the new mode.}
+\Body{Before changing anything, identify exactly where the second stage first makes itself visible. Keeping that observation through the next two changes lets us tell a broken handoff from a broken C call later.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at 5b40cbb, stagetwo.asm: use a named entry and a screen witness to specify the handoff before changing processor modes.}
+\Credit{Jason Wilkes, jwnix 5b40cbb. \Inline{stagetwo.asm}, 14–20.}
+\Lines[A]{2.0-real-mode}{stagetwo.asm}{14}{20}
+\AtKeys{Build 1.3 and 2.0 locally. Compare their \Inline{build/os.img} files with \Inline{cmp}; it should exit successfully.}
