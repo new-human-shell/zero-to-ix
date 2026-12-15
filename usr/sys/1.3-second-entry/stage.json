@@ -1,0 +1,35 @@
+{
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_at": [
+        0,
+        0,
+        "JasonWnix is booting..."
+      ]
+    },
+    {
+      "screen_at": [
+        0,
+        77,
+        "OK!"
+      ]
+    },
+    {
+      "screen_at": [
+        1,
+        0,
+        "Entered stage two..."
+      ]
+    },
+    {
+      "register": [
+        "cr0",
+        "0x1",
+        "0x0"
+      ]
+    }
+  ],
+  "id": "1.3"
+}

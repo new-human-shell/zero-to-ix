@@ -5,3 +5,4 @@ version	slug	title
 1.0	one-sector	Count the bytes you already own
 1.1	disk-read	Fetch an instruction from the next sector
 1.2	origin	Move the origin without moving the label
+1.3	second-entry	Give the second file an entry point

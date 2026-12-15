@@ -1,0 +1,8 @@
+\Step{1.3}{Give the second file an entry point}
+\Body{Two stages can share a disk without sharing a stack convention, a source file or a starting address. Look inside \Inline{stagetwo.asm}. The label named \_\allowbreak{}start sits just before calls that initialize the cursor, print a message and advance the cursor. In this flat-image build, booting a disk does not cause a loader to search a symbol table for that name. Placement is what puts the first instruction under the pending jump.}
+\Body{Find the source that draws OK! and the source that draws the greeting in the next row. If the first sign appears and the greeting does not, you already know which side of the transfer to investigate. Check the block count, the packet destination and the jump target in that order.}
+\Body{Treat the two binaries as separate things you can measure. Open the Makefile. The dependency chain assembles the sector, assembles the payload, concatenates them and pads the image. A successful assembly of either file says nothing by itself about their agreement at boot.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at 5b40cbb, boot.asm and stagetwo.asm: split the two instruction streams into named programs with a definite start.}
+\Credit{Jason Wilkes, jwnix 5b40cbb. \Inline{stagetwo.asm}, 14–20.}
+\Lines[A]{1.3-second-entry}{stagetwo.asm}{14}{20}
+\AtKeys{Boot and find OK! at columns 77–79 of the first row and “Entered stage two...” in the next. CR0.PE remains clear.}
