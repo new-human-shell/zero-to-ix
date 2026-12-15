@@ -1,0 +1,8 @@
+\Step{1.2}{Move the origin without moving the label}
+\Body{The next two messages have different authors in the same program. The bootstrap prints “JasonWnix is booting...” and the loaded file prints “Entered stage two...”. The second stage now runs with a code segment of zero. Follow the far jump first and then work backward to the destination address in the packet.}
+\Body{A label assembled with an origin is a number. Changing the origin changes that number before a single CPU instruction has run. Loading DS changes what the CPU does with the number at runtime. Confusing the two can leave SI pointing at a perfectly ordinary piece of RAM that never contained a disk-address packet.}
+\Body{Physical zero also holds the real-mode interrupt table. On this SeaBIOS path the teaching shim first asks the firmware to read into physical 0x10000. Only after the BIOS routine has returned does it disable interrupts and copy the sixteen sectors down to zero. This keeps the low-memory placement Jason wanted without destroying firmware data during its own disk operation. Read the two destination assignments in the shim in their order of execution.}
+\Borrow{Jason Wilkes, \Inline{src/jwnix} at 2068431, jasonwnix.asm: make ORG, data-segment addressing and the far jump agree. The copy through high memory in book-read-low.inc comes from the attached teaching edition.}
+\Credit{Jason Wilkes, jwnix 2068431. \Inline{jasonwnix.asm}, 82–84.}
+\Lines[A]{1.2-origin}{jasonwnix.asm}{82}{84}
+\AtKeys{Find “Entered stage two...” on the second row. The test checks CS is now zero.}
