@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+PATH=/usr/local/bin:/bin:/usr/bin
+export PATH
+cd /usr/src/lab
+gcc -O -c cell.c
+ar rcs libcell.a cell.o
+gcc -O -c show.c
+gcc -o show show.o libcell.a
+./show > actual
+echo 'row two, column seven = 167' > expected
+cmp actual expected
+cat actual
+echo 'lab4 ok'

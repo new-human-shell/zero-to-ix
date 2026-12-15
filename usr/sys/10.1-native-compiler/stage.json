@@ -1,0 +1,35 @@
+{
+  "drive": "floppy",
+  "ram_mb": 16,
+  "qemu_args": [
+    "-drive",
+    "file=build/devel.img,format=raw,if=none,id=hd",
+    "-device",
+    "ide-hd,drive=hd,bus=ide.0,unit=0,cyls=410,heads=16,secs=38,bios-chs-trans=none",
+    "-rtc",
+    "base=1991-12-08T12:00:00,clock=vm"
+  ],
+  "timeout": 35,
+  "checks": [
+    {
+      "screen_contains": "[/usr/root]#"
+    },
+    {
+      "type": "man cat\n"
+    },
+    {
+      "screen_contains": "CAT(1)"
+    },
+    {
+      "type": "sh /usr/src/lab/check\n"
+    },
+    {
+      "screen_contains": "row two, column seven = 167"
+    },
+    {
+      "screen_contains": "lab4 ok"
+    }
+  ],
+  "id": "10.1",
+  "image": "build/kernel/os.img"
+}
