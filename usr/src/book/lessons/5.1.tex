@@ -1,0 +1,7 @@
+\Step{5.1}{Write the map on paper, then in RAM}
+\Body{Draw a page directory with its first entry pointing to a page table. Each table entry combines a physical page address with permission bits in the low end. Four-kilobyte pages have twelve zero address bits there, so the two fit in one word. Fill the first table so that virtual page n names physical page n. With 1,024 entries the result covers the first four MiB.}
+\Body{Fill the directory and load its address into CR3. Leave translation disabled. This is a rare opportunity to examine the map while errors in it still leave the ordinary console usable. For example, the second entry of the low table must name page one and carry the present and writable bits.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/boot/head.s}, setup\_\allowbreak{}paging and the pg0 directory entry.}
+\Credit{The checkpoint implementation. \Inline{kernel/pages.c}, 5–9.}
+\Lines[C]{5.1-page-tables}{kernel/pages.c}{5}{9}
+\AtKeys{Run the section test. It reads CR3 as 0x20000 and reads 03 10 00 00 in the second table entry while CR0.PG is clear.}

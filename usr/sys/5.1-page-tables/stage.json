@@ -1,0 +1,36 @@
+{
+  "id": "5.1",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_contains": "page tables ready"
+    },
+    {
+      "register": [
+        "cr3",
+        "0xfffff000",
+        "0x20000"
+      ]
+    },
+    {
+      "memory": [
+        "0x20000",
+        "03100200"
+      ]
+    },
+    {
+      "memory": [
+        "0x21004",
+        "03100000"
+      ]
+    },
+    {
+      "register": [
+        "cr0",
+        "0x80000000",
+        "0x0"
+      ]
+    }
+  ]
+}
