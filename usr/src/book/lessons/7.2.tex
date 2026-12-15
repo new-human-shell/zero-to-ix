@@ -1,0 +1,7 @@
+\Step{7.2}{Read sector zero of the other drive}
+\Body{Attach a second, file-backed IDE drive to the emulated PC. The first disk starts the kernel; the second will hold the files it reads. Write a simple driver for this particular controller. It selects a sector, waits for data and transfers one sector's words through the data port. The exercise deliberately names the emulated IDE hardware. A modern NVMe drive offers a different programming interface.}
+\Body{Read sector zero and examine the first partition entry. Check the boot signature and partition type, then decode the little-endian starting sector. At this checkpoint the kernel only reports where the partition begins. We can test the driver without yet knowing what a directory looks like.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/kernel/hd.c}, hd\_\allowbreak{}out() and partition setup; Research Unix's block/device distinction in \Inline{src/unix-v1/u6.s} readi.}
+\Credit{The checkpoint implementation. \Inline{kernel/minix.c}, 10–13.}
+\Lines[C]{7.2-disk}{kernel/minix.c}{10}{13}
+\AtKeys{Check the boot line Minix partition at LBA 0x003f. The second drive was constructed with its partition beginning at sector 63.}

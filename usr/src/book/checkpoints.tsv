@@ -36,3 +36,4 @@ version	slug	title
 6.6	copy-on-write	Postpone the copy until the first write
 7.0	two-processes	Hand one process a stream of bytes
 7.1	line	Return one edited line
+7.2	disk	Read sector zero of the other drive
