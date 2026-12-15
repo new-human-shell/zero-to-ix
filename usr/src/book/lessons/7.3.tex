@@ -1,0 +1,7 @@
+\Step{7.3}{Ask the disk which format it speaks}
+\Body{The partition table supplies a sector position. Minix counts 1,024-byte filesystem blocks. Our drive transfers 512-byte sectors, so each block takes two reads starting at the partition's base plus twice the block number. Make that conversion in one place and use it to fetch block one, the superblock.}
+\Body{Read the small integers in their on-disk order. The magic number identifies the format, and the log-zone-size field tells us whether this simple block calculation is enough. Here we accept the 14-character-name format with one block per zone. A mistaken unit can produce successful disk reads from the wrong place. The observed magic word makes that error visible.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/fs/super.c}, read\_\allowbreak{}super(), and \Inline{include/linux/fs.h}; the on-disk format comes from Minix V1.}
+\Credit{The checkpoint implementation. \Inline{kernel/minix.c}, 29–32.}
+\Lines[C]{7.3-superblock}{kernel/minix.c}{29}{32}
+\AtKeys{The partition line is followed by Minix magic 0x137f. Compare the value with the root image builder's superblock.}

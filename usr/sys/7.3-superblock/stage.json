@@ -1,0 +1,17 @@
+{
+  "id": "7.3",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "screen_contains": "Minix magic 0x137f"
+    },
+    {
+      "screen_contains": "type a line"
+    }
+  ],
+  "qemu_args": [
+    "-drive",
+    "file=build/root.img,if=ide,index=1,format=raw"
+  ]
+}
