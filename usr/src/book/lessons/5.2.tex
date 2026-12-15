@@ -1,0 +1,7 @@
+\Step{5.2}{Make instruction fetch use the map}
+\Body{Read CR0 into a register and set bit 31. Keep the protected-mode bit and the other control bits as they were. The instruction immediately after the write must itself be fetched through the page tables. This is why we gave the running kernel, its stack, its interrupt handlers and its text display identity mappings before making the change.}
+\Body{Print a short sentence after the control-register write. Seeing it means the CPU fetched instructions, used a stack, and reached the display on the new side of the boundary. The test also asks QEMU for CR0 and CR3. A screen that stayed lit from the previous boot would have very little to say about either register.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/boot/head.s}, setup\_\allowbreak{}paging's CR0 write.}
+\Credit{Linux 0.01, \Inline{src/linux-0.01/boot/head.s}, setup\_\allowbreak{}paging's CR0 write. \Inline{archive/linux-0.01/boot/head.s}, 1–3.}
+\Lines[B]{5.2-translate}{archive/linux-0.01/boot/head.s}{1}{3}
+\AtKeys{Look for same screen, paging on. The test checks both PE and PG in CR0.}

@@ -23,3 +23,4 @@ version	slug	title
 4.3	tick	Wait without spinning
 5.0	timer-console	Before an address changes
 5.1	page-tables	Write the map on paper, then in RAM
+5.2	translate	Make instruction fetch use the map
