@@ -1,0 +1,7 @@
+\Step{4.1}{Erase one cell}
+\Body{Type A and press Backspace. Moving the hardware cursor left leaves an A on the glass. Writing a space in the current cell leaves the A there too. Do the operations in order: find the preceding position, erase that cell with the current attribute, then redraw the cursor. At column zero on a later row the preceding position is column 79 of the row above. At the origin there is no preceding cell.}
+\Body{Read the erase branch in terminal.c. Setting the column to the width before the common decrement saves us from having two copies of the erase operation. Linux's console supplies the idea of erasing an attributed cell. The choice to cross the left margin belongs to this keyboard experiment.}
+\Borrow{Linux 0.01, \Inline{src/linux-0.01/kernel/console.c}, del(); jwnix \Inline{kernel/terminal.c}, terminal\_\allowbreak{}putchar().}
+\Credit{The checkpoint implementation. \Inline{kernel/terminal.c}, 94–100.}
+\Lines[C]{4.1-erase}{kernel/terminal.c}{94}{100}
+\AtKeys{Type A, Backspace, Enter, Backspace, Z. The Z appears in the last column of the preceding row.}

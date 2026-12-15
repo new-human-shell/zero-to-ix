@@ -1,0 +1,54 @@
+{
+  "id": "4.1",
+  "image": "build/os.img",
+  "drive": "ide",
+  "checks": [
+    {
+      "cursor": [
+        11,
+        0
+      ]
+    },
+    {
+      "key": "a"
+    },
+    {
+      "key": "backspace"
+    },
+    {
+      "cursor": [
+        11,
+        0
+      ]
+    },
+    {
+      "screen_at": [
+        11,
+        0,
+        " "
+      ]
+    },
+    {
+      "key": "ret"
+    },
+    {
+      "key": "backspace"
+    },
+    {
+      "cursor": [
+        11,
+        79
+      ]
+    },
+    {
+      "key": "z"
+    },
+    {
+      "screen_at": [
+        11,
+        79,
+        "z"
+      ]
+    }
+  ]
+}
