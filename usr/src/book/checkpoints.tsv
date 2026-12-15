@@ -63,3 +63,4 @@ version	slug	title
 11.1	ix-abi	Boot the twelve-line system
 11.2	source-shelf	Put the source beside the running system
 12.0	the-source-machine	Decide what survives the power switch
+12.1	installation-medium	Boot the installer from a USB stick

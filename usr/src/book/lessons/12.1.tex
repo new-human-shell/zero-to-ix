@@ -1,0 +1,9 @@
+\Step{12.1}{Boot the installer from a USB stick}
+\Body{The running ix guest has twelve ports. How do we give that tree to a machine with an empty disk? If the installation program lives on that empty disk, we already have a chicken-and-egg problem. Put the program on the stick instead.}
+\Body{Turn the complete root into a compressed SquashFS image. Put it on an ISO beside the kernel and a small installer initramfs. Limine starts the kernel and hands it that initramfs. Its init mounts devtmpfs, proc and sys, then looks for the volume containing system.sfs. A USB stick and an optical drive have different Linux names. Mount a candidate read-only and inspect its contents to find the right one.}
+\Body{Run \Inline{make iso}. In the guest, type \Inline{cat /proc/mounts} and follow the two mounts. First comes the real device mounted at /cd. Then \Inline{/dev/loop0} exposes the SquashFS at /payload. Read /payload/etc/ix-ports and choose a source from /payload/usr/src. The shell is running from RAM, so you can examine the whole distribution before choosing a destination.}
+\Body{For the test, OVMF sees an xHCI controller and a USB storage device containing the exact ISO bytes. It has no drive attached as a CD-ROM. Seeing \Inline{/dev/sda} mounted read-only and all twelve lines on the medium proves this is the same route a disk imaging tool uses.}
+\Borrow{The attached ix tree, \Inline{src/0-volume-3/volume3/install/init} and media.py, puts the runnable image on a read-only medium. The ix xp port supplies Limine v12.11.3, which loads Linux from an El Torito image or the same bytes written to USB.}
+\Credit{The live init locates the installer payload on different device families. \Inline{init}, 12–16.}
+\Lines[C]{12.1-installation-medium}{init}{12}{16}
+\AtKeys{Boot the ISO, run cat /payload/etc/ix-ports, and find the two read-only mounts in /proc/mounts.}
