@@ -12,12 +12,12 @@ previous = None
 print("Typesetting Zero to ιχ…", flush=True)
 for _ in range(6):
     result = subprocess.run([os.environ.get("LUALATEX", "lualatex"), "-halt-on-error", "-interaction=nonstopmode",
-                    "-jobname=Zero-to-ix", "-output-directory="+str(out), "book.tex"],
+                    "-jobname=zero-to-ix", "-output-directory="+str(out), "book.tex"],
                     cwd=book, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if result.returncode:
         raise SystemExit(result.stdout.decode(errors="replace"))
     refs = tuple(p.read_bytes() if p.exists() else b"" for p in
-                 (out/"Zero-to-ix.toc",out/"Zero-to-ix.out",out/"Zero-to-ix.aux"))
+                 (out/"zero-to-ix.toc",out/"zero-to-ix.out",out/"zero-to-ix.aux"))
     if refs == previous:
         break
     previous = refs

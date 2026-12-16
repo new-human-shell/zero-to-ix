@@ -77,12 +77,12 @@ def bind(pages, disk, first):
 
 if __name__ == "__main__":
     first = sys.argv[1] == "first"
-    target = OUT / ("Zero-to-ix-0.0.pdf" if first else "Zero-to-ix.pdf")
+    target = OUT / ("zero-to-ix-0.0.pdf" if first else "zero-to-ix.pdf")
     with tempfile.TemporaryDirectory(dir=OUT) as folder:
         disk = Path(folder) / target.name
         if not first:
             from disk import build
             build(disk)
-        bind((OUT/"print/Zero-to-ix.pdf").read_bytes(), disk, first)
+        bind((OUT/"print/zero-to-ix.pdf").read_bytes(), disk, first)
         disk.replace(target)
     print(target)

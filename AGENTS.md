@@ -15,12 +15,12 @@ type `exit`. Use `make test` for installation on a disposable QEMU disk.
 Rebuild the PDF from the manuscript and its actual listings with `make book`.
 The book and first program are published at `https://new-human-shell.org/#zero-to-ix`.
 
-Keep `usr/obj/book/Zero-to-ix.pdf` bootable as the sole read-only disk in
+Keep `usr/obj/book/zero-to-ix.pdf` bootable as the sole read-only disk in
 `make boot-book`. Use the last installer from the catalog, its pinned Limine
 and the same ix filesystem. Keep guest edits in RAM, expose the book disk at
-`/Zero-to-ix.pdf` and put the book sources in `/usr/src/zero-to-ix`. Run
+`/zero-to-ix.pdf` and put the book sources in `/usr/src/zero-to-ix`. Run
 `make test-book` to check the PDF pages and boot both editions.
 
 `make first-book` makes the small web edition with the actual 0.0 program.
-Copy `usr/obj/book/Zero-to-ix-0.0.pdf` to `site/zero-to-ix.pdf` in
+Copy `usr/obj/book/zero-to-ix-0.0.pdf` to `site/zero-to-ix.pdf` in
 `thedynamiclinker/new-human-shell.org`. Keep the full disk out of Git.

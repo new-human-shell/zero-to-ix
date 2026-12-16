@@ -35,7 +35,7 @@ boot-book: book
 	@$(PYTHON) -B $(TOOLS)/disk.py
 book-book-simple:
 	@qemu-system-x86_64 -cpu max -m 2G -nographic -no-reboot \
-		-drive file="$(ZERO_OBJ)/book/Zero-to-ix.pdf",if=virtio,format=raw,readonly=on
+		-drive file="$(ZERO_OBJ)/book/zero-to-ix.pdf",if=virtio,format=raw,readonly=on
 test-book: book
 	@$(PYTHON) -B $(TOOLS)/test-book.py
 test-all:

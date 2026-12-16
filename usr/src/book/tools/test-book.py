@@ -50,7 +50,7 @@ def ix():
     guest = test["Guest"](command(), PDF.with_name("boot.log"), 900)
     try:
         guest.until("ix # ")
-        guest.enter("head -c 8 /Zero-to-ix.pdf; echo")
+        guest.enter("head -c 8 /zero-to-ix.pdf; echo")
         guest.until(r"^%PDF-1\.7\r?\n")
         test["enter_checked"](guest, "cd /usr/src/zero-to-ix && test -s usr/sys/0.0-one-cell/boot.asm && "
                               "test -x usr/src/ix/port/src/sys/toybox/build && cmp /etc/ix-ports etc/ix-ports && "
@@ -66,7 +66,7 @@ def ix():
 
 if __name__ == "__main__":
     original = text(PDF.parent / "print" / PDF.name)
-    small = PDF.with_name("Zero-to-ix-0.0.pdf")
+    small = PDF.with_name("zero-to-ix-0.0.pdf")
     letter(small, read(small, original))
     read(PDF, original)
     ix()

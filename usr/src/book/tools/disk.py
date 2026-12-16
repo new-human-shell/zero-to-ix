@@ -9,7 +9,7 @@ import sys
 
 from checkpoint import BOOK, ROOT, WORK, catalog, select, snapshot
 
-PDF = WORK / "book/Zero-to-ix.pdf"
+PDF = WORK / "book/zero-to-ix.pdf"
 
 
 def source_tree(dest):

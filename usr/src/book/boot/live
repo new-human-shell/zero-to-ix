@@ -27,7 +27,7 @@ mount -t squashfs -o ro /dev/loop0 /payload
 mount -t tmpfs tmpfs /tmp
 mkdir /tmp/edits /tmp/work /ix
 mount -t overlay overlay -o lowerdir=/cd/pages:/payload,upperdir=/tmp/edits,workdir=/tmp/work /ix
-ln -s "$disk" /ix/Zero-to-ix.pdf
-echo 'The book is /Zero-to-ix.pdf. Try head -c 8 /Zero-to-ix.pdf'
+ln -s "$disk" /ix/zero-to-ix.pdf
+echo 'The book is /zero-to-ix.pdf. Try head -c 8 /zero-to-ix.pdf'
 echo 'Read the source in /usr/src/zero-to-ix. Changes live in RAM until you exit.'
 exec switch_root /ix /init

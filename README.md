@@ -24,7 +24,7 @@ Each numbered section gives you another machine you can boot. Follow a keystroke
 | `make diff AT=6.5` | What changed since 6.4 |
 | `make test AT=6.5` | The QEMU checks for that section |
 | `make first-book` | All the pages with the first machine in the boot sector |
-| `make book` | The full ix system in `usr/obj/book/Zero-to-ix.pdf` |
+| `make book` | The full ix system in `usr/obj/book/zero-to-ix.pdf` |
 | `make boot-book` | Build the book and boot that very PDF in QEMU |
 | `make book-book-simple` | Boot the existing PDF directly in QEMU |
 | `make test-book` | Read both PDFs, verify the A and exercise all twelve ports |
@@ -34,7 +34,7 @@ Each numbered section gives you another machine you can boot. Follow a keystroke
 With the [host tools](usr/src/book/BUILD.md#host-tools) installed, run `make boot-book`. The first build fetches the pinned ix inputs. Leave the first menu entry selected. At `ix #`, ask the computer for the first eight bytes of its boot disk.
 
 ```sh
-head -c 8 /Zero-to-ix.pdf
+head -c 8 /zero-to-ix.pdf
 echo
 cat /etc/ix-ports
 cat /usr/src/zero-to-ix/usr/sys/0.0-one-cell/boot.asm
