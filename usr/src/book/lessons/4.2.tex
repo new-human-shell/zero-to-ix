@@ -1,7 +1,10 @@
 \Step{4.2}{Find room for line twenty-six}
-\Body{Write a word near the bottom of the screen and keep pressing Enter. The display still has twenty-five rows. To make another one, move the contents of row one into row zero, then row two into row one, and continue down the screen. A cell is a character and its color together. Copy the whole cell so colored words move with their ink.}
-\Body{Put the operation in newline(). When a lower row exists, set the column to zero and advance. On the last row, keep the row number, shift the cells, then fill the exposed row with spaces. The forward copy is intentional: a higher source row survives until its turn to be read.}
-\Borrow{Linux 0.01, \Inline{src/linux-0.01/kernel/console.c}, lf() and scrup(); jwnix's 80-column VGA terminal.}
-\Credit{The checkpoint implementation. \Inline{kernel/terminal.c}, 96–99.}
+\Body{There are twenty-five lines on the screen. Suppose we'd like twenty-six.}
+\Body{Well, which one are you least interested in?}
+\Body{Let's say the top one. Copy line 1 onto line 0, line 2 onto line 1, etc. We've now got two copies of the bottom line, so we're free to erase one of them. There's your new line.}
+\Body{Try doing that in the opposite order, starting at the bottom. How many copies of the last line do you wind up with?}
+\Body{Find \Inline{newline}. We go back to column zero either way. If there's another row below us we just add one to the row number. If we're already at the bottom we leave the number alone and move the rest of the world up a line. Copy the whole sixteen-bit cell so the color of a letter goes with it, then fill the last row with spaces.}
+\Borrow{See \Inline{lf()} and \Inline{scrup()} in \Inline{src/linux-0.01/kernel/console.c}. We're using the same idea on the 80-column VGA terminal from jwnix.}
+\Credit{Our version. \Inline{kernel/terminal.c}, 96–99.}
 \Lines[C]{4.2-scroll}{kernel/terminal.c}{96}{99}
-\AtKeys{At the initial typing position enter top, fourteen newlines, then bottom. The test reads top at row 10 and bottom at row 24.}
+\AtKeys{Type \Inline{top} right where we left the cursor. Hit Enter fourteen times and type \Inline{bottom}. The test finds top on row 10 and bottom on row 24. What row was top on when you typed it?}

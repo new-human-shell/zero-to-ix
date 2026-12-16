@@ -1,7 +1,11 @@
 \Step{5.3}{Write a letter through a second address}
-\Body{Keep the direct VGA address. Now replace entry 1022 in the low page table with the physical page containing the same display. Which virtual address selects that entry? Multiply 1022 by 4096. The result is 0x3fe000. Reload CR3 so an older cached translation cannot hide the change.}
-\Body{Store the word 0x0e56 at that high address. The low byte is the letter V and the next byte is its attribute. The physical display and the original mapping should show the same cell. We have changed the meaning of an address while leaving the device and the instruction for storing a word intact.}
-\Borrow{Linux 0.01, \Inline{src/linux-0.01/mm/memory.c}, put\_\allowbreak{}page(); jwnix's original top-left VGA demonstration.}
-\Credit{The checkpoint implementation. \Inline{kernel/pages.c}, 24–26.}
+\Body{Let's leave the definition of \Inline{0xb8000} alone and give the upper left hand corner of the screen another name.}
+\Body{Pick a number. I picked 1022. Go to entry 1022 of our page table and put the address of the page containing the beginning of the VGA screen there too. Reload CR3 so the processor can't get away with remembering what we told it last time.}
+\Body{Ok, what's the new name?}
+\Body{Each page takes up 4,096 addresses. So page 1022 starts at 1022 times 4,096, which, for the benefit of those of us who don't do arithmetic in hexadecimal in our heads, is \Inline{0x3fe000}.}
+\Body{Write \Inline{0x0e56} there. The 56 is a V and the 0e is its color. Now go back and read what we have at the \emph{old} address.}
+\Body{How many V's did we write?}
+\Borrow{\Inline{put_page()} in Linux 0.01, \Inline{src/linux-0.01/mm/memory.c}. The upper left hand corner's the same one we used in jwnix.}
+\Credit{Our version. \Inline{kernel/pages.c}, 24–26.}
 \Lines[C]{5.3-alias}{kernel/pages.c}{24}{26}
-\AtKeys{Look for V at the top left. The test independently reads 56 0e from physical address 0xb8000.}
+\AtKeys{There's a V in the upper left hand corner. We wrote it at \Inline{0x3fe000}. The test looks at physical address \Inline{0xb8000} and finds \Inline{56 0e}.}

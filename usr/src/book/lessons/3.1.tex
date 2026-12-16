@@ -1,8 +1,11 @@
 \Step{3.1}{Ask the controller until it answers}
-\Body{Type a, then b. Read \Inline{keyboard.c} while considering how much machinery hides behind those two characters. Port 0x64 supplies status. The low bit reports that the output buffer contains a byte for the CPU. Only then does the kernel read port 0x60. A scan code identifies a key event. A table and the modifier state turn that into a character.}
-\Body{The main function calls the terminal input handler in a loop. The visible response is quick because the processor can keep asking as long as it needs to. The price is equally clear: every moment spent waiting for the next key is a moment inside that polling loop. The guest has no second program to run yet.}
-\Body{Now hit Enter. The desired behavior has two parts. The row increases and the column returns to zero. Typing c makes both conditions observable: it must land beneath a rather than beneath the old cursor after b. This is the first round trip in the book in which the reader supplies the data.}
-\Borrow{Jason Wilkes, \Inline{src/jwnix} at 44b3ae8, kmain.c, keyboard.c and terminal.c: poll the PS/2 status port, translate scan codes and echo input.}
+\Body{Type a lowercase a.}
+\Body{Ok, who decided that was an a? You hit exactly the same key you'd have hit if you'd wanted a capital A.}
+\Body{Take a look at \Inline{keyboard.c}. The number we get from the keyboard (a “scan code”) tells us about something that happened to a key. There's an a in one table and an A in the same spot in another table. One of the things we have to remember in between keystrokes is whether or not you're holding down Shift.}
+\Body{Now look at how we got the number. Read port \Inline{0x64}. Is the low bit on? No? Read port \Inline{0x64}. Is the low bit on? No? Read port \Inline{0x64}.}
+\Body{That's called polling. When the answer's yes there's a byte waiting for us in the controller's output buffer. We read it from port \Inline{0x60}. The main loop keeps calling the terminal's input routine, so we can devote pretty much the entire processing power of the computer to waiting for you to type a b.}
+\Body{Which is fine, actually. We don't have a second program for it to run yet.}
+\Borrow{\Inline{src/jwnix} at 44b3ae8. Follow a keystroke from the PS/2 controller to the screen in \Inline{kmain.c}, \Inline{keyboard.c} and \Inline{terminal.c}.}
 \Credit{Jason Wilkes, jwnix 44b3ae8. \Inline{kmain.c}, 11–19.}
 \Lines[A]{3.1-poll-keyboard}{kmain.c}{11}{19}
-\AtKeys{Type ab, Enter, c. You should find ab together on row three, c at column zero on row four and the cursor one cell to its right.}
+\AtKeys{Type \Inline{ab}, hit Enter, then type \Inline{c}. Look for \Inline{ab} on row 3. Did the c wind up right under the a? Then we both went down a line \emph{and} went back to column zero. The cursor should be just to the right of the c.}

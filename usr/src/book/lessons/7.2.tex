@@ -1,7 +1,10 @@
 \Step{7.2}{Read sector zero of the other drive}
-\Body{Attach a second, file-backed IDE drive to the emulated PC. The first disk starts the kernel; the second will hold the files it reads. Write a simple driver for this particular controller. It selects a sector, waits for data and transfers one sector's words through the data port. The exercise deliberately names the emulated IDE hardware. A modern NVMe drive offers a different programming interface.}
-\Body{Read sector zero and examine the first partition entry. Check the boot signature and partition type, then decode the little-endian starting sector. At this checkpoint the kernel only reports where the partition begins. We can test the driver without yet knowing what a directory looks like.}
-\Borrow{Linux 0.01, \Inline{src/linux-0.01/kernel/hd.c}, hd\_\allowbreak{}out() and partition setup; Research Unix's block/device distinction in \Inline{src/unix-v1/u6.s} readi.}
-\Credit{The checkpoint implementation. \Inline{kernel/minix.c}, 10–13.}
+\Body{We've already read stuff off a disk. Why are we writing a disk driver?}
+\Body{Go back to the part in Chapter 1 where we read the disk. Who did the reading?}
+\Body{The BIOS. We're going to do it ourselves this time. And just so there's no question about which disk we're reading, let's give QEMU another one. As far as the computer you're sitting at is concerned it's a file. As far as the little computer inside it is concerned it's a second IDE drive. The first one still gets us started.}
+\Body{There's a fairly short conversation you can have with this particular controller. Tell it which sector you'd like, wait till the data's ready and read a sector's worth of words out of its data port. If you try to have the same conversation with a modern NVMe drive you're going to be disappointed.}
+\Body{Read sector zero. Check the signature at the end and the type of the first partition. There's a number in that partition's entry telling us which sector it starts at, low byte first. With any luck we can find the filesystem without knowing a damn thing about how to find a file in it.}
+\Borrow{For \Inline{hd_out()} and the partitions, see Linux 0.01, \Inline{src/linux-0.01/kernel/hd.c}. For the distinction between blocks and devices, see \Inline{readi} in First Edition Unix, \Inline{src/unix-v1/u6.s}.}
+\Credit{Our version. \Inline{kernel/minix.c}, 10–13.}
 \Lines[C]{7.2-disk}{kernel/minix.c}{10}{13}
-\AtKeys{Check the boot line Minix partition at LBA 0x003f. The second drive was constructed with its partition beginning at sector 63.}
+\AtKeys{We put the partition at sector 63 when we made the second disk. See if the kernel agrees. \Inline{Minix partition at LBA 0x003f}.}

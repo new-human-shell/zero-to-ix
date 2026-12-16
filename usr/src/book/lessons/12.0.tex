@@ -1,5 +1,11 @@
-\Boundary{12}{Give the machine a disk of its own}{Decide what survives the power switch}{III   /   THE INSTALLED MACHINE}
-\Body{Start the guest and ask it for the source of xp. The recipes know their way around the tree, the installed compiler works, and Linux can hand a network socket to Codex. Yet every edit you make in this guest lives in a RAM filesystem. Shut the machine down and the next boot starts with the same bytes we first packed.}
-\Body{A disk installation gives three objects separate homes. The firmware needs a loader on a FAT partition. The loader needs a kernel it can read there. The running kernel needs to find the ext4 partition where you intend to keep your files. We will first prove that the removable installer starts, then give an empty disk all three pieces, then add one entry beside an existing operating system.}
-\Borrow{Research Unix V7's \Inline{usr/src} and \Inline{usr/sys} trees motivate taking the source along. Jason's ix at 8ba3a9f supplies the twelve-port root we carry unchanged. The Boot Loader Specification supplies the text-entry format for the disk chapter.}
-\AtKeys{Run make 12 and read \Inline{/etc/ix-ports}. Type sh /book/sources.sh to verify the resident source archives. Try writing a file in /tmp and starting a fresh copy of this checkpoint.}
+\Boundary{12}{Turning it off}{Decide what survives the power switch}{III   /   THE INSTALLED MACHINE}
+\Body{Make a file.}
+\Body{Turn the computer off.}
+\Body{Turn it back on.}
+\Body{Where's your file?}
+\Body{We can compile C, find the source code to the program that installed the source code, and get Linux to open a socket for Codex. But we'd be hard pressed to keep a grocery list on this thing. The whole filesystem we're playing with lives in RAM. Every time we start over we get back the exact collection of bytes we packed up in the first place.}
+\Body{I'd like to be able to turn my computer off.}
+\Body{Let's work backwards. When Linux starts, it needs to find the filesystem with my stuff on it. We'll use ext4 for that. To start Linux we need a program that knows where we put the kernel. And the firmware needs to find \emph{that} program. We'll put both of those on a FAT partition the firmware can read.}
+\Body{First let's get the installer itself to boot. Then we'll try the whole thing on an empty disk. Finally we'll see how little we can get away with changing on a computer that already has a perfectly good operating system on it.}
+\Borrow{We borrowed the idea of taking \Inline{usr/src} and \Inline{usr/sys} along from Research Unix V7. The twelve ports are the ones in ιχ at 8ba3a9f. The Boot Loader Specification tells us how to write the menu entries.}
+\AtKeys{Run \Inline{make 12}. Look at \Inline{/etc/ix-ports}, find the source for xp and try \Inline{sh /book/sources.sh}. Make a file in \Inline{/tmp}. Start a fresh copy of this machine and see how much of that you can still find.}

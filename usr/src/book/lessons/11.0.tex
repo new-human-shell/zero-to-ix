@@ -1,5 +1,9 @@
-\Boundary{11}{Give ix the machine it expects}{Which machine can this machine build?}{III   /   THE INSTALLED MACHINE}
-\Body{Boot this entrance and look at the compiler prompt one more time. GCC runs on the kernel it helps build. The assembler and linker write ordinary files on the Minix disk. When the BIOS loads the product, it knows nothing about the compiler that produced those bytes. This is the point at which we can carry the development process inside the machine.}
-\Body{Keep the result of the second build. Its first keyboard interrupt establishes something a byte comparison cannot tell us on its own. A processor has entered our freshly built image, initialized its devices and returned control to a human. Now imagine handing that system a program from the ix disk. The first mismatch arrives before the program can print its name. The following section changes the machine that will load it.}
-\Borrow{The attached Linux 0.11 development disk, the kernel Makefile and \Inline{init/main.c}. The two-generation experiment repeats the compile-and-boot cycle from section 10.4.}
-\AtKeys{Run make 11.0 ACTION=test. The second generation must boot under QEMU and accept input. Compare its image size and digest with those of its parent.}
+\Boundary{11}{A fairly large step}{Which machine can this machine build?}{III   /   THE INSTALLED MACHINE}
+\Body{We've got a computer we can use to build a computer. In particular, we can use it to build \emph{that very computer}.}
+\Body{I don't know about you, but I'd like to sit here for a minute.}
+\Body{Look at the prompt. GCC runs on the kernel it helped to make. The assembler and the linker put files on a Minix disk. By the time the BIOS gets ahold of the first 512 bytes of the result, it has no more idea where they came from than it did when we gave it our A.}
+\Body{Hang on to the second kernel we made. We know something about it that we'd never have found out by comparing two files, even if we'd sat there and compared every byte by hand. We booted it. It got far enough along in the process of figuring out how to be a computer that we could interrupt it by hitting a key.}
+\Body{Ok. Can we run the copy of Codex that comes with ιχ on it?}
+\Body{How far do you think we'd get?}
+\Borrow{The Linux 0.11 development disk, the kernel Makefile and \Inline{init/main.c}. We're repeating the two builds and reboots from 10.4.}
+\AtKeys{Run \Inline{make 11.0 ACTION=test}. Compare the sizes and hashes of the two images. Then find the part where the second kernel, running in QEMU, answered the keyboard.}

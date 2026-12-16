@@ -1,16 +1,26 @@
-\Front{opening}{One letter is enough}
-\Body{What is the smallest question you can ask a computer and still tell, from the other side of the room, whether it answered? Put an A in the top-left cell. Stop there. Before the machine has a keyboard driver, a filesystem, a process, or even a second sector of code, you already have a test.}
-\Body{Jason Wilkes kept his early answers to questions like this one in jwnix. We'll follow his commits until a person can type at the machine. Then we'll open the Unix and Linux source beside it. A character at a time is enough for echo. A line at a time is better for a shell. A shell becomes much more interesting when two commands really are two different programs, and both can open the same file. Each step begins with something you can already do.}
-\Body{The way to read this book is with two terminals. Leave the emulator in one. In the other, compare two directories, change one small thing and boot it again. In the first lesson, change the letter. Later, change what a child returns to its parent. When there is a compiler inside the guest, give its kernel a new message and ask the computer to build the machine that will print it.}
-\Body{At the far end, ιχ has a compiler, networking, a real Codex client and an installer. There is a deliberate jump from the self-hosting teaching kernel to a prepared modern Linux kernel. The numbered page at that jump identifies exactly what we bring across. You can still put the last little kernel and the first modern one on the bench side by side.}
-\Front{numbers}{The number is the machine}
-\Body{From the repository's top directory, try these commands. The first opens the guest. The second boots the same code and has the test harness inspect it.}
+\Front{opening}{How to type the letter A}
+\Body{Suppose I asked you to write me a program that printed the letter A.}
+\Body{Actually, forget the program. Just type an A.}
+\Body{Ok, how'd you do that?}
+\Body{I mean, I know how \emph{you} did it. How'd the A get all the way from the keyboard to the screen? And if at some point in the explanation we find ourselves saying something like “and then the operating system takes care of that,” well, that's sort of unfortunate, since the thing I'd like us to do in this book is to write the operating system.}
+\Body{So let's make the problem considerably easier by letting me tell you ahead of time which letter you're gonna type.}
+\Body{A.}
+\Body{There. Now we can get rid of the keyboard. For that matter we can get rid of the filesystem, all the processes, and all but the first sector of the disk. And if we can get an A to show up in the upper left hand corner of the screen, we'll be able to tell from across the room whether our program ran.}
+\Body{The first few chapters are largely a history of me screwing around with this sort of thing back in 2014. I called the result jwnix. We'll go through my old commits until you can type whatever you want. Then we'll start reading the source code to Unix and Linux. It's nice to be able to type a letter and have the computer hand it right back to you. It'd be considerably nicer if it'd wait till you finished a sentence before deciding what to do about it. Pretty soon we'll have a shell, and two different programs that can both read the same file.}
+\Body{I'd suggest reading this book with two terminals open. Leave the little computer running in one of them. In the other, compare two successive versions of it, change something, and boot it again. Change the A. Change the number a dying process leaves its parent. Eventually, when we've got a C compiler running on the little computer, change the message its kernel prints when it boots.}
+\Body{Then have the little computer build you another copy of itself that says that.}
+\Body{There's a fairly enormous jump near the end of the book. We'll put the kernel we just built next to a ready-made modern Linux kernel and say exactly what we're borrowing. We'll end up with ιχ, complete with a compiler, networking, a real copy of Codex and a program to install the whole thing on a disk.}
+\Front{numbers}{You can boot a page of this book}
+\Body{Go to the top of the repository and type the first of these. When you're done looking at the A, quit the emulator and type the second.}
 \RunLine{make 0.0}
 \RunLine{make test AT=0.0}
-\Body{A whole number is the entrance to its chapter. For example, \Inline{make 1} and \Inline{make 1.0} boot the machine you earned at the end of chapter zero. The first change belonging to chapter one is \Inline{make 1.1}. Every entrance has its own commit, full source directory and boot test.}
+\Body{The second one boots the same computer and has another program look at it for you. In this particular case the program goes to considerably more trouble than you probably did to convince itself that that's an A.}
+\Body{What if you want to see how we got from one page to the next?}
 \RunLine{make list}
 \RunLine{make where AT=1.1}
 \RunLine{make diff AT=1.1}
-\Body{The versioned directories live under \Inline{usr/sys}. You can give any two of them directly to \Inline{diff -ru}. Build products go under \Inline{usr/obj}, leaving the two source trees easy to compare. \Inline{make} boots the last version in the current checkout. \Inline{make book} builds its manuscript and \Inline{make test-all} boots its entire history.}
-\Body{To start on an x86-64 Linux host you need Python 3.11 or newer, GNU Make, NASM and QEMU for x86. The C chapters add GCC and GNU binutils. The short host manual in \Inline{usr/src/book/BUILD.md} lists the tools for the historical compiler, firmware, final media and LuaLaTeX.}
-\Body{Black is Jason's voice and the default for new text. Historical source from Ken, Linus and their collaborators is red. The new explanations, tests and teaching code are blue. Each section names the idea's source independently of the ink used for its implementation.}
+\Body{The first one lists the machines, the second tells you where I put the source for 1.1, and the third shows you what we changed to get there. All the versions live under \Inline{usr/sys}. Pick any two directories you like and hand them to \Inline{diff -ru}. The stuff we make out of them goes in \Inline{usr/obj}, so you don't have to read a list of ways in which two binary files differ.}
+\Body{I've repeated myself at the beginning of every chapter. For instance, \Inline{make 1} is short for \Inline{make 1.0}, which gives you the machine you had at the \emph{end} of Chapter 0. Even the repeats get their own commit, a complete copy of the source, and a boot test. To see the first thing we changed in Chapter 1, type \Inline{make 1.1}.}
+\Body{Plain old \Inline{make} boots the last machine in your checkout. \Inline{make book} makes the book. \Inline{make test-all} goes back to the beginning and boots the whole history.}
+\Body{I'm assuming you're on an x86-64 Linux machine with Python 3.11 or later, GNU Make, NASM and QEMU for x86. We'll need GCC and GNU binutils when we get to C. See \Inline{usr/src/book/BUILD.md} for the rest, including the old compiler, the firmware, the installation media and LuaLaTeX.}
+\Body{A word about the colors. Black is me. It's also what you get if you don't specify a color. Red is Ken, Linus and company. Blue is the new commentary, tests and code written for the book. Who wrote a particular line and who came up with the idea are two different questions. Hence the little notes about where we got the ideas.}

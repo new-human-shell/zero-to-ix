@@ -1,7 +1,13 @@
 \Step{4.1}{Erase one cell}
-\Body{Type A and press Backspace. Moving the hardware cursor left leaves an A on the glass. Writing a space in the current cell leaves the A there too. Do the operations in order: find the preceding position, erase that cell with the current attribute, then redraw the cursor. At column zero on a later row the preceding position is column 79 of the row above. At the origin there is no preceding cell.}
-\Body{Read the erase branch in terminal.c. Setting the column to the width before the common decrement saves us from having two copies of the erase operation. Linux's console supplies the idea of erasing an attributed cell. The choice to cross the left margin belongs to this keyboard experiment.}
-\Borrow{Linux 0.01, \Inline{src/linux-0.01/kernel/console.c}, del(); jwnix \Inline{kernel/terminal.c}, terminal\_\allowbreak{}putchar().}
-\Credit{The checkpoint implementation. \Inline{kernel/terminal.c}, 94–100.}
+\Body{Type an A. Now, how do we get rid of it?}
+\Body{Move the cursor back one.}
+\Body{Ok. There's the cursor. There's the A.}
+\Body{Well then write a space.}
+\Body{Fine. Start over and write a space where the cursor was after you typed the A. There's the A again.}
+\Body{We have to do \emph{both}, in the right order. Figure out where the previous cell is, put a space there in the current color, then redraw the cursor.}
+\Body{Look at the Backspace part of \Inline{terminal_putchar} in \Inline{terminal.c}. Why on earth have we set the column to 80 on a screen whose columns go from 0 to 79? Because the very next thing we're going to do is subtract one. This way the same code does the erasing whether we crossed the left margin or not. At (0,0) there's no previous cell, so we leave it alone.}
+\Body{We got the idea of erasing a letter along with its color from Linux. Going back up a line when we run out of line was our decision.}
+\Borrow{Compare \Inline{del()} in Linux 0.01's \Inline{src/linux-0.01/kernel/console.c} with \Inline{terminal_putchar()} in \Inline{kernel/terminal.c} in jwnix.}
+\Credit{Our version. \Inline{kernel/terminal.c}, 94–100.}
 \Lines[C]{4.1-erase}{kernel/terminal.c}{94}{100}
-\AtKeys{Type A, Backspace, Enter, Backspace, Z. The Z appears in the last column of the preceding row.}
+\AtKeys{Type A, Backspace, Enter, Backspace, Z. Where'd the Z go? You should find it at the far right of the line you were on before you hit Enter.}

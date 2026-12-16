@@ -1,8 +1,11 @@
 \Step{9.2}{Catch the loader doing work too soon}
-\Body{Put two short pieces of code eight kilobytes apart in one file. The first piece prints a message and waits for Enter. The second piece prints a different message. Put a question to the machine before touching the keyboard: does the second piece already occupy physical memory?}
-\Body{The lab installs the new executable on a copy of our familiar Minix disk. Its 0.10 kernel takes the BIOS drive parameters from setup. This release crossing gives us the same file-based experiment on a later kernel with a stable memory layout. The assembler pads the gap between the two pieces so an accidental fall through the first page cannot explain our result.}
-\Body{When the first message appears, the test reads the present bit in the guest's page tables for linear addresses \Inline{0x10000000} and \Inline{0x10002000}. Both bits are one. Find \Inline{read_area} inside \Inline{do_execve}. The caller hands it the sum of the text and initialized data lengths. The kernel has already paid for the second page before our program takes its first step toward it.}
-\Borrow{Linux 0.10, \Inline{fs/exec.c}, read\_\allowbreak{}area; attached \Inline{src/0-volume-2} at 3723d85, \Inline{rootfs/user/pages.asm}. Compare Linux 0.01 \Inline{fs/exec.c} for the earlier eager read.}
-\Credit{Linus Torvalds, Linux 0.10 eager executable read. \Inline{linux/fs/exec.c}, 420–423.}
+\Body{I've written a program in two pieces. The first piece prints a message and waits for you to hit Enter. The second piece prints another message. I've asked the assembler to put the beginning of the second piece 8,192 bytes after the beginning of the first one. So one's on the first page, the other's on the third, and there's a whole page of absolutely nothing in between. There's an explicit jump across the gap.}
+\Body{Run \Inline{/bin/pages}. When you see the first message, leave the keyboard alone.}
+\Body{Where's the third page?}
+\Body{“On the disk” is certainly right. Is it \emph{also} in memory?}
+\Body{For this experiment we've put \Inline{/bin/pages} on a copy of our Minix disk and moved up to Linux 0.10. It gets the BIOS's information about the drives from the setup code, and gives us a nice predictable memory layout for the next few experiments.}
+\Body{While you're sitting there deciding whether or not to hit Enter, the test looks up \Inline{0x10000000} and \Inline{0x10002000} in the page tables. Both present bits are one. Look for \Inline{read_area} inside \Inline{do_execve}. How much did we ask it to read? All the code plus all the initialized data. We've gone to the trouble of reading the third page even if you sit there for the rest of your life.}
+\Borrow{Compare \Inline{read_area} in \Inline{fs/exec.c} in Linux 0.10 and 0.01. The experiment comes from \Inline{rootfs/user/pages.asm} in \Inline{src/0-volume-2} at 3723d85.}
+\Credit{Linus Torvalds, reading the whole program in Linux 0.10. \Inline{linux/fs/exec.c}, 420–423.}
 \Lines[B]{9.2-eager-pages}{linux/fs/exec.c}{420}{423}
-\AtKeys{Type \Inline{/bin/pages}. Observe \Inline{first page waiting}. Press Enter for \Inline{third page waiting}, and Enter again for the child status. Run \Inline{make test} to inspect the translations during the pauses.}
+\AtKeys{Run \Inline{/bin/pages}. At \Inline{first page waiting} hit Enter. At \Inline{third page waiting} hit Enter again to get the child's status. \Inline{make test} looks at the page tables while the program's waiting.}

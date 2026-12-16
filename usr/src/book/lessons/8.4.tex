@@ -1,7 +1,10 @@
 \Step{8.4}{Compile the prompt as an ordinary program}
-\Body{Move the command loop into a small C program and place the executable at \Inline{/bin/sh}. At the j\$ prompt, enter sh. The assembly program calls exec and the C shell's ix\$ prompt appears in the same process. Try the existing probe. The new shell can still make a child and wait while that child runs a disk executable.}
-\Body{To make these files useful on another kernel, give the user program an address space that starts at zero. Link its text there. User code and data selectors translate its offsets to the actual window; kernel system calls translate user pointers themselves before dereferencing them. Preserve the user's data selectors across interrupts. This section combines those mechanical changes so the same C binary can run unchanged on the early Linux machine ahead.}
-\Borrow{Linux 0.01, \Inline{src/linux-0.01/kernel/fork.c} copy\_\allowbreak{}mem() and \Inline{fs/exec.c}; First Edition Unix \Inline{src/unix-v1/sh.s}; V7 \Inline{usr/src/cmd/cat.c}.}
-\Credit{The checkpoint implementation. \Inline{rootfs/user/sh.c}, 16–21.}
+\Body{Let's teach the shell one more word. \Inline{sh}.}
+\Body{Type it. The \Inline{j$} turns into an \Inline{ix$}. What just happened?}
+\Body{We wrote a shell in C, compiled it and put it in a file called \Inline{/bin/sh}. All the first shell has to do when you say \Inline{sh} is \Inline{exec} that file. So how many shells are running?}
+\Body{One. The new one's got the old one's process number. Try \Inline{probe}. We can still have a child run a program off the disk and wait for it to finish.}
+\Body{I've snuck in a fairly substantial change here for the benefit of a computer we haven't built yet. I'd like to run this very same binary on an early version of Linux. So as far as the C program knows, its little universe starts at zero. We link its code there. The user code and data selectors let the processor turn those offsets into addresses starting at \Inline{0x400000}. Save the user's data selectors across interrupts. And when the kernel gets a pointer from the program, it has to do the addition itself before using it.}
+\Borrow{See \Inline{copy_mem()} in Linux 0.01, \Inline{src/linux-0.01/kernel/fork.c}, and \Inline{fs/exec.c}. For the shell and \Inline{cat} compare First Edition Unix, \Inline{src/unix-v1/sh.s}, and V7, \Inline{usr/src/cmd/cat.c}.}
+\Credit{Our version. \Inline{rootfs/user/sh.c}, 16–21.}
 \Lines[C]{8.4-c-shell}{rootfs/user/sh.c}{16}{21}
-\AtKeys{Type sh at j\$, then cat and probe at ix\$. Check that the probe exits and you can issue another command.}
+\AtKeys{Say \Inline{sh} to \Inline{j$}. Say \Inline{cat} and \Inline{probe} to \Inline{ix$}. When the child exits, which shell asks you what to do next?}

@@ -1,8 +1,10 @@
 \Step{1.3}{Give the second file an entry point}
-\Body{Two stages can share a disk without sharing a stack convention, a source file or a starting address. Look inside \Inline{stagetwo.asm}. The label named \_\allowbreak{}start sits just before calls that initialize the cursor, print a message and advance the cursor. In this flat-image build, booting a disk does not cause a loader to search a symbol table for that name. Placement is what puts the first instruction under the pending jump.}
-\Body{Find the source that draws OK! and the source that draws the greeting in the next row. If the first sign appears and the greeting does not, you already know which side of the transfer to investigate. Check the block count, the packet destination and the jump target in that order.}
-\Body{Treat the two binaries as separate things you can measure. Open the Makefile. The dependency chain assembles the sector, assembles the payload, concatenates them and pads the image. A successful assembly of either file says nothing by itself about their agreement at boot.}
-\Borrow{Jason Wilkes, \Inline{src/jwnix} at 5b40cbb, boot.asm and stagetwo.asm: split the two instruction streams into named programs with a definite start.}
+\Body{How does the computer know to start at \Inline{_start}?}
+\Body{It doesn't.}
+\Body{Open \Inline{stagetwo.asm}. Just after \Inline{_start} we initialize the cursor, print a greeting and move the cursor down a line. We're free to call that spot anything we want. By the time our first program jumps into our second program there's nobody around to look up the name. With a flat image like this one, we have to arrange for the first instruction to \emph{be} where we jump.}
+\Body{The two programs happen to live on the same disk. They can have different source files, different starting addresses and even different ideas about what to do with a stack. Look at the Makefile. We assemble each one separately, stick the two files together and pad the result. Suppose the assembler's perfectly happy with both of them. What have we learned about whether the first one knows where to find the second?}
+\Body{Find the lines that write \Inline{OK!} and the ones that write the greeting. If you get the former and miss the latter, check how many blocks we read, where the packet said to put them and where we jumped, in that order.}
+\Borrow{\Inline{src/jwnix} at 5b40cbb. Find the jump in \Inline{boot.asm} and the place it lands in \Inline{stagetwo.asm}.}
 \Credit{Jason Wilkes, jwnix 5b40cbb. \Inline{stagetwo.asm}, 14–20.}
 \Lines[A]{1.3-second-entry}{stagetwo.asm}{14}{20}
-\AtKeys{Boot and find OK! at columns 77–79 of the first row and “Entered stage two...” in the next. CR0.PE remains clear.}
+\AtKeys{Look in columns 77 through 79 of the top line for \Inline{OK!}. “Entered stage two...” should be on the next line. We're still in real mode. CR0.PE is clear.}

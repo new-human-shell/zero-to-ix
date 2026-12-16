@@ -1,8 +1,10 @@
 \Step{2.3}{Make the smallest possible round trip through C}
-\Body{Write a C function with no arguments. Give it one statement that calls another function with no arguments. Put that second function in NASM. This is a deliberately small test: there is no stack argument whose order we can reverse, no structure whose alignment we can disagree about and no library startup routine to locate.}
-\Body{Build the assembly entry and the C file as 32-bit objects. At this point each object can name a function defined in the other, but neither object has an address for that function. The linker assigns both addresses and fixes the calls. The supplied linker script arranges the output for the physical address that the bootstrap chose. The BIOS continues to load ordinary sectors.}
-\Body{Follow the path to the printed line. The processor reaches assembly, calls gccfunc, and the compiler’s instructions call nasmfunc. If “Successfully linked with C!” appears, control crossed the language boundary. You could still have broken agreement on the calling convention for arguments; we have proved exactly the small case we arranged.}
-\Borrow{Jason Wilkes, \Inline{src/jwnix} at e56b43d, protectedmode.asm and test.c: call a C symbol from assembly and an assembly symbol from C.}
+\Body{Here's the entire job description of our first C function.}
+\Body{Call an assembly language function.}
+\Body{This may seem like a fairly roundabout way of calling an assembly language function, given that we're already writing in assembly language. But look what we get to find out. Can I call a function you've written in C? Can you call one I've written in assembly? Can we each do that without having the slightest idea where the other guy's function is?}
+\Body{Assemble my part and compile yours. We now have two 32-bit object files. Each has a name for something in the other file and a place where it'd be awfully convenient to have an address instead. The linker figures out both addresses and fixes up the calls. The linker script tells it where the bootstrap's going to put the result. As far as the BIOS knows it's still reading sectors.}
+\Body{Follow the calls. Assembly calls \Inline{gccfunc}, which calls \Inline{nasmfunc}, which tells us we did it. We've avoided the whole business of starting up a C library, aligning structures and agreeing on the order in which to put arguments on a stack. So far all we've proved about passing arguments is that we're in complete agreement about how to pass none whatsoever.}
+\Borrow{\Inline{src/jwnix} at e56b43d. Find the call into C in \Inline{protectedmode.asm} and the call back into assembly in \Inline{test.c}.}
 \Credit{Jason Wilkes, jwnix e56b43d. \Inline{test.c}, 10–15.}
 \Lines[A]{2.3-call-c}{test.c}{10}{15}
-\AtKeys{Run the checkpoint and find “Successfully linked with C!” on row two. In test.c follow the declaration of nasmfunc to its call.}
+\AtKeys{Find \Inline{nasmfunc} twice in \Inline{test.c}. Which one's the call? Boot it and look for “Successfully linked with C!” on row 2.}

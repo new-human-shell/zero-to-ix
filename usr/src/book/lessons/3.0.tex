@@ -1,8 +1,12 @@
-\Boundary{3}{Give the keyboard a turn}{Give the reader a place to type}{I   /   JWNIX}
-\Body{Boot 2.4 once more. An output routine can finish and leave a perfectly convincing cursor behind. That cursor tells you where a writer last put it. It does not imply that anybody in the machine will look at a keystroke.}
-\Body{Make an inventory of what a keyboard path would need. A device has to make a byte available. Something has to notice that the byte arrived. A decoder has to turn a key number into a printable character or a control action, and the terminal must update its own position. We have the last of those mechanisms for ordinary letters. We can reuse it for echo.}
-\Body{The next exercises will change who waits. First the kernel asks the controller again and again for a byte. Later the processor runs the keyboard handler only when the device requests attention. Keep the same short typing experiment for both builds. If a and b appear in adjacent cells and Enter takes the next character to the left edge, each piece of that path has left something you can see.}
-\Borrow{Jason Wilkes, \Inline{src/jwnix} at 33dc83d, kmain.c: measure the empty input position with the hardware cursor before adding a reader.}
+\Boundary{3}{The other end of the A}{Give the reader a place to type}{I   /   JWNIX}
+\Body{There's something slightly dishonest about that cursor.}
+\Body{I mean, look at it. What does it look like it's waiting for you to do?}
+\Body{Go ahead and do it.}
+\Body{See? I can leave the cursor blinking there for the rest of your life without ever once looking to see if you typed anything. All it tells us is where the last guy who wrote something left it. And so far that guy's always been me.}
+\Body{I'd like you to be able to change the A to a B without having to reassemble the operating system.}
+\Body{What are we missing? Somewhere there's a device that'll give us a number when you hit a key. We have to notice when it's got a number for us and figure out which key it means. Sometimes that'll give us a letter and sometimes it'll tell us to do something, like go down a line. Once we have a letter we already know how to put it on the screen. So we know how to do the last part of echoing a keystroke.}
+\Body{We'll do the first part twice. First we'll ask over and over again if you've typed anything. Then we'll see if we can get the keyboard to interrupt us when you do.}
+\Borrow{\Inline{src/jwnix} at 33dc83d. In \Inline{kmain.c}, follow the cursor to the spot where you'd expect the first thing you type to appear.}
 \Credit{Jason Wilkes, jwnix 33dc83d. \Inline{kmain.c}, 57–61.}
 \Lines[A]{3.0-output-only}{kmain.c}{57}{61}
-\AtKeys{Compare this image with 2.4. The test verifies the same banner and cursor on this opening checkpoint.}
+\AtKeys{Boot 3.0 and compare it with 2.4. Same message, same cursor. In both of the versions we're about to write, try typing \Inline{ab}, Enter and \Inline{c}. Where should the c go?}

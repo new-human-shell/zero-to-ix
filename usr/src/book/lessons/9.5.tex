@@ -1,8 +1,11 @@
 \Step{9.5}{Let one writer leave the shared page}
-\Body{What happens if one reader writes? Its page-table entry is present and read-only, so the processor traps before the store takes effect. Enter \Inline{un_wp_page}. When another mapping still needs the frame, allocate a fresh page, decrement the old reference count, point the writer at the new frame and copy the old contents. Return to the same store instruction.}
-\Body{Keep the parent alive while the child changes one byte. The harness first sees two read-only entries for the same frame. After the store it finds two different frames. In the writer's entry the hardware has raised the dirty bit. The parent checks the original byte directly and reports its own observation.}
-\Body{The previous kernel already had a mechanism for breaking write protection. This section puts it under a new experiment. It also exercises an important rule for the next reader: a frame that has acquired private changes can no longer stand for the file's untouched contents.}
-\Borrow{Linux 0.11, \Inline{mm/memory.c} un\_\allowbreak{}wp\_\allowbreak{}page and try\_\allowbreak{}to\_\allowbreak{}share (dirty and present bits); attached \Inline{src/0-volume-2} at 7368338 supplies the two-reader write probe.}
-\Credit{Linus Torvalds, Linux 0.11 private-copy sequence in the staged memory manager. \Inline{linux/mm/memory.c}, 206–210.}
+\Body{There's a byte on the first page of the program whose value is 17. You'd like your copy of it to be 73.}
+\Body{I'd like mine to be 17.}
+\Body{So apparently we were a little premature in using the word “copy.”}
+\Body{Try to write the 73. You get a fault before you've even changed the 17. This time the page's there. You just don't have permission to write on it. Find \Inline{un_wp_page}. If there's still somebody else using the page, get a new one, subtract one from the old one's reference count, point your entry at the new one and copy the contents. \emph{Now} you can try to write the 73 again.}
+\Body{We've had the code for handling that fault for a while. What's new here is the experiment. Keep the parent around. Look at the two read-only entries pointing to the same frame. Have the child change the byte. Look again. Two frames. On the child's entry the processor's turned on a bit called the “dirty” bit.}
+\Body{Why did we insist on a clean page a minute ago? Suppose a third person came along and wanted to run this program. Would you want to give them your 73?}
+\Borrow{Find \Inline{un_wp_page} and the dirty and present bits in \Inline{try_to_share} in Linux 0.11's \Inline{mm/memory.c}. The experiment with the two readers is in \Inline{src/0-volume-2} at 7368338.}
+\Credit{Linus Torvalds, making a private copy the way Linux 0.11 does it. \Inline{linux/mm/memory.c}, 206–210.}
 \Lines[B]{9.5-private-writes}{linux/mm/memory.c}{206}{210}
-\AtKeys{Start \Inline{/bin/pages}. Give it Enter, then \Inline{t} and Enter, then \Inline{w} and Enter. Expect \Inline{private byte written}. Press Enter for \Inline{parent byte intact}.}
+\AtKeys{Run \Inline{/bin/pages}. Hit Enter, type \Inline{t} and Enter, then \Inline{w} and Enter. After \Inline{private byte written} hit Enter once more. The parent goes and looks at its own 17. You should see \Inline{parent byte intact}.}

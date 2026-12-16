@@ -1,8 +1,12 @@
 \Step{3.4}{Let the computer describe the console}
-\Body{At the end of the 2014 thread there are directories called boot, drivers, include and kernel. The bootstrap reads the kernel to physical address 0x8000. The C entry initializes its cursor, writes the banner and prints a short report from low memory. On our PC guest the firmware left 0x0050 at the field for the number of text columns. Hexadecimal 50 is decimal 80. The terminal had been relying on that geometry all along.}
-\Body{Compare the addresses in the report with the earlier byte stores. The VGA aperture contains what you are seeing now. The BIOS Data Area contains information the firmware left for later programs. A field has a width as well as an address; some historical reads use a char pointer where the specification calls for a word. The expected report here describes this guest and these sources.}
-\Body{After the report the idle loop executes HLT. A key interrupt wakes the CPU. Jason’s recovered snapshots also contain experiments with disk layout, drive numbers, real laptops and host compiler defaults. This checkpoint folds those trials into their working result. The attached repository’s git-import notes explain how the dated directories became commits.}
-\Borrow{Jason Wilkes, \Inline{src/jwnix} at f42a560 and a8d92e3, \Inline{kernel/main.c} and \Inline{drivers/keyboard.c}: read the BIOS Data Area, keep the interrupt-driven terminal and idle with HLT. The 2018 import records the original project endpoint.}
+\Body{How wide's the screen?}
+\Body{Eighty characters.}
+\Body{How do you know?}
+\Body{Well, for one thing, I keep writing 80 in the source code. It'd be nice to get a second opinion.}
+\Body{Have a look in \Inline{kernel/main.c}. The bootstrap's loaded the kernel at \Inline{0x8000}. When we get to C we initialize the cursor, print our usual greeting and go poking around in low memory. The BIOS left us a bunch of information there in what's called, appropriately enough, the BIOS Data Area. The number it left us for the width of the screen is \Inline{0x0050}. Fifty in hex is eighty in decimal.}
+\Body{Compare the address where we found out how wide the screen is with the address where we \emph{wrote} how wide the screen is. The latter's in VGA memory. And watch the sizes. In a few places my old code uses a pointer to a \Inline{char} right next to a comment that says “word.” Reading one byte of a two-byte number works remarkably well on numbers like 80. Don't generalize too much from this particular report.}
+\Body{And that's about where I left things in 2014. We've got \Inline{boot}, \Inline{drivers}, \Inline{include} and \Inline{kernel}. When there's nothing to do we say \Inline{hlt} and let the next key wake us up. I've spared you a few experiments with disk layouts, drive numbers, actual laptops and compiler defaults. The import notes explain how the old dated directories got turned into commits.}
+\Borrow{\Inline{src/jwnix} at f42a560 and a8d92e3. See \Inline{kernel/main.c} and \Inline{drivers/keyboard.c} for the BIOS data, keyboard interrupts and \Inline{hlt}. The 2018 import preserves the end of the original project.}
 \Credit{Jason Wilkes, jwnix a8d92e3. \Inline{kernel/main.c}, 56–64.}
 \Lines[A]{3.4-jwnix}{kernel/main.c}{56}{64}
-\AtKeys{Find the 0x0050 column count, type a, Enter, b and watch the hardware cursor advance. Its first input position is row eleven.}
+\AtKeys{Find \Inline{0x0050} in the report. The first place you can type is row 11. Type \Inline{a}, Enter, \Inline{b} and watch the cursor.}

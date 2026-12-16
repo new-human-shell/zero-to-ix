@@ -1,5 +1,8 @@
-\Boundary{6}{A process can ask}{Who may change the map?}{II   /   A UNIX THAT BUILDS ITS KERNEL}
-\Body{Two pages have been set aside for a program. The kernel, so far, has done all the talking. What would it take to execute an instruction from those pages with less privilege than an interrupt handler? The CPU must know which selectors to use, where the program's stack lives, and where to find a trusted stack when an interrupt brings it back.}
-\Body{We can find out whether this works without implementing a shell. Give the new program a single, unmistakable job: write down its own code selector in memory that the test can inspect. Then add one service at a time.}
-\Borrow{Linux 0.01, \Inline{src/linux-0.01/include/asm/system.h}, move\_\allowbreak{}to\_\allowbreak{}user\_\allowbreak{}mode().}
-\AtKeys{Boot the entrance and locate the four bytes spelling user in the reserved frame.}
+\Boundary{6}{How many of us are there?}{Who may change the map?}{II   /   A UNIX THAT BUILDS ITS KERNEL}
+\Body{We've got a user!}
+\Body{Well, we've got the word “user” written in a place where, if we had a user, he'd be allowed to read it.}
+\Body{So far every instruction we've written has been executed by somebody with permission to do pretty much anything, including change the definition of “allowed.” How do we get from there to running a program that has to abide by the decisions we made on the last page?}
+\Body{The processor's going to need to know which segments the program can use and where its stack is. And if we get interrupted halfway through executing the program, it'd be nice to be able to get back into the kernel and use a stack we know we can trust. So we need to tell it where that one is too.}
+\Body{We could write a shell and see if it works. Or we could write a program that writes down its own code selector somewhere we can see it. The second program's about two instructions long. Let's do that one.}
+\Borrow{See \Inline{move_to_user_mode()} in Linux 0.01, \Inline{src/linux-0.01/include/asm/system.h}.}
+\AtKeys{Boot 6.0. Find the four letters at \Inline{0x30000} one last time. Who wrote them?}

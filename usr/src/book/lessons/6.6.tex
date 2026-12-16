@@ -1,7 +1,11 @@
 \Step{6.6}{Postpone the copy until the first write}
-\Body{Fork copied both pages even if the child would only read them. Keep a mapping in each task but point both mappings at the same physical frames and clear the writable bit. A write by user code now arrives as a protection fault. The handler can copy just the affected page to the writer's frame, repair its entry and retry.}
-\Body{Run exactly the parent and child experiment from the previous section. Its visible results should survive the new implementation. Then examine a page that neither process modified. Its two page-table entries still name the same physical frame. Looking at both a changed page and an unchanged one lets us test the saving as well as the result.}
-\Borrow{Linux 0.01, \Inline{src/linux-0.01/mm/memory.c}, copy\_\allowbreak{}page\_\allowbreak{}tables(), un\_\allowbreak{}wp\_\allowbreak{}page() and do\_\allowbreak{}wp\_\allowbreak{}page().}
-\Credit{The checkpoint implementation. \Inline{kernel/pages.c}, 39–42.}
+\Body{How much of a book would you have to photocopy in order for two people to read it?}
+\Body{Now suppose one of them's in the habit of writing in his books.}
+\Body{Well, wait till he uncaps his pen. Then copy the page he's about to write on.}
+\Body{This is called copy-on-write. Give each process its own page table as before, point both sets of entries at the same physical pages and turn off permission to write in \emph{both} tables. The first time either user tries to change anything we get a protection fault. There's our chance to copy the page, fix up the entries and let the processor try the write again.}
+\Body{Repeat the experiment with the parent and child. We should get exactly the same answers we got last time.}
+\Body{Wait a second. If we copied every damn thing ahead of time like we did last time we'd \emph{also} get exactly the same answers we got last time. How do we find out whether we saved ourselves any work?}
+\Borrow{In Linux 0.01, \Inline{copy_page_tables()}, \Inline{un_wp_page()} and \Inline{do_wp_page()} are all in \Inline{src/linux-0.01/mm/memory.c}.}
+\Credit{Our version. \Inline{kernel/pages.c}, 39–42.}
 \Lines[C]{6.6-copy-on-write}{kernel/pages.c}{39}{42}
-\AtKeys{Watch for copied one shared page. The monitor checks that the untouched program page still has matching frame addresses.}
+\AtKeys{Look for \Inline{copied one shared page}. Then go look at the page nobody wrote on. The test checks that the entries for the program itself still point to the same piece of physical memory.}

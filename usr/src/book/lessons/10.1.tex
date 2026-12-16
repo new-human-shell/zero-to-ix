@@ -1,8 +1,11 @@
 \Step{10.1}{Build and link a library at the guest prompt}
-\Body{Here we cross to the December 1991 Linux 0.11 release. We also change disks. The small Minix lesson disk gives way to a preserved Minix development disk containing a shell, GCC 1.40, assembler, linker and libraries. The host makes a private copy and installs the editable lab source at \Inline{/usr/src/lab}. It also moves our original manual reader and its pages onto that disk. Try \Inline{man cat} before picking up the compiler. This is the moment the compiler enters our story.}
-\Body{Compile \Inline{cell.c} on the guest. It defines a function that multiplies the row index by the screen width and adds the column index. Put its object in \Inline{libcell.a}. Compile the small program that prints the result, then name the archive after its object on the link command. The undefined function reference makes the linker take the matching member from the archive.}
-\Body{Run the resulting program inside the machine that built it. With 80 columns, row two and column seven give 167. If you have been waiting for your first C program built under our operating system, this is it. The neighboring Linux makefile uses the same separation between compilation, an archive and a final link on a larger collection of files.}
-\Borrow{Research V7 \Inline{usr/man/man1/ar.1} describes libraries of relocatable members. Linux 0.11's Makefile groups driver objects into archives. The bootstrap utilities come from Zhao Jiong's OldLinux 0.11 development disk.}
-\Credit{Guest-side library exercise. \Inline{user/check}, 6–9.}
+\Body{Which cell of the screen is in row 2, column 7?}
+\Body{Well, if you insist on calling the first row row zero, as I do, then there are two whole rows of eighty above us and seven more cells to the left of us. That's 167.}
+\Body{Let's see if we can get a computer from December of 1991 to agree with us.}
+\Body{We're running Linux 0.11 now. The host makes us a private copy of an old Minix development disk with a shell, GCC 1.40, an assembler, a linker and some libraries on it. We put the source we'll be playing with in \Inline{/usr/src/lab}. We also brought our manual reader and its pages along. Try \Inline{man cat}.}
+\Body{Compile \Inline{cell.c}. All it does is multiply the row by 80 and add the column. Put \Inline{cell.o} in an archive called \Inline{libcell.a}. There's our first library.}
+\Body{Compile the program that prints the answer. Look at the order of the names on the line that links the program. By the time the linker gets to the library it's already seen \Inline{show.o}, which mentions a function called \Inline{cell} and neglects to say what it is. So it goes and gets the piece of the library that tells it. You'll see the same trick on a somewhat larger scale in the Makefile for Linux.}
+\Borrow{See \Inline{usr/man/man1/ar.1} in V7 for how to make a library out of relocatable object files, and the Linux 0.11 Makefile for how to do it with drivers. Our tools come from Zhao Jiong's OldLinux 0.11 development disk.}
+\Credit{Making and using our little library in the guest. \Inline{user/check}, 6–9.}
 \Lines[C]{10.1-native-compiler}{user/check}{6}{9}
-\AtKeys{At the guest prompt run \Inline{sh /usr/src/lab/check}. It assembles the library, links the program, checks the output and prints \Inline{row two, column seven = 167}.}
+\AtKeys{In the guest type \Inline{sh /usr/src/lab/check}. It builds the library, links the program, runs it and checks the answer. \Inline{row two, column seven = 167}. We just compiled a C program on the little computer.}

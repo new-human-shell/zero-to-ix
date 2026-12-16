@@ -1,5 +1,8 @@
-\Boundary{8}{Programs can start programs}{Who waits at the prompt?}{II   /   A UNIX THAT BUILDS ITS KERNEL}
-\Body{A shell must keep its place while another program does the work. The keyboard, a way to make a process, and a way to open a file are already present. Trace the remaining transaction with your finger: a parent creates a child, the child becomes a command, and the parent waits to discover what happened. When all three acts work separately, the prompt is a small program.}
-\Body{Before constructing a command language, ask a child to return a particular exit code. If the parent gets the wrong answer, it is much easier to debug two known tasks than a parser and a disk executable at the same time.}
-\Borrow{First Edition Unix, \Inline{src/unix-v1/sh.s}; attached C adaptation \Inline{src/unix/unix-in-c/sh.c}.}
-\AtKeys{Boot here to repeat the shared descriptor experiment. A second process can already continue reading the open file.}
+\Boundary{8}{How to run a program}{Who waits at the prompt?}{II   /   A UNIX THAT BUILDS ITS KERNEL}
+\Body{Suppose the program you're running is in the business of asking you which program you'd like to run. You tell it. It runs that program. The program finishes.}
+\Body{Who's going to ask you what you'd like to do next?}
+\Body{It'd be nice if the first program were still around. In fact it'd be nice if we could leave it sitting right where it was, halfway through a loop, waiting for the other program to finish so it could go back up to the top of the loop and ask us again.}
+\Body{Well, we know how to make another copy of a process. Let's make a copy of ourselves, have the copy turn into whatever program you asked for, and wait for it to finish. That's most of a shell. We've already got a keyboard and a way to open a file.}
+\Body{Let's do the last part first. Pick a number and have the child give it to us when it dies. If we get the wrong number we can forget about spelling errors in commands and missing files and concentrate on figuring out how two processes manage to miss each other.}
+\Borrow{The First Edition Unix shell is in \Inline{src/unix-v1/sh.s}. There's also a version in C in \Inline{src/unix/unix-in-c/sh.c}.}
+\AtKeys{Repeat the experiment with the file we opened in Chapter 7. We can already get another process to pick up where we left off reading it.}

@@ -1,7 +1,11 @@
 \Step{7.4}{Follow a name to its contents}
-\Body{An inode identifies bytes, but the word hello lives in a directory. Start at the root inode, numbered one. Scan the root directory a fixed-size entry at a time. Each entry holds a short name and an inode number. On a matching component, fetch that inode and continue from it. The next slash means repeat the same operation in the directory just found.}
-\Body{Read the data zones of the inode for /hello and send the resulting bytes to the terminal. Keep a scratch block for disk I/O and a separate copy of the inode. Otherwise the next block read could overwrite the very map you are using. This reader handles direct zones, which is enough for the small files placed on this disk.}
-\Borrow{First Edition Unix, \Inline{src/unix-v1/u2.s} namei and u5.s iget; Linux 0.01, \Inline{src/linux-0.01/fs/namei.c}; V7 \Inline{usr/sys/sys/nami.c}.}
-\Credit{The checkpoint implementation. \Inline{kernel/minix.c}, 73–78.}
+\Body{Where in a file do you suppose they keep its name?}
+\Body{Take a look at the little thing called an inode that tells us, among other things, where on the disk to find the contents of the file. See a name anywhere?}
+\Body{The name of a file is in \emph{another file}. A directory.}
+\Body{For example, let's read \Inline{/hello}. Start with inode 1. That's the root directory. Read it a little piece at a time. Each piece is the same size and contains a name and a number. Find the name \Inline{hello}. The number next to it tells you which inode to go get. If there were another slash in the name we'd do the whole thing again, using the directory we just found.}
+\Body{Now read the data zones listed in that inode and print the bytes. The files on our disk are small enough that we can get away with just the zones listed right there (the direct ones).}
+\Body{One minor annoyance. We've been reading every block into the same piece of memory. Make a copy of the inode before you read the next block on top of the list of places to look.}
+\Borrow{In First Edition Unix see \Inline{namei} in \Inline{src/unix-v1/u2.s} and \Inline{iget} in \Inline{u5.s}. Compare V7's \Inline{usr/sys/sys/nami.c} and Linux 0.01's \Inline{src/linux-0.01/fs/namei.c}.}
+\Credit{Our version. \Inline{kernel/minix.c}, 73–78.}
 \Lines[C]{7.4-names}{kernel/minix.c}{73}{78}
-\AtKeys{Look for hello from the Minix disk after mount. Its bytes are data in the second drive's filesystem.}
+\AtKeys{Look for \Inline{hello from the Minix disk} after we mount the filesystem. We found the word hello twice. Which one did we print?}

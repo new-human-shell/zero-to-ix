@@ -1,8 +1,10 @@
 \Step{2.1}{Turn a segment into a selector}
-\Body{Find the jump with 0x0008 to the left of the colon. Earlier we would multiply that number by sixteen. Here its upper bits select entry one in the global descriptor table. The table entry gives the processor the base, limit and attributes for this code segment. A flat base lets the kernel keep talking about familiar addresses after the switch.}
-\Body{Read the three operations leading up to the jump. LGDT publishes the table’s location and length. Reading and rewriting CR0 enables protected mode while preserving its other settings. The far jump reloads the code segment using the new descriptor. A NASM BITS directive affects encoding; it cannot perform any of these runtime jobs.}
-\Body{There is a point during the sequence at which an interrupt would arrive under an agreement the kernel has not finished establishing. Jason keeps external interrupts disabled through the handoff. The 32-bit code paints a short signature at the edge of the screen. The test reads CR0 and CS as a second, independent way of telling which mode produced it.}
-\Borrow{Jason Wilkes, \Inline{src/jwnix} at 29454d2, stagetwo.asm: load a descriptor table, set CR0.PE and reload CS. Jason compares this sequence with Linux 0.01 in his own comments.}
+\Body{Quick. What's sixteen times eight?}
+\Body{If you said 128 you're absolutely right, and if you used that to figure out where the jump with the \Inline{0x0008} in it goes, you're wrong. Sorry. We changed the rules.}
+\Body{Look a few instructions before the jump. \Inline{lgdt} tells the processor where we put a table and how long it is. We read CR0, turn on the bit that puts us in protected mode, and write it back, leaving everything else alone. \emph{Now} do the far jump.}
+\Body{The 8 is a “selector.” Its upper thirteen bits give us 1. Entry 1 in the global descriptor table describes our code segment, including where it starts, how far it goes and what kind of segment it is. The jump loads CS using that description. We picked a base of zero so the addresses we've gotten used to still work.}
+\Body{You might wonder why we didn't just say \Inline{BITS 32} and go home. We did say that. To NASM. Somebody still has to tell the processor. I've left external interrupts off while we're doing this. Halfway through the switch, which table would we use to find out where to go?}
+\Borrow{See \Inline{stagetwo.asm} in \Inline{src/jwnix} at 29454d2. I left some comments comparing the business with the table, CR0.PE and CS to the way Linux 0.01 does it.}
 \Credit{Jason Wilkes, jwnix 29454d2. \Inline{stagetwo.asm}, 49–52.}
 \Lines[A]{2.1-selector}{stagetwo.asm}{49}{52}
-\AtKeys{Look for 32! at the right edge of row one. CR0 bit zero should be set and CS should read 0x0008.}
+\AtKeys{Look for \Inline{32!} at the right end of row 1. Anybody could've written that. Ask QEMU what it thinks. Bit zero of CR0 should be on and CS should be \Inline{0x0008}.}

@@ -1,7 +1,12 @@
 \Step{5.4}{Let the CPU ask for the missing page}
-\Body{Leave the final entry of the low page table empty. Put a handler on exception vector 14 before attempting a write to that page. The processor saves the instruction position, supplies an error code, and records the address that failed in CR2. The handler has enough information to distinguish this deliberately absent page from an unexpected fault.}
-\Body{For the known address and error code, supply a writable frame at 0x27000, refresh the translation and return. The CPU retries the original store. The handler prints a message, but the stronger witness is the word deposited by the retried instruction. If the handler skipped the instruction by mistake, that word would be missing.}
-\Borrow{Linux 0.01, \Inline{src/linux-0.01/mm/page.s} and \Inline{mm/memory.c}, do\_\allowbreak{}no\_\allowbreak{}page().}
-\Credit{The checkpoint implementation. \Inline{kernel/pages.c}, 36–40.}
+\Body{Remember what a pain in the ass it was that after an invalid instruction the processor insisted on going back and trying to execute the very same instruction that got it in trouble in the first place?}
+\Body{I take it all back.}
+\Body{Leave the last entry in the table empty. Try to write \Inline{0xdecafbad} at the beginning of that page. We can't. There's no such page.}
+\Body{Well, there could be.}
+\Body{Before we try the write, give exception number 14 a handler. When we get a page fault the processor saves our place, gives us an error code and leaves the offending address in CR2. If it's our address and our error code, give that page a writable piece of physical memory at \Inline{0x27000}, reload CR3 and come back.}
+\Body{Come back where?}
+\Body{Right back to the instruction that didn't work. Only this time it works.}
+\Borrow{Start at \Inline{src/linux-0.01/mm/page.s} in Linux 0.01 and follow the missing page to \Inline{do_no_page()} in \Inline{mm/memory.c}.}
+\Credit{Our version. \Inline{kernel/pages.c}, 36–40.}
 \Lines[C]{5.4-fault}{kernel/pages.c}{36}{40}
-\AtKeys{The test reads CR2 as 0x3ff000 and finds ad fb ca de in the newly mapped physical frame.}
+\AtKeys{The handler says it mapped the missing page. So what? It could've said that and skipped the write. The test finds \Inline{0x3ff000} in CR2 and, at \Inline{0x27000}, the four bytes \Inline{ad fb ca de}. Who put those there?}

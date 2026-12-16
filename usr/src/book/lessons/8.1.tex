@@ -1,7 +1,11 @@
 \Step{8.1}{Deliver the child's last word}
-\Body{The parent and child can arrive in either order. If the child exits first, remember its status and leave a small record for the parent to collect. If the parent waits first, mark it unrunnable and switch to the child. When the child exits, restore the parent's mappings before writing the status into its buffer. Clearing the record allows a later fork to reuse the slot.}
-\Body{Choose a distinctive number, 37, as the child's exit code. The status word follows the convention of putting that code in the high byte. Waiting also returns the child's pid. Keeping those values separate lets the parent identify both who finished and how it finished.}
-\Borrow{First Edition Unix, \Inline{src/unix-v1/u1.s} syswait; Linux 0.01, \Inline{src/linux-0.01/kernel/exit.c} sys\_\allowbreak{}waitpid().}
-\Credit{The checkpoint implementation. \Inline{kernel/task.c}, 58–63.}
+\Body{“Let me know when you're done.”}
+\Body{“I am done.”}
+\Body{“Oh. How'd it go?”}
+\Body{We tend to talk about a parent waiting for a child as if the parent always got there first. The kid could've been done for quite a while by the time we got around to asking. It'd be a shame if we'd thrown away the answer on the grounds that nobody was interested in it at the time.}
+\Body{If the child finishes first, keep a little record of how it died until the parent asks. If the parent asks first, take it off the list of things we can run and switch to the child. When the child exits, switch back to the parent's map of memory \emph{before} writing the answer at the address the parent gave us. Once the parent has the answer we can use the vacant spot for another \Inline{fork}.}
+\Body{Let's have the child exit with a 37. By convention we shift that number eight bits to the left to get the status we hand back. The number the parent gets back from waiting tells it \emph{who} died. The number we wrote in its memory tells it \emph{how}.}
+\Borrow{Compare \Inline{syswait} in First Edition Unix, \Inline{src/unix-v1/u1.s}, with \Inline{sys_waitpid()} in Linux 0.01, \Inline{src/linux-0.01/kernel/exit.c}.}
+\Credit{Our version. \Inline{kernel/task.c}, 58–63.}
 \Lines[C]{8.1-wait}{kernel/task.c}{58}{63}
-\AtKeys{Check the guest's parent reaped child line. The test reads status 0x2500 and returned pid 2.}
+\AtKeys{Look for \Inline{parent reaped child}. The test finds a 2 and a \Inline{0x2500}. Which one's the kid? And how much is \Inline{0x25} in decimal?}

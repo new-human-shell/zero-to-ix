@@ -1,8 +1,11 @@
 \Step{0.2}{Choose the instruction that runs next}
-\Body{A software interrupt and an instruction fault both save a return address on the stack. Which address did they save? Jason makes the distinction visible with \Inline{ud2}, a two-byte instruction reserved to raise an invalid-opcode exception. Vector six leads to his handler. If the handler simply executes IRET, the CPU tries those same two bytes again.}
-\Body{The earlier experiment left its colored letters in one place while repeatedly faulting there. In this version, follow the handler all the way to its final stack operations. It takes the saved instruction pointer off the stack, adds two and puts it back. IRET restores the updated pointer, the saved code segment and flags. Two is correct because we know exactly which instruction caused this test fault. A general exception handler would need a policy for other causes and instruction lengths.}
-\Body{The code writes colored runs at several screen positions and updates a hardware cursor. Those changes survive the return. Alter the skip in a scratch copy and compare the last line you reach with the working screen.}
-\Borrow{Jason Wilkes, \Inline{src/jwnix} at c70e2a0, jasonwnix.asm: advance the saved IP after the deliberate two-byte UD2 fault. The preceding ae31ca2 experiment exposes the retry.}
+\Body{If I wrote an A on top of an A a few billion times, how many A's would you see?}
+\Body{This is a surprisingly annoying problem if the reason I was writing the A in the first place was to find out how many times a piece of code ran. In an earlier version of this program I managed to make an infinite loop look remarkably like a thing that worked.}
+\Body{Try \Inline{ud2}. That's a perfectly good two-byte instruction whose sole purpose in life is to be an invalid instruction. The processor saves a return address on the stack and looks up our handler at interrupt number six. Fine. What address did it save?}
+\Body{With \Inline{int} we got the address of the \emph{next} instruction. Here we get the address of \Inline{ud2}. So if we just say \Inline{iret}, what's the first instruction we're going to execute?}
+\Body{Right.}
+\Body{Hence the three lines just before \Inline{iret}. Take the saved instruction pointer off the stack, add two and put it back. \Inline{iret} restores that, the code segment and the flags. We get to add two because I happen to know which instruction I put there. Good luck doing that for an arbitrary x86 instruction.}
+\Borrow{In \Inline{src/jwnix}, compare \Inline{jasonwnix.asm} at ae31ca2 and c70e2a0. In the first one we keep coming back to the bad instruction. In the second I add two to the saved IP.}
 \Credit{Jason Wilkes, jwnix c70e2a0. \Inline{jasonwnix.asm}, 170–175.}
 \Lines[A]{0.2-return-address}{jasonwnix.asm}{170}{175}
-\AtKeys{Look for EFGH on the first row and WXYZWXYZ on the second. The original ends with its cursor on row two, column four (counting from zero).}
+\AtKeys{The colored letters and the cursor stay where we put them. Look for \Inline{EFGH} on the first line, \Inline{WXYZWXYZ} on the second, and the cursor at row 2, column 4, counting from zero. Change the number we add to the instruction pointer in a scratch copy. How far did we get?}

@@ -1,8 +1,10 @@
 \Step{2.4}{Let C own one character cell}
-\Body{In the last section C could ask assembly to do the visible work. Now give C the display address, the width of one cell and a cursor counted in cells. The central operation is a single 16-bit store. Multiply the cursor by two before adding it to the byte address 0xb8000. The compiler then emits a store of the glyph and its color together.}
-\Body{A cursor on the monitor and a cursor variable in RAM are separate pieces of state. Writing a character cell makes a character visible. Updating the hardware cursor requires sending its high and low bytes to the controller. The string routine advances the software cursor once per printable character and draws the hardware cursor at the end.}
-\Body{Count the characters in the banner, including its spaces and punctuation. It begins in column zero and contains twenty-seven characters. The small blinking cursor should come to rest at column twenty-seven. We have a way to ask whether the writer advanced correctly even when all of the letters were rendered in the right place.}
-\Borrow{Jason Wilkes, \Inline{src/jwnix} at 33dc83d, kmain.c: keep a cursor in C and write a colored word directly to VGA memory.}
+\Body{I have a slight objection to our demonstration that we can write things on the screen in C.}
+\Body{We wrote the thing on the screen in assembly.}
+\Body{Ok, let's do it in C. Suppose the cursor is sitting in cell number 5. Where do we put the next letter? If you said five bytes past \Inline{0xb8000}, you've just changed the color of the letter in cell number 2. We want \emph{ten} bytes past \Inline{0xb8000}. Hence the multiplication by two in \Inline{putc}. Write a single 16-bit word there and we've done exactly what we did with the A.}
+\Body{Oh, and there are two cursors. One of them is an unsigned short called \Inline{cursor}. The other one blinks.}
+\Body{Watch what \Inline{print} does with the first one. It adds one to it for each character in the string. When it's finished, \Inline{cursor_draw} sends the high and low bytes of the resulting number to the video controller. We could easily have printed the entire string correctly and left the little blinky thing back at the beginning of it.}
+\Borrow{\Inline{src/jwnix} at 33dc83d. See \Inline{kmain.c} for the cursor and the single assignment in C that gives a letter its color and puts it on the screen.}
 \Credit{Jason Wilkes, jwnix 33dc83d. \Inline{kmain.c}, 57–61.}
 \Lines[A]{2.4-terminal-in-c}{kmain.c}{57}{61}
-\AtKeys{Find the banner on row two. The hardware cursor should be in column 27 of the same row.}
+\AtKeys{Count the characters in “Successfully linked with C!” I get 27, spaces and punctuation included. If we started in column zero of row 2, where should the cursor be? Check column 27.}

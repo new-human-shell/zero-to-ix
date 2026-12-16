@@ -1,8 +1,9 @@
 \Step{1.1}{Fetch an instruction from the next sector}
-\Body{Give the second file one job: spell HAHA in a known row. If that word appears, we have executed instructions that were absent when the BIOS first jumped into our sector. Find the four stores in \Inline{stagetwo.asm}. They step by two bytes so that each letter gets its own VGA attribute as well.}
-\Body{Now look at the caller. The bootstrap puts the address of a disk-address packet in SI, selects BIOS service 42 hexadecimal in AH and calls interrupt 13 hexadecimal. The packet describes the starting logical block, the count and a destination segment and offset. Read the packet before reading the jump. The two instructions have to agree on where the bytes went.}
-\Body{The destination in this experiment is segment 1000 hexadecimal, offset zero. Multiply the segment by sixteen to get physical address 0x10000. The far jump installs that segment and offset as CS:IP. Writing an X before the jump gives the first stage its own witness. HAHA belongs to the second.}
-\Borrow{Jason Wilkes, \Inline{src/jwnix} at 6196bd3, jasonwnix.asm and stagetwo.asm: use BIOS extended disk reads to place a separate instruction stream in RAM.}
+\Body{The first word I had the second sector say to me was \Inline{HAHA}.}
+\Body{The important thing about the four instructions that write those letters is where they \emph{aren't}. Look in \Inline{stagetwo.asm}. See how we add two each time to get past the letter and its color? Those instructions weren't even in memory when we started running our program.}
+\Body{So how'd they get there? Go back to the first file. We tell the BIOS where on the disk to start reading, how many blocks to read, and where in memory to put the result (a segment and an offset). Put all that in a little list called a disk address packet, put its address in SI, put \Inline{0x42} in AH and say \Inline{int 0x13}.}
+\Body{Ok, where'd we tell it to put the stuff? Segment \Inline{0x1000}, offset zero. Multiply by sixteen and add zero. That's \Inline{0x10000}. Now find the far jump. It puts the segment and offset in CS and IP. It'd be awfully nice if the place we jumped to and the place we just put our program turned out to be the same place.}
+\Borrow{In \Inline{src/jwnix} at 6196bd3, \Inline{jasonwnix.asm} uses the BIOS extended read to fetch the program in \Inline{stagetwo.asm}.}
 \Credit{Jason Wilkes, jwnix 6196bd3. \Inline{stagetwo.asm}, 7–13.}
 \Lines[A]{1.1-disk-read}{stagetwo.asm}{7}{13}
-\AtKeys{Boot it and find HAHA on row two. The automated check also finds X on row three and reads CS equal to 0x1000.}
+\AtKeys{I put an X on the screen before the jump. Look for \Inline{HAHA} on row 2. The test also looks for the X on row 3 and checks that CS is \Inline{0x1000}.}

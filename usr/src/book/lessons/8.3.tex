@@ -1,7 +1,11 @@
 \Step{8.3}{Cut a command loop out of the kernel}
-\Body{Print a prompt and read one completed line from descriptor zero. Compare the bytes with the names of two commands. For cat, open the sample file and use the read/write loop already tested. For probe, fork and let the child call exec. The parent waits before printing the next prompt, so the child's output lands in a predictable place.}
-\Body{Try issuing the commands in the opposite order and repeat one of them. The kernel entry point is no longer a script with a fixed ending. You can choose what happens next without rebuilding it. The shell still fits in an assembly file that starts with the kernel. The next step is to make the shell itself an executable on disk.}
-\Borrow{First Edition Unix, \Inline{src/unix-v1/sh.s}; attached \Inline{src/unix/unix-in-c/sh.c}'s child command loop.}
-\Credit{The checkpoint implementation. \Inline{user/init.asm}, 9–14.}
+\Body{I think I'm done deciding ahead of time which programs you're going to run and in what order.}
+\Body{Here's a shell. It has a vocabulary of two words.}
+\Body{Print \Inline{j$}, read a line from descriptor zero and see if it says \Inline{cat}. If so, open our file, read some bytes, write them, read some more, etc. We know how to do all of that.}
+\Body{If it says \Inline{probe}, make a copy of ourselves. Have the copy \Inline{exec} the program on the disk. Meanwhile, wait for the kid to finish before printing \Inline{j$} again. Otherwise we might find ourselves asking you what you want to do next halfway through the answer to your last question.}
+\Body{Try the two words in either order. Try saying the same thing twice. There's something awfully nice about being able to change your mind about what you want the computer to do \emph{after} you turn it on.}
+\Body{The whole conversation still fits in the little assembly language program we start up with the kernel. I wonder if we could get a shell off the disk the same way we got \Inline{probe}.}
+\Borrow{Find the loop in the First Edition Unix shell, \Inline{src/unix-v1/sh.s}. Follow the child through the C version in \Inline{src/unix/unix-in-c/sh.c}.}
+\Credit{Our version. \Inline{user/init.asm}, 9–14.}
 \Lines[C]{8.3-prompt}{user/init.asm}{9}{14}
-\AtKeys{At j\$ type cat, then probe, then cat again. The prompt returns after each command.}
+\AtKeys{At \Inline{j$} type \Inline{cat}, then \Inline{probe}, then \Inline{cat} again. Same prompt after each one. Which command needed a second process?}

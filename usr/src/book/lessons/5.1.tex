@@ -1,7 +1,9 @@
 \Step{5.1}{Write the map on paper, then in RAM}
-\Body{Draw a page directory with its first entry pointing to a page table. Each table entry combines a physical page address with permission bits in the low end. Four-kilobyte pages have twelve zero address bits there, so the two fit in one word. Fill the first table so that virtual page n names physical page n. With 1,024 entries the result covers the first four MiB.}
-\Body{Fill the directory and load its address into CR3. Leave translation disabled. This is a rare opportunity to examine the map while errors in it still leave the ordinary console usable. For example, the second entry of the low table must name page one and carry the present and writable bits.}
-\Borrow{Linux 0.01, \Inline{src/linux-0.01/boot/head.s}, setup\_\allowbreak{}paging and the pg0 directory entry.}
-\Credit{The checkpoint implementation. \Inline{kernel/pages.c}, 5–9.}
+\Body{How long a dictionary are we talking about here? If we need four bytes to tell us where each byte is, I think I see a slight problem.}
+\Body{Let's translate a page at a time. A page is 4,096 consecutive bytes. Wherever we put a page, the 17th byte of it is still the 17th byte of it. So we only have to say where the page \emph{starts}.}
+\Body{Draw a table of 1,024 starting addresses. The pages start at multiples of 4,096, i.e., two to the twelfth, so the last twelve bits of every one of those starting addresses are zero. That's an awful lot of zeros. Let's use a few of them to say things like “this page is here” and “you're allowed to write on it.”}
+\Body{For the time being, virtual page 0 means physical page 0, page 1 means page 1, etc. That takes care of the first four MiB. Make a table of tables (the page directory), point its first entry at our table and put the directory's address in CR3. Leave paging off. This is an awfully convenient time to find a typo.}
+\Borrow{Find \Inline{setup_paging} in Linux 0.01's \Inline{src/linux-0.01/boot/head.s}. Which directory entry points at \Inline{pg0}?}
+\Credit{Our version. \Inline{kernel/pages.c}, 5–9.}
 \Lines[C]{5.1-page-tables}{kernel/pages.c}{5}{9}
-\AtKeys{Run the section test. It reads CR3 as 0x20000 and reads 03 10 00 00 in the second table entry while CR0.PG is clear.}
+\AtKeys{The test finds \Inline{0x20000} in CR3 and CR0.PG clear. Read the second entry backwards, byte by byte. \Inline{03 10 00 00} gives \Inline{0x1003}. There's page 1 at \Inline{0x1000}, plus 1 for present and 2 for writable.}

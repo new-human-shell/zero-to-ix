@@ -1,5 +1,8 @@
-\Boundary{9}{Let a program ask for its pages}{Take the disk with us}{II   /   A UNIX THAT BUILDS ITS KERNEL}
-\Body{Keep the machine from the previous chapter on your desk. Enter its disk-backed shell and ask for the page about cat. Where do the letters come from? The keyboard handler supplies an argument. The shell starts a second program. That program opens a file. The video driver draws the bytes that the program writes. One command exercises an astonishing length of wire.}
-\Body{A replacement kernel will have to honor each little agreement along that wire. Leave the hard disk exactly as it is. We will change the floppy that starts the computer and see whether the reader of the manual can tell.}
-\Borrow{Section 8.5's Minix root and its \Inline{/bin/man} program. Research V7, \Inline{usr/man/man1/man.1}, gives the reader a manual name that denotes a file.}
-\AtKeys{At the jwnix prompt type \Inline{sh}, then \Inline{man cat}. Keep the CAT(1) heading in mind for the next boot.}
+\Boundary{9}{On the advantages of having a fault}{Take the disk with us}{II   /   A UNIX THAT BUILDS ITS KERNEL}
+\Body{Type \Inline{sh}. Now type \Inline{man cat}.}
+\Body{You typed the word \Inline{cat} and got back, among other things, the word \Inline{CAT}. Well, you could've done that yourself by holding down Shift. Let's see if we can keep track of where the three letters came from this time.}
+\Body{The ones you typed came in through the keyboard driver and wound up in the shell's memory. The shell had a child, the child turned into \Inline{man}, and \Inline{man} used the three letters to make up a filename. It opened the file, read some bytes out of it and asked the kernel to write those bytes on the screen. \emph{Those} are the letters you're looking at.}
+\Body{I'd like to take the kernel out.}
+\Body{Leave the hard disk alone. Leave the shell, the manual, and the program that reads the manual exactly as they are. Change the floppy we boot from. How much of what we just did does the new kernel have to know how to do before we can get away with that?}
+\Borrow{Same Minix filesystem, same \Inline{/bin/man} as in 8.5. For the relation between the name of a topic and the name of a file, see V7's \Inline{usr/man/man1/man.1}.}
+\AtKeys{Type \Inline{sh} at \Inline{j$} and \Inline{man cat} at \Inline{ix$}. Have a good look at \Inline{CAT(1)}. I'll meet you on the next page.}

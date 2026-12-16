@@ -1,8 +1,11 @@
 \Step{10.3}{Compile a kernel and let the BIOS start it}
-\Body{The file we want this time is called \Inline{Image}. Find its rule in the guest source under \Inline{/usr/sys/ix}. One prerequisite is a program built from \Inline{tools/build.c}. The rule runs that program on the boot sector, setup code and linked kernel. A compiler alone cannot make a disk boot. Those pieces have to meet in the places the loader expects.}
-\Body{Copy only the build inputs into a new directory on the compiler disk. Give the kernel a fresh short message to print at startup. The seed floppy was built on the host before we chose that message. Inside QEMU, the guest runs its own make, GCC 1.40, assemblers, archiver and linker. The host reads the finished file from the stopped guest and pads it to floppy size.}
-\Body{Now the decisive operation: start a new PC with that floppy. Look for the fresh message and send a short word from the emulated keyboard. A working login on the first machine could never have shown what this reboot shows. You are now running code that a Linux guest compiled.}
-\Borrow{Linux 0.11 Makefile, the Image rule, and \Inline{tools/build.c} assemble boot sector, setup and linked system; attached \Inline{src/0-volume-2} at 09f7de7 supplies the native witness procedure.}
-\Credit{Linus Torvalds, Linux 0.11 Image recipe. \Inline{linux/Makefile}, 41–42.}
+\Body{Ok, let's compile Linux on Linux.}
+\Body{Go to \Inline{/usr/sys/ix} on the little computer and find the rule for making a file called \Inline{Image}. One of the things we need in order to make it is a program we have to make first, out of \Inline{tools/build.c}. Look at what we hand that program. A boot sector, some setup code and a kernel we've already linked.}
+\Body{Remember the problem we had getting from the first sector to the second one? We could've compiled every C file in the world correctly and still had that problem. Somebody has to put the pieces where the program that's going to read them expects to find them.}
+\Body{Start with a fresh directory on the development disk. Put in just the stuff we need to build the kernel. Now make up a short message for it to print when it boots. The computer we're using to do the compiling is already running. Whatever's on the floppy we made on the host to start it up, it can't very well be a message we haven't thought of yet.}
+\Body{Inside QEMU, run the guest's own \Inline{make}, GCC 1.40, assemblers, archiver and linker. Stop the machine. Have the host fish \Inline{Image} out of the filesystem, pad it out to the size of a floppy and start another computer with that floppy.}
+\Body{What'd it say?}
+\Borrow{See the rule for \Inline{Image} in the Linux 0.11 Makefile and the program in \Inline{tools/build.c}. The trick with the new message comes from \Inline{src/0-volume-2} at 09f7de7.}
+\Credit{Linus Torvalds, making \Inline{Image} in Linux 0.11. \Inline{linux/Makefile}, 41–42.}
 \Lines[B]{10.3-guest-kernel}{linux/Makefile}{41}{42}
-\AtKeys{At the guest prompt try \Inline{cd /usr/sys/ix} and \Inline{make}. For the complete compile, extraction and independent reboot, run the section's host test. The evidence includes the compiler version, build transcript and Image digest.}
+\AtKeys{Try \Inline{cd /usr/sys/ix} and \Inline{make} in the guest. Run this section's test on the host for the whole build, extraction and reboot. Check the compiler version, build log and digest of \Inline{Image}. Look for \Inline{Compiled here} and the number the test made up for this run. Can the new kernel read a word from the keyboard?}

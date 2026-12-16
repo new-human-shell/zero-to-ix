@@ -1,5 +1,10 @@
-\Boundary{7}{A name can outlive the kernel}{Hand one process a stream of bytes}{II   /   A UNIX THAT BUILDS ITS KERNEL}
-\Body{One process already knows how to write. Its next useful act might be to read a command. We have a keyboard, but a scan code is an awkward thing for a program to depend on. A program would rather say where to put some bytes and how many it can accept. Later the very same request should be able to read a file on a disk.}
-\Body{Keep three things separate as you build this chapter: where bytes live, which open file an integer denotes, and how many bytes the caller has already consumed. A line of input will get us started before we attach another drive.}
-\Borrow{First Edition Unix, \Inline{src/unix-v1/u6.s} readi and rtty; the attached \Inline{src/unix/unix-in-c/s2.c} sys\_\allowbreak{}read translation.}
-\AtKeys{Boot the entrance and repeat the copy-on-write test. The two processes still have distinct private results.}
+\Boundary{7}{How to read}{Hand one process a stream of bytes}{II   /   A UNIX THAT BUILDS ITS KERNEL}
+\Body{By now we're pretty good at writing things on the screen. We're even pretty good at writing the things you type on the screen. So suppose I wanted to write a program that did something with what you typed.}
+\Body{Where do I get it?}
+\Body{I could go poking around in the keyboard driver. But then I'd have to know what kind of keyboard you had, and it'd be a bit odd if I had to rewrite my program because you decided it'd be easier to give me a file with all the answers in it.}
+\Body{Let's try to invent one way of asking for both things. “I'd like some bytes. Put them here. I have room for this many.”}
+\Body{Bytes of \emph{what}?}
+\Body{Oh yeah. We need a way to say which thing we're reading. And if I ask you for another ten bytes, I'm probably going to want a different ten bytes from the ones you just gave me. Somebody has to remember how far we got.}
+\Body{Let's see how much of this we can do before we even bother to hook up another disk.}
+\Borrow{See \Inline{readi} and \Inline{rtty} in First Edition Unix, \Inline{src/unix-v1/u6.s}. For the C translation of \Inline{sys_read} see \Inline{src/unix/unix-in-c/s2.c}.}
+\AtKeys{Try the copy-on-write experiment again. The two processes still have their own answers. We're going to need that fact in a fairly unobvious place.}

@@ -1,7 +1,11 @@
 \Step{5.5}{Reserve an address for somebody else}
-\Body{Our kernel can now arrange for one address to name another. Use a new directory entry to reserve two pages starting at virtual address 0x400000. The page directory and its table must both allow user access. Keep the previous low kernel mappings outside that grant. The first new page will hold a program and the second will give its stack somewhere to grow.}
-\Body{Have the kernel write the four letters of user through the new window. Inspect the chosen physical frame. Nobody has entered user mode yet. That makes a failed test unambiguous: look at the table entry, its permissions and its frame address before trying to debug a change of privilege.}
-\Borrow{Linux 0.01, \Inline{src/linux-0.01/mm/memory.c}, put\_\allowbreak{}page() and its user-accessible table entries.}
-\Credit{The checkpoint implementation. \Inline{kernel/user.c}, 5–7.}
+\Body{What's the address immediately after the last byte of the last page in our table?}
+\Body{\Inline{0x400000}. We've run out of table.}
+\Body{Fortunately we've hardly made a dent in our table of tables. Have the next entry in the directory point to a new table. Let's give the first two pages in it to somebody else. We'll put a program in one of them and give it the other one to use as a stack.}
+\Body{There's a bit that says whether an ordinary user program's allowed to get at a page. We have to say yes twice, once in the directory and once in the table it points to. Leave the pages we were using for the kernel out of this.}
+\Body{Now for our first experiment in running a user program, let's leave out the user program.}
+\Body{Have the kernel write \Inline{user} at \Inline{0x400000}. If the four letters don't end up where we thought they would, we can go look at the addresses and permissions in the two tables without having to wonder if we botched the business of becoming a user. We haven't tried yet.}
+\Borrow{Look at the permissions \Inline{put_page()} gives a page in Linux 0.01, \Inline{src/linux-0.01/mm/memory.c}.}
+\Credit{Our version. \Inline{kernel/user.c}, 5–7.}
 \Lines[C]{5.5-user-window}{kernel/user.c}{5}{7}
-\AtKeys{Inspect the test's memory observation at 0x30000. Its four bytes spell user.}
+\AtKeys{Look at physical address \Inline{0x30000} in the test. The four bytes there should spell \Inline{user}.}

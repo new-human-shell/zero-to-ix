@@ -1,5 +1,10 @@
-\Boundary{5}{An address can have two names}{Before an address changes}{II   /   A UNIX THAT BUILDS ITS KERNEL}
-\Body{Look at a character in the top-left corner of the VGA screen. In the current kernel a store to 0xb8000 reaches that cell. There are two questions hidden in that sentence. Which address did the instruction issue? Which address reached the device? At the moment both answers happen to be the same number.}
-\Body{Keep a working console throughout this chapter. First put the future translation into RAM where QEMU can inspect it. Then ask the processor to use it. Only after those two changes have booted separately will we deliberately make the two answers different.}
-\Borrow{Linux 0.01, \Inline{src/linux-0.01/boot/head.s}, setup\_\allowbreak{}paging; start with the jwnix timer console.}
-\AtKeys{Boot the chapter entrance. The three-tick message and keyboard still work.}
+\Boundary{5}{Two names for the same thing}{Before an address changes}{II   /   A UNIX THAT BUILDS ITS KERNEL}
+\Body{Where'd we put the A?}
+\Body{I know, I know. \Inline{0xb8000}.}
+\Body{Except I just noticed I've been using the word “where” to ask you two entirely different questions.}
+\Body{What number did we write in the program?}
+\Body{What part of the computer did we end up writing on?}
+\Body{So far we've arranged things in such a way that you could answer both questions with the same number. I'd like to undo that arrangement without losing the use of the screen in the process. It'll be a hell of a lot easier to figure out what we did wrong if we can still write on it.}
+\Body{So let's give the computer a dictionary for translating one set of addresses into another. First we'll write the dictionary and let QEMU read it. Then we'll let the processor use it. Then we'll change one of the definitions.}
+\Borrow{We're starting with the clock and terminal we added to jwnix. For a look ahead, find \Inline{setup_paging} in Linux 0.01's \Inline{src/linux-0.01/boot/head.s}.}
+\AtKeys{Boot this one before changing anything. Wait for the message about the three ticks and make sure you can still type.}

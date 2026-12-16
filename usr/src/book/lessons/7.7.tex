@@ -1,7 +1,11 @@
 \Step{7.7}{Pass a file position across fork}
-\Body{A process owns its descriptor slots. The file record those slots name can outlive any one slot. Split these two objects. Keep one slot in each task; point both at the same open-file record after fork. That record owns the byte position and a count of references. Closing a descriptor drops one reference. Reuse the record once its last reference is gone.}
-\Body{Read hello in the first process and let the other continue. If fork copied the whole record by value, both reads would start at position zero. The correct second chunk begins with a space and the word from. We just spent a section making memory private. Here sharing the right object is exactly the point.}
-\Borrow{Linux 0.01, \Inline{src/linux-0.01/kernel/fork.c} copy\_\allowbreak{}process() file counts and \Inline{fs/read_write.c}; V7 \Inline{usr/sys/h/file.h}.}
-\Credit{The checkpoint implementation. \Inline{kernel/files.c}, 24–26.}
+\Body{Now that we've gone to all that trouble to keep my kid from changing my place in memory, I'd like him to be able to change my place in a file.}
+\Body{I open \Inline{/hello} and read five bytes. \emph{Then} I fork. He reads five bytes. What should he get?}
+\Body{The first thing he gets is a space.}
+\Body{I like that space. The next four letters are \Inline{from}. He picked up right where I left off.}
+\Body{But suppose I'd just given him a copy of the number five when I forked. He'd have gotten exactly the same answer. Here's a way to tell the difference. If I were to read another five bytes now, would I get that same space and the word \Inline{from} all over again?}
+\Body{Look at \Inline{files_fork}. Each of us has a place to put a pointer. Both pointers point to the \emph{same} record. That's where we keep the position. That's also where we count how many of us are using it. Closing my descriptor subtracts one from the count. When it gets to zero we can reuse the record.}
+\Borrow{Look for the file counts in \Inline{copy_process()} in Linux 0.01, \Inline{src/linux-0.01/kernel/fork.c}. Compare \Inline{fs/read_write.c} and the definition of a file in V7's \Inline{usr/sys/h/file.h}.}
+\Credit{Our version. \Inline{kernel/files.c}, 24–26.}
 \Lines[C]{7.7-shared-offset}{kernel/files.c}{24}{26}
-\AtKeys{Look for inherited: followed by the next file bytes. The test reads hello and the following five bytes from the separate process buffers.}
+\AtKeys{Find \Inline{inherited: from}. Look at the two buffers in the test. Mine has \Inline{hello}. His has five bytes, the first of which is the space after the colon. The file position we share is now ten.}

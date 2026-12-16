@@ -1,5 +1,9 @@
-\Boundary{4}{Keep the console alive}{What does a key do?}{II   /   A UNIX THAT BUILDS ITS KERNEL}
-\Body{Start this chapter by typing two letters. Their journey ends in adjacent cells, even though the interrupt handler sees two separate events. Somebody remembered where the first one landed. Open the terminal code and find that memory: a row and a column. Follow one letter from the scan code to the character, then from the character to the sixteen-bit cell that holds it.}
-\Body{Now consider a key with no glyph. Backspace and Enter must still change those two numbers. Decide what each should do at column zero and at the bottom of the screen. Those are small enough questions to answer by looking at the cursor on a running PC. This path follows Jason's 32-bit BIOS kernel. The optional efi-run target preserves his later stand-alone EFI program as a comparison throughout the labs.}
-\Borrow{Jason Wilkes, \Inline{src/jwnix/kernel/terminal.c} and \Inline{drivers/keyboard.c}; the final jwnix machine from Chapter 3.}
-\AtKeys{Boot this chapter entrance and type two letters. Both appear on the VGA console inherited from the preceding chapter.}
+\Boundary{4}{An extremely short memory}{What does a key do?}{II   /   A UNIX THAT BUILDS ITS KERNEL}
+\Body{Type \Inline{aa}.}
+\Body{Why are there two of them?}
+\Body{I mean we hit the same key twice. We got the same number from the keyboard both times. We looked it up in the same table and found the same letter, which we handed to the same piece of code to put on the screen. Why didn't we get one particularly well-written a?}
+\Body{Go find the part of the terminal that remembers what happened the first time. Two numbers. A row and a column. Follow one keystroke all the way from the scan code to the letter to the sixteen bits we put in that spot on the screen.}
+\Body{Now hit a key that doesn't have a picture of anything we'd want to print on it. What should Backspace do to those two numbers? What if the column's already zero? Same question for Enter if we're already on the last line.}
+\Body{We'll pick up where we left off with the 32-bit BIOS version of jwnix. You can still use \Inline{make efi-run} to play with the later standalone EFI version as we go along.}
+\Borrow{We left off at the end of Chapter 3 with my \Inline{src/jwnix/kernel/terminal.c} and \Inline{drivers/keyboard.c}.}
+\AtKeys{Try the two a's on the VGA screen we brought along from Chapter 3. Watch where the cursor winds up after the first one.}

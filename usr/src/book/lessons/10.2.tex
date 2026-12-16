@@ -1,8 +1,12 @@
 \Step{10.2}{Tell make which object depends on a header}
-\Body{Move the screen width into \Inline{width.h}. The printing program never reads that header. The arithmetic function does. Open the short makefile beside the two C files and mark those facts on its prerequisite lines.}
-\Body{Run a full build. Wait long enough for this filesystem's timestamps to advance, change the width from 80 to 40 and run make again. The definition of columns has changed. The arithmetic object must change with it. The printing object still has the same bytes. The linker must run again because its input changed.}
-\Body{Inspect \Inline{second.log} in the guest rather than trusting the new answer alone. It must contain the compiler command for \Inline{cell.c}; a compiler command for \Inline{show.c} signals a mistake in our graph. Now run the program. Its new answer is 87. A dependency graph that works on two objects is a good rehearsal for one with fifty.}
-\Borrow{Research V7 \Inline{usr/man/man1/make.1}, and Linux 0.11's per-directory Makefiles; attached \Inline{src/0-volume-2} lab at d6e2c88.}
-\Credit{The guest lab's explicit dependencies. \Inline{user/Makefile}, 1–6.}
+\Body{Suppose I'd said the screen was forty columns wide instead of eighty.}
+\Body{Which of our two C files would we have to recompile?}
+\Body{Well, go find the 80. Move it out of \Inline{cell.c} and put the definition of \Inline{COLUMNS} in a file called \Inline{width.h}. Have \Inline{cell.c} include it. As far as \Inline{show.c} knows, the width of the screen could be a function of the day of the week. All it ever does is ask \Inline{cell} a question and print the answer.}
+\Body{Now tell \Inline{make} what we just figured out. In the Makefile below, whose name does \Inline{width.h} belong next to?}
+\Body{Build the whole thing with 80. Wait a couple seconds so the filesystem can tell the difference between the two versions of the file. Change the 80 to a 40 and run \Inline{make} again. We want a new \Inline{cell.o}, the same old \Inline{show.o} and, since we're linking a different pair of things together, a new executable.}
+\Body{Two rows of forty and another seven. If we get 87, does that tell us we did it right?}
+\Body{We'd have gotten 87 if we'd recompiled everything. I don't particularly care when “everything” means two files. We're about to do this with fifty.}
+\Borrow{See \Inline{usr/man/man1/make.1} in V7, the Makefiles in the various Linux 0.11 directories and the experiment in \Inline{src/0-volume-2} at d6e2c88.}
+\Credit{What we told the guest's copy of \Inline{make}. \Inline{user/Makefile}, 1–6.}
 \Lines[C]{10.2-dependencies}{user/Makefile}{1}{6}
-\AtKeys{Run \Inline{sh /usr/src/lab/check}. Compare \Inline{cat /usr/src/lab/first.log} with \Inline{cat /usr/src/lab/second.log}. The second product prints 87.}
+\AtKeys{Run \Inline{sh /usr/src/lab/check}. Compare \Inline{cat /usr/src/lab/first.log} with \Inline{cat /usr/src/lab/second.log}. In the second one we should have compiled \Inline{cell.c} and linked the result without recompiling \Inline{show.c}.}

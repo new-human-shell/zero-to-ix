@@ -1,7 +1,10 @@
 \Step{7.1}{Return one edited line}
-\Body{Collect ordinary characters in a short buffer. Backspace removes one character while the line is still being collected. Enter adds a newline and marks the completed bytes available to the reader. Leave room for that newline when the buffer fills. This adds something the screen alone could never give us: a sequence of bytes that the program can consume.}
-\Body{The user calls read on descriptor zero. Our first reader retries when the line is unfinished. If its buffer is smaller than the line, remember the number already consumed so a second read can pick up the rest. Type a mistake and erase it. Comparing the reader's printed line with the edited version checks the input path independently of local echo.}
-\Borrow{First Edition Unix, \Inline{src/unix-v1/u6.s} rtty and u7.s canon; \Inline{src/unix/unix-in-c/sh.c} rline revisits the old erase convention.}
-\Credit{First Edition Unix, \Inline{src/unix-v1/u6.s} rtty and u7.s canon. \Inline{archive/unix-v1/u6.s}, 1–3.}
+\Body{Type \Inline{abc}, erase the c and replace it with a d. What did you type?}
+\Body{If you said abd, what happened to the c? And if you included the c, remind me why we went to all that trouble to implement Backspace.}
+\Body{So far all we did was make a letter disappear from the \emph{screen}. We need a place to keep the line we're in the middle of typing, where we can change our minds about what we meant to type before anybody gets to read it.}
+\Body{Stick the letters in a little buffer as they come in. Backspace backs up one character. Enter puts a newline on the end and announces that the line's ready. (Save room for that last byte.)}
+\Body{The program calls \Inline{read} on file descriptor zero. If we haven't finished a line it tries again. What if it only has room for two bytes? Give it the a and the b, remember how far we got, and give it the rest next time.}
+\Borrow{In First Edition Unix see \Inline{rtty} in \Inline{src/unix-v1/u6.s} and \Inline{canon} in \Inline{u7.s}. For another look at how they erased a letter, try \Inline{rline} in \Inline{src/unix/unix-in-c/sh.c}.}
+\Credit{First Edition Unix reading from a terminal. \Inline{archive/unix-v1/u6.s}, 1–3.}
 \Lines[B]{7.1-line}{archive/unix-v1/u6.s}{1}{3}
-\AtKeys{At type a line, enter abc and press Return. The user program prints reader got: abc. Try again with an erased letter.}
+\AtKeys{When you see \Inline{type a line}, type \Inline{abc} and hit Return. Look for \Inline{reader got: abc}. Now try it with the correction. The first time you see the letters it's the terminal echoing them. The second time it's the program telling you what it got.}

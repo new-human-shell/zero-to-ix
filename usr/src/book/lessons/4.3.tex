@@ -1,7 +1,10 @@
 \Step{4.3}{Wait without spinning}
-\Body{A keyboard interrupt arrives when someone types. A timer interrupt arrives while the room is empty. We can use this difference to tell whether the CPU actually woke from its halt instruction. Program the PC timer, enable its interrupt line, and give its handler a counter that C can read. The handler increments ticks and acknowledges the interrupt controller. The foreground waits for three ticks and writes one line.}
-\Body{Build the image and leave your hands off the keyboard. When the line appears, type a word. Both devices share the interrupt machinery. The boot code also measures and loads the kernel in sectors as the C program grows; the counter lives in the loaded kernel, above the boot sector.}
-\Borrow{Research Unix First Edition, \Inline{src/unix-v1/u0.s} clock vector and u4.s clock; Linux 0.01, \Inline{src/linux-0.01/kernel/sched.c} sched\_\allowbreak{}init().}
-\Credit{Research Unix First Edition, \Inline{src/unix-v1/u0.s} clock vector and u4.s clock. \Inline{archive/unix-v1/u4.s}, 1–3.}
+\Body{I claim the computer's doing something even when you aren't typing anything.}
+\Body{How would you find out whether it ever wakes up after that \Inline{hlt}?}
+\Body{We could hit a key, but then we'd be typing something. What else can we get to interrupt it? Something that'd keep right on interrupting it if everybody got up and left the room?}
+\Body{Set the PC's timer, let its interrupts through and give the handler a number called \Inline{ticks} that we can read from C. Every time we get an interrupt from the timer, add one to \Inline{ticks} and acknowledge the interrupt at the controller. In the main program, as long as we haven't gotten to three yet, halt. At three, print a line.}
+\Body{Incidentally, the boot code's now figuring out how many sectors' worth of kernel we've got to read as our C program gets bigger. The counter itself is up there in the kernel we loaded, above the boot sector.}
+\Borrow{The clock interrupt in First Edition Unix starts in \Inline{src/unix-v1/u0.s} and takes us to \Inline{clock} in \Inline{u4.s}. Compare \Inline{sched_init()} in Linux 0.01's \Inline{src/linux-0.01/kernel/sched.c}.}
+\Credit{The clock routine in First Edition Unix. \Inline{archive/unix-v1/u4.s}, 1–3.}
 \Lines[B]{4.3-tick}{archive/unix-v1/u4.s}{1}{3}
-\AtKeys{Wait for three timer interrupts, then type xyz. Check that xyz appears without disturbing the clock.}
+\AtKeys{Boot it and leave the keyboard alone. When you see \Inline{three timer interrupts}, type \Inline{xyz}. The clock and the keyboard have to be able to interrupt the same computer.}

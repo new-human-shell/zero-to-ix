@@ -1,7 +1,12 @@
 \Step{7.6}{Give the kernel's write a private destination}
-\Body{When a child writes its own memory, we have already seen a protection fault create a private copy. A read system call writes there too. This time it is privileged kernel code copying disk bytes into the user's buffer. The kernel must honor the same privacy promise before performing that copy.}
-\Body{Add a helper that checks the entire destination range and makes the affected shared pages writable for the current process. Invoke it on the destination of read. Have the parent put a Q into a buffer, then let the child read the beginning of /hello into what appears to be the same address. Stop and compare the underlying frames. Both values must still exist.}
-\Borrow{Linux 0.01, \Inline{src/linux-0.01/kernel/fork.c} verify\_\allowbreak{}area() and \Inline{mm/memory.c} write\_\allowbreak{}verify(); read side of the Minix path.}
-\Credit{The checkpoint implementation. \Inline{kernel/pages.c}, 107–112.}
+\Body{Here's a way of accidentally writing all over somebody else's memory.}
+\Body{Read.}
+\Body{I put a Q in a buffer and then call \Inline{fork}. My kid opens \Inline{/hello} and reads the first five bytes into his copy of the buffer. What's in mine?}
+\Body{There'd better be a Q there.}
+\Body{But we just went to a lot of trouble to make sure there'd only be one copy of that page until one of us wrote on it. And neither of us wrote on it. I sat there doing nothing and he called \Inline{read}.}
+\Body{Who wrote the h?}
+\Body{The kernel. \emph{Reading} from a file involves \emph{writing} into somebody's memory. And the kernel's allowed to do things that would've caused a protection fault if we'd tried to do them ourselves. So before it copies the bytes, have it check the whole range of addresses it's about to write on. For each shared page in the way, do the same copying and fixing up of permissions we would've done if the user had tried to write there.}
+\Borrow{Compare \Inline{verify_area()} in \Inline{src/linux-0.01/kernel/fork.c} and \Inline{write_verify()} in \Inline{mm/memory.c} in Linux 0.01. We're using the idea when we read from our Minix disk.}
+\Credit{Our version. \Inline{kernel/pages.c}, 107–112.}
 \Lines[C]{7.6-copy-out}{kernel/pages.c}{107}{112}
-\AtKeys{The test reads Q from the parent's frame and hello from the corresponding offset in the child's frame.}
+\AtKeys{Stop and look at the same spot in the two physical pages. I should still have my \Inline{Q}. He should have \Inline{hello}.}

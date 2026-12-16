@@ -1,8 +1,12 @@
 \Step{9.3}{Read the missing page when execution reaches it}
-\Body{Take the call that reads the whole image out of the successful exec path. One piece of information must survive: the inode that owns the executable. Keep a reference in the task. When the processor reports an absent page, subtract the task's code base from the fault address. Now the kernel has an offset in a file.}
-\Body{Our disk blocks are 1,024 bytes and an x86 page is 4,096. The executable begins with a 1,024-byte header block. Add one to the file block index, look up four disk blocks, and fill one physical page. Bytes beyond the initialized data have to start at zero. Install the translation and retry the interrupted instruction.}
-\Body{Keep the two stops and add a command between them. At the first stop the third page is absent. Tell the program to remove its own pathname and create a replacement file there. The original inode stays alive because the running task holds it. At the second stop the missing instructions have just run, read from the original inode. The harness checks the page table on both sides of the keyboard input.}
-\Borrow{Linux 0.11, \Inline{mm/memory.c} do\_\allowbreak{}no\_\allowbreak{}page, \Inline{fs/buffer.c} bread\_\allowbreak{}page and \Inline{fs/exec.c}; attached \Inline{src/0-volume-2} at d6e6e62 stages those ideas in the 0.10 tree.}
-\Credit{Teaching adaptation of Linus Torvalds's do\_\allowbreak{}no\_\allowbreak{}page and bread\_\allowbreak{}page. \Inline{linux/mm/memory.c}, 243–249.}
+\Body{Let's take out the line that reads the program.}
+\Body{How the hell are we going to run it?}
+\Body{Well, what's the first thing that's going to happen when the processor tries to execute an instruction on a page that isn't there?}
+\Body{We get a page fault. And this time we even know what to put on the page. Provided, of course, that we remembered which file we were supposed to be running. Have \Inline{exec} leave a reference to its inode in the task.}
+\Body{Round the offending address down to the beginning of the page and subtract the address where this program's code starts. Divide by 1,024 to get a block number. Add one. (The first block of the file's a header.) Look up four consecutive file blocks, read them into a 4,096-byte page, zero out anything past the end of the initialized data, put the page in the table and try the instruction again.}
+\Body{Here's a particularly obnoxious way to test this. While we're sitting on the first page, before the third one's in memory, have the program remove its own name from the directory and make a brand new file with the same name.}
+\Body{Now where are we going to get the third page?}
+\Borrow{\Inline{src/0-volume-2} at d6e6e62 tries out a few pieces of Linux 0.11 in 0.10. See \Inline{do_no_page} in \Inline{mm/memory.c}, \Inline{bread_page} in \Inline{fs/buffer.c} and the changes to \Inline{fs/exec.c}.}
+\Credit{Our adaptation of Linus Torvalds's \Inline{do_no_page} and \Inline{bread_page}. \Inline{linux/mm/memory.c}, 243–249.}
 \Lines[C]{9.3-demand-pages}{linux/mm/memory.c}{243}{249}
-\AtKeys{Run \Inline{/bin/pages}. At the first stop type \Inline{u} and Enter. Look for \Inline{old inode still held} and \Inline{third page waiting}. Press Enter to exit. Restart QEMU for a fresh disk.}
+\AtKeys{Run \Inline{/bin/pages}. Type \Inline{u} and hit Enter. Look for \Inline{old inode still held} and \Inline{third page waiting}. The test checks that the third page was absent and is now present. We kept the file. All we lost was its name. Hit Enter to exit. Restart QEMU for a fresh disk.}

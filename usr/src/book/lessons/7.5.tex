@@ -1,7 +1,12 @@
 \Step{7.5}{Remember the next unread byte}
-\Body{Make the pathname lookup happen once, at open. Put the resulting inode into an open-file record with a position initially equal to zero. Give the calling program a small integer naming that record. Standard input and the two output descriptors already occupy zero, one and two, so this first regular file gets three.}
-\Body{Have the user program request five bytes at a time. The kernel returns the number actually read and advances the stored position by that many bytes. On the last request the count can be smaller than five. A subsequent read returns zero at end of file. If you forget to update the position, the program keeps finding hello at the start.}
-\Borrow{First Edition Unix, \Inline{src/unix-v1/u1.s} sysread; attached \Inline{src/unix/unix-in-c/s2.c} sys\_\allowbreak{}read; V7 \Inline{usr/sys/sys/rdwri.c} readi().}
-\Credit{The checkpoint implementation. \Inline{kernel/files.c}, 22–24.}
+\Body{Let's read the first five bytes of \Inline{/hello}.}
+\Body{\Inline{hello}}
+\Body{Let's read five more.}
+\Body{\Inline{hello}}
+\Body{Oh.}
+\Body{We've been looking up the name and starting at the beginning of the file every time. Let's do the looking up once and call that \Inline{open}. Keep the inode and a number, initially zero, telling us how far we've read. Give the program a number of its own that tells us which of these records it means. That's a “file descriptor.” Zero, one and two are taken (standard input, output and error), so ours is three.}
+\Body{Now when we say “five more bytes of number three, please,” the kernel gives us however many of the five it can, tells us how many we got and adds \emph{that} number to our position. If there were only two left we got two. Ask again and we get zero. We've just invented a way of saying “the end” without having to put the words “the end” in the file.}
+\Borrow{See \Inline{sysread} in First Edition Unix, \Inline{src/unix-v1/u1.s}, \Inline{sys_read} in \Inline{src/unix/unix-in-c/s2.c} and \Inline{readi()} in V7, \Inline{usr/sys/sys/rdwri.c}.}
+\Credit{Our version. \Inline{kernel/files.c}, 22–24.}
 \Lines[C]{7.5-descriptor}{kernel/files.c}{22}{24}
-\AtKeys{The guest prints fd3: hello from the Minix disk, assembled from several requests through the same descriptor.}
+\AtKeys{Watch for \Inline{fd3: hello from the Minix disk}. Count off five characters at a time. Where in that perfectly ordinary looking sentence did we have to ask for more?}

@@ -1,8 +1,11 @@
 \Step{9.4}{Give two readers one clean frame}
-\Body{Execute the same file twice. Each process gets its own instruction pointer and stack. Both want the same bytes at the entry point. What would change for them if those bytes came from one physical page?}
-\Body{On a file-backed fault, search for another task holding the same executable inode. Check the other translation. The page must be present and clean. Copy its frame number into the newcomer's page table, take write permission away from both mappings and add a reference to the frame. Later, when one process exits, that count keeps the other process's memory alive.}
-\Body{Our first program waits with its third page mapped, then launches another instance. Watch both address spaces during the second wait. The linear addresses are different. The test walks both page tables and compares their physical frame numbers. The comparison and the cleared write bits establish exactly what the pair now share.}
-\Borrow{Linux 0.11, \Inline{mm/memory.c} try\_\allowbreak{}to\_\allowbreak{}share and share\_\allowbreak{}page; attached \Inline{src/0-volume-2} at ad61830 transplants these routines before the full release crossing.}
-\Credit{Linus Torvalds, try\_\allowbreak{}to\_\allowbreak{}share in the early Linux memory manager. \Inline{linux/mm/memory.c}, 302–305.}
+\Body{Suppose you and I both decide to run the same program. I'm a little ahead of you. I've gotten all the way to the third page and you're just getting started.}
+\Body{You get a page fault on the very first instruction. What do we do?}
+\Body{Two minutes ago I'd have said “Go get the page off the disk.”}
+\Body{I already did.}
+\Body{Before reading anything, look around for another process running a program with the same inode. Look up the page you want in \emph{its} page table. Is it there? Has anybody written on it? If it's there and it's still clean, put the number of that same physical page (the “frame”) in your table too. Take away both of our permissions to write on it and add one to the number of people using it. That way if I finish first nobody'll throw away the beginning of your program.}
+\Body{Have the first copy of \Inline{/bin/pages} start up a second copy. While they're both waiting, look up the beginnings of the two programs. Their linear addresses are different. Follow the two sets of tables down to the actual bytes and see how many beginnings we've got.}
+\Borrow{\Inline{try_to_share} and \Inline{share_page} come from \Inline{mm/memory.c} in Linux 0.11. See \Inline{src/0-volume-2} at ad61830 for how we borrowed them before switching over to 0.11.}
+\Credit{Linus Torvalds, \Inline{try_to_share} in the early Linux memory manager. \Inline{linux/mm/memory.c}, 302–305.}
 \Lines[B]{9.4-shared-text}{linux/mm/memory.c}{302}{305}
-\AtKeys{Run \Inline{/bin/pages}, press Enter, then type \Inline{t} and Enter at the second stop. Read \Inline{second exec waiting}. Press Enter to release the child.}
+\AtKeys{Run \Inline{/bin/pages}. Hit Enter. At the second stop type \Inline{t} and hit Enter. At \Inline{second exec waiting} the test checks for one frame and two cleared write bits. Hit Enter to let the child finish.}

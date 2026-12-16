@@ -1,7 +1,10 @@
 \Step{6.5}{Make one instruction return twice}
-\Body{In the previous machine the kernel prepared two independent tasks in advance. Start this one with a single task. When it asks for fork, allocate the second task's memory and copy the caller's bytes and saved registers. Both contexts will resume after the same interrupt instruction. Change the child's saved EAX to zero, and arrange for the parent's EAX to hold the child's pid.}
-\Body{One user program can now choose two paths by looking at the answer. Let the child change a byte in its own copy. Stop the machine and read both physical frames. The distinct data bytes, pids and fork return values test different promises of the same call.}
-\Borrow{First Edition Unix, \Inline{src/unix-v1/u1.s} sysfork; Linux 0.01, \Inline{src/linux-0.01/kernel/fork.c} copy\_\allowbreak{}process().}
-\Credit{The checkpoint implementation. \Inline{kernel/task.c}, 15–18.}
+\Body{Last time we started with two of us. How do we get two of us if there's only one of us?}
+\Body{Let's give a process a way to ask the kernel to make a copy of it. Set aside some memory for the new process (the “child”), copy the old one's bytes and make a copy of the registers we saved when it made the request. Both of us will pick up right after the same \Inline{int} instruction.}
+\Body{Ok, which one of us is the copy?}
+\Body{If we copy everything exactly, you can see how it might be a bit difficult for either of us to answer that question. So let's get one number wrong on purpose. Put a zero in the child's saved EAX and give the parent the process number of the child.}
+\Body{This is \Inline{fork}. We asked a question once and got two different answers to it. Which is awfully convenient, since we'd like the two of us to do different things. Let's have the guy who got zero change a byte.}
+\Borrow{Compare \Inline{sysfork} in First Edition Unix, \Inline{src/unix-v1/u1.s}, and \Inline{copy_process()} in Linux 0.01, \Inline{src/linux-0.01/kernel/fork.c}.}
+\Credit{Our version. \Inline{kernel/task.c}, 15–18.}
 \Lines[C]{6.5-fork}{kernel/task.c}{15}{18}
-\AtKeys{Compare the data at 0x31010 with 0x33010 in the test. The parent keeps its old byte; the child records its change.}
+\AtKeys{Compare \Inline{0x31010} with \Inline{0x33010}. Who kept the old byte? Check the two answers to \Inline{fork} too. Then compare those with the answers to \Inline{getpid}. Did anybody have a process number of zero?}

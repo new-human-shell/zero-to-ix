@@ -1,7 +1,10 @@
 \Step{6.4}{Use a tick to change who runs}
-\Body{Give two execution contexts the same initial program and distinct physical frames. A task record needs a place to save the interrupted register frame. When a timer arrives from user mode, save the outgoing frame, choose the other runnable task, restore its saved frame and select its memory mappings. The interrupt return now resumes the chosen task.}
-\Body{Both programs use the same virtual location to record their pid. A single screen message could come from either. The test reads two different physical locations and checks for different pids there. This demonstrates that the goal was larger than sharing processor time. Each program also has its own view of memory.}
-\Borrow{Linux 0.01, \Inline{src/linux-0.01/kernel/sched.c}, do\_\allowbreak{}timer() and schedule(); First Edition Unix, \Inline{src/unix-v1/u4.s} clock.}
-\Credit{The checkpoint implementation. \Inline{kernel/task.c}, 22–25.}
+\Body{A few pages ago we took a perfectly good interrupt return and used it to start a program that had never been interrupted. Here's an even better use for it.}
+\Body{Interrupt one guy and return to somebody else.}
+\Body{Give two tasks copies of the same program in different pieces of physical memory. Give each a place to keep the registers it was using when it got interrupted. When the clock interrupts us in user mode, save those registers. If the other task can run, get \emph{its} registers, switch to \emph{its} page table and return from the interrupt.}
+\Body{Now ask both of them to find out their process numbers and write them down at exactly the same address.}
+\Body{In Chapter 5 we used two different addresses to refer to the same place. We've just done precisely the opposite. And it means neither copy of our program has to know that there's another copy of it running.}
+\Borrow{Find \Inline{do_timer()} and \Inline{schedule()} in Linux 0.01's \Inline{src/linux-0.01/kernel/sched.c}. Compare \Inline{clock} in First Edition Unix, \Inline{src/unix-v1/u4.s}.}
+\Credit{Our version. \Inline{kernel/task.c}, 22–25.}
 \Lines[C]{6.4-schedule}{kernel/task.c}{22}{25}
-\AtKeys{The test finds pid 1 and pid 2 in different physical frames, and both have recorded the completion of write.}
+\AtKeys{If we got two identical greetings, how do we know it wasn't the same process saying hello twice? Look in the two physical pages. You should find process numbers 1 and 2, and each should have written down the number of bytes \Inline{write} returned.}

@@ -1,8 +1,10 @@
 \Step{3.3}{Make an interrupt produce a letter}
-\Body{One keyboard already works by polling. Another version of the kernel already knows when an interrupt arrives. Put the two together. Locate the call to terminal\_\allowbreak{}handle\_\allowbreak{}keyboard\_\allowbreak{}input inside the assembly handler. This is the reason a driver can change its scheduling without rewriting the alphabet or the cursor rules.}
-\Body{On entry, save the registers belonging to the interrupted code. Let C handle the byte. Then acknowledge the request by sending the end-of-interrupt command to the master PIC. Restore the registers and return with IRET so the foreground has its instruction pointer and flags again. Omitting the acknowledgment may let the first key look correct while later ones disappear. Try more than one event.}
-\Body{Repeat the exact sequence from the polling lesson. The startup diagnostics put the first typed row one line farther down. The relation between the keystrokes stays the same. We have changed how the byte gets the CPU’s attention while preserving what the person at the keyboard experiences.}
-\Borrow{Jason Wilkes, \Inline{src/jwnix} at 4e38d3e, pmode.asm and keyboard.c: use the terminal’s existing decoder from the interrupt handler and acknowledge IRQ1.}
+\Body{We have one version of the operating system that knows which letter you typed and another one that knows when you typed it.}
+\Body{It'd be nice if these were the same operating system.}
+\Body{Find \Inline{terminal_handle_keyboard_input} in the assembly below. That's the C routine we were calling over and over again a couple pages ago. It still knows the alphabet. It still knows what to do with the cursor. All we've changed is who calls it and when.}
+\Body{There is a slight difference between calling a function and being interrupted. Whoever was using the registers a minute ago had no idea we were about to borrow them. Save them, let C take care of the byte, tell the master interrupt controller (the PIC) we're done, put the registers back and say \Inline{iret}. That last instruction gets us back our instruction pointer and flags.}
+\Body{What if we forgot to tell the PIC we were done? We might get the first keystroke absolutely right. So let's type at least two.}
+\Borrow{See \Inline{pmode.asm} and \Inline{keyboard.c} in \Inline{src/jwnix} at 4e38d3e. Find the call to the old decoder and the acknowledgment of IRQ1.}
 \Credit{Jason Wilkes, jwnix 4e38d3e. \Inline{pmode.asm}, 188–195.}
 \Lines[A]{3.3-irq-echo}{pmode.asm}{188}{195}
-\AtKeys{Type ab, Enter, c. Check that ab appears on row four and c on row five at column zero.}
+\AtKeys{Same experiment as before. Type \Inline{ab}, Enter, \Inline{c}. There's an extra line of stuff at startup, so the ab's on row 4 now. The c should still be under the a, in column zero of row 5.}

@@ -1,7 +1,10 @@
 \Step{6.3}{Lend the console to a caller}
-\Body{Pass four register values across the gate: the write service number, the output descriptor, a buffer address and a byte count. The kernel can draw the characters because its own terminal code already works. Before touching the buffer, check that the descriptor names an output stream and the complete interval lies inside the user's window. Checking the length against the remaining space avoids an overflowing end address.}
-\Body{The caller writes its greeting without knowing where VGA memory lives. Then it saves the byte count returned by the kernel. The count matters as much as the greeting. A useful I/O interface can tell the caller how far the operation got.}
-\Borrow{First Edition Unix, \Inline{src/unix-v1/u1.s} syswrite and u6.s wtty; Linux 0.01, \Inline{src/linux-0.01/fs/read_write.c} sys\_\allowbreak{}write().}
-\Credit{The checkpoint implementation. \Inline{kernel/syscall.c}, 15–19.}
+\Body{I'd like to ask the kernel a slightly more complicated question this time. “See these twenty-two bytes over here? Would you mind putting them on the screen for me?”}
+\Body{We can abbreviate that to four numbers. What to do (\Inline{write}), where to send it (file descriptor 1), where I put the first byte, and how many bytes there are. Put one number in each of four registers. This time EAX gets a 4 instead of a 20. Same old \Inline{int 0x80}.}
+\Body{Before we start printing, let's make sure the caller gave us an output descriptor and that the bytes he wants us to read are actually his. Suppose the first byte is his and it's the very last byte of his second page. How many more of his bytes do we have permission to read?}
+\Body{Check the starting address, then subtract it from the upper limit and see if the count fits. Adding a sufficiently ridiculous count to the address first could wrap the sum all the way back around to a very small number.}
+\Body{Our program can now write on the screen without knowing where the screen is. And it can find out how much got written. Save the number \Inline{write} hands back.}
+\Borrow{In First Edition Unix, see \Inline{syswrite} in \Inline{src/unix-v1/u1.s} and \Inline{wtty} in \Inline{u6.s}. In Linux 0.01, see \Inline{sys_write()} in \Inline{src/linux-0.01/fs/read_write.c}.}
+\Credit{Our version. \Inline{kernel/syscall.c}, 15–19.}
 \Lines[C]{6.3-write}{kernel/syscall.c}{15}{19}
-\AtKeys{Read hello from ring three on the screen. The memory check sees a return value of 22 bytes.}
+\AtKeys{Look for \Inline{hello from ring three}. I count 21 characters. The test finds 22 in memory. Did you count the newline?}

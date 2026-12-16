@@ -1,8 +1,10 @@
 \Step{0.1}{Give one interrupt two jobs}
-\Body{Imagine being able to change what an instruction does by writing four bytes somewhere else. In real mode the interrupt vector table begins at physical address zero. An entry contains a 16-bit offset followed by a 16-bit segment. For vector 0x80 the entry begins at 0x200. Jason sets DS to zero so these numbers name the physical addresses in his experiment.}
-\Body{Follow the first assignment to the vector. It leads to four hand-assembled bytes at 0x2000 that clear ECX and return with IRET. The program loads two registers with recognizable values and calls \Inline{int 0x80}. If only the expected register changes, it asks the BIOS to print C. Then it points that very same vector at 0x5000. This time the handler clears EDX. Seeing D means that the second register test also passed.}
-\Body{You can now use letters to locate a failure. In a disposable copy change the second address to 0x5003, the address of the return instruction. The second handler should leave EDX alone. Look for the first missing letter.}
-\Borrow{Jason Wilkes, \Inline{src/jwnix} at 9bc7b65, jasonwnix.asm: install two different handlers behind real-mode vector 0x80.}
+\Body{Let's invent an instruction that sets ECX to zero.}
+\Body{Ok, we already have one of those. Let's invent one that sets ECX to zero the first time we use it and EDX to zero the second time we use it. And let's call it \Inline{int 0x80} both times.}
+\Body{In real mode there's a table beginning at address zero called the interrupt vector table. Each entry tells the computer where to go when it gets a particular interrupt. Two bytes for the offset, two for the segment. So where do we look up interrupt number \Inline{0x80}? Four times \Inline{0x80} is \Inline{0x200}. I set DS to zero so we can use these addresses as is.}
+\Body{First I put \Inline{0x2000} in that entry. At \Inline{0x2000} I assembled a little program, by hand, all four bytes of it. Clear ECX and come back (\Inline{iret}). I put \Inline{0x69} in CX and DX, tried out our instruction and checked the low bytes. If CL was zero and DL was still \Inline{0x69} I had the BIOS print a C.}
+\Body{Now look at the first line below. I've changed my mind about where \Inline{int 0x80} goes. At \Inline{0x5000} there's another four-byte program. This one clears EDX. If that works we get a D.}
+\Borrow{See \Inline{jasonwnix.asm} in \Inline{src/jwnix} at 9bc7b65. Look for the two places I tell real-mode interrupt \Inline{0x80} where to go.}
 \Credit{Jason Wilkes, jwnix 9bc7b65. \Inline{jasonwnix.asm}, 150–155.}
 \Lines[A]{0.1-vector}{jasonwnix.asm}{150}{155}
-\AtKeys{The intact image prints ABCD. The test also reads the vector and the four bytes at 0x5000.}
+\AtKeys{You should get \Inline{ABCD}. On a copy, change the \Inline{0x5000} on line 150 to \Inline{0x5003}. That's the “come back” part. Which letter do we lose? The test also reads the table entry and the four bytes at \Inline{0x5000}.}
