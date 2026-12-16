@@ -83,6 +83,7 @@ make where AT=1.1   Print the source directory for ordinary diff or an editor
 make diff AT=1.1    Compare with the preceding complete source tree
 make book           Bind the manuscript and the complete ix system into one PDF
 make boot-book      Build the PDF and boot it as a read-only QEMU disk
+make book-book-simple  Boot the existing PDF directly in QEMU
 make first-book     Bind just the first machine and all the pages
 make test-book      Check both PDFs and boot them in QEMU
 make test-all       Check out, build, and boot every numbered checkpoint

@@ -4,11 +4,12 @@ DRIVER := $(TOOLS)/checkpoint.py
 AT ?= latest
 ACTION ?= run
 PYTHON ?= python3
+ZERO_OBJ ?= usr/obj
 JOBS ?= 1
 STAGES := $(foreach path,$(wildcard usr/sys/[0-9]*-*),$(firstword $(subst -, ,$(notdir $(path)))))
 CHAPTERS := $(patsubst %.0,%,$(filter %.0,$(STAGES)))
 .PHONY: $(STAGES) $(CHAPTERS) image run boot test iso install-test run-installed help list where diff clean test-all
-.PHONY: book first-book boot-book test-book
+.PHONY: book first-book boot-book book-book-simple test-book
 
 $(STAGES) $(CHAPTERS):
 	@$(PYTHON) $(DRIVER) $(ACTION) "$@"
@@ -32,6 +33,9 @@ book: first-book
 	@$(PYTHON) -B $(TOOLS)/bind.py ix
 boot-book: book
 	@$(PYTHON) -B $(TOOLS)/disk.py
+book-book-simple:
+	@qemu-system-x86_64 -cpu max -m 2G -nographic -no-reboot \
+		-drive file="$(ZERO_OBJ)/book/Zero-to-ix.pdf",if=virtio,format=raw,readonly=on
 test-book: book
 	@$(PYTHON) -B $(TOOLS)/test-book.py
 test-all:

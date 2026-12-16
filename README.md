@@ -26,6 +26,7 @@ Each numbered section gives you another machine you can boot. Follow a keystroke
 | `make first-book` | All the pages with the first machine in the boot sector |
 | `make book` | The full ix system in `usr/obj/book/Zero-to-ix.pdf` |
 | `make boot-book` | Build the book and boot that very PDF in QEMU |
+| `make book-book-simple` | Boot the existing PDF directly in QEMU |
 | `make test-book` | Read both PDFs, verify the A and exercise all twelve ports |
 
 ## Boot the book
