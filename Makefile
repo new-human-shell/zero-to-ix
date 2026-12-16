@@ -8,7 +8,7 @@ JOBS ?= 1
 STAGES := $(foreach path,$(wildcard usr/sys/[0-9]*-*),$(firstword $(subst -, ,$(notdir $(path)))))
 CHAPTERS := $(patsubst %.0,%,$(filter %.0,$(STAGES)))
 .PHONY: $(STAGES) $(CHAPTERS) image run boot test iso install-test run-installed help list where diff clean test-all
-.PHONY: book first-book boot-book boot-book2 boot-book3 test-book
+.PHONY: book first-book boot-book boot-book2 test-book
 
 $(STAGES) $(CHAPTERS):
 	@$(PYTHON) $(DRIVER) $(ACTION) "$@"
@@ -30,16 +30,14 @@ first-book:
 book: first-book
 	@$(PYTHON) $(DRIVER) iso latest
 	@$(PYTHON) -B $(TOOLS)/bind.py ix
-boot-book:
-	# the pdf is also boot sector, using the
-	# file format polyglot trick from PoC||GTFO
-	qemu-system-x86_64 -drive file=zero-to-ix.pdf
-boot-book2:
-	@qemu-system-x86_64 -cpu max -m 2G -nographic -no-reboot \
-		-drive file=zero-to-ix.pdf,if=virtio,format=raw,readonly=on
-boot-book3: book
-	@$(PYTHON) -B $(TOOLS)/disk.py
 test-book: book
 	@$(PYTHON) -B $(TOOLS)/test-book.py
 test-all:
 	@$(PYTHON) $(TOOLS)/replay.py --jobs "$(JOBS)"
+boot-book:
+	# the pdf is also boot sector, using the
+	# file format polyglot trick from PoC||GTFO
+	qemu-system-x86_64 -cpu max -m 2G -nographic -no-reboot \
+		-drive file=zero-to-ix.pdf # ,if=virtio,format=raw,readonly=on
+boot-book2: book
+	@$(PYTHON) -B $(TOOLS)/disk.py
