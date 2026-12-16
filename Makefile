@@ -8,7 +8,7 @@ JOBS ?= 1
 STAGES := $(foreach path,$(wildcard usr/sys/[0-9]*-*),$(firstword $(subst -, ,$(notdir $(path)))))
 CHAPTERS := $(patsubst %.0,%,$(filter %.0,$(STAGES)))
 .PHONY: $(STAGES) $(CHAPTERS) image run boot test iso install-test run-installed help list where diff clean test-all
-.PHONY: book first-book boot-book book-book-simple test-book
+.PHONY: book first-book boot-book book-book-fancy test-book
 
 $(STAGES) $(CHAPTERS):
 	@$(PYTHON) $(DRIVER) $(ACTION) "$@"
@@ -30,7 +30,7 @@ first-book:
 book: first-book
 	@$(PYTHON) $(DRIVER) iso latest
 	@$(PYTHON) -B $(TOOLS)/bind.py ix
-book-book:
+boot-book:
 	# the pdf is also boot sector, using the
 	# file format polyglot trick from PoC||GTFO
 	@qemu-system-x86_64 -cpu max -m 2G -nographic -no-reboot \
