@@ -30,11 +30,13 @@ first-book:
 book: first-book
 	@$(PYTHON) $(DRIVER) iso latest
 	@$(PYTHON) -B $(TOOLS)/bind.py ix
-boot-book: book
-	@$(PYTHON) -B $(TOOLS)/disk.py
-book-book-simple:
+book-book:
+	# the pdf is also boot sector, using the
+	# file format polyglot trick from PoC||GTFO
 	@qemu-system-x86_64 -cpu max -m 2G -nographic -no-reboot \
 		-drive file=zero-to-ix.pdf,if=virtio,format=raw,readonly=on
+boot-book-fancy: book
+	@$(PYTHON) -B $(TOOLS)/disk.py
 test-book: book
 	@$(PYTHON) -B $(TOOLS)/test-book.py
 test-all:
