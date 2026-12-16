@@ -72,6 +72,7 @@ def main():
     table = catalog()
     if args.action == "help":
         print("""make                Boot the newest checkpoint in this checkout
+make boot           Same as make run (use AT=VERSION to choose a checkpoint)
 make list           Show the versions and titles
 make 0.0            Boot the first letter
 make 1              Boot 1.0, the last machine of chapter 0
@@ -81,7 +82,7 @@ make image AT=1.1   Build without starting an interactive guest
 make where AT=1.1   Print the source directory for ordinary diff or an editor
 make diff AT=1.1    Compare with the preceding complete source tree
 make book           Typeset the manuscript through this commit
-make test-all       Check out, build, and boot every commit through HEAD
+make test-all       Check out, build, and boot every numbered checkpoint
 make iso            Build the installation media at the end of the book""")
         return 0
     if args.action == "list":
@@ -117,6 +118,13 @@ make iso            Build the installation media at the end of the book""")
         env.pop("MAKEFLAGS", None)
         env.pop("MFLAGS", None)
         print(f'{version}  {table[version]["title"]}\n{source.relative_to(ROOT)}', flush=True)
+        if (tree / "media.py").is_file() and Path("/etc/NIXOS").exists() and "IX_HOST_TOOLS" not in env:
+            tools = obj / "installer-tools"
+            subprocess.run(["nix-build", BOOK / "tools/installer.nix", "-o", tools],
+                           check=True, stdout=subprocess.DEVNULL)
+            env["IX_HOST_TOOLS"] = str(tools)
+            env["PATH"] += os.pathsep + str(tools / "bin")
+            env.setdefault("OVMF", str(tools / "OVMF"))
         return subprocess.run(["make", "--no-print-directory", args.action], cwd=tree, env=env).returncode
 
 if __name__ == "__main__":

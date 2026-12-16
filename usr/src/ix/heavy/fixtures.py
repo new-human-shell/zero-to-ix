@@ -11,7 +11,8 @@ def install(package,output):
     shutil.copy2(source/(package+'.sh'),dest/(package+'.sh'))
     if package=='codex':
         binary=output/'bin/ix-loopback';binary.parent.mkdir(parents=True,exist_ok=True)
-        subprocess.run(['cc','-std=gnu11','-Os','-Wall','-Wextra','-static','-s',source/'loopback.c','-o',binary],check=True)
+        cc = shutil.which('musl-gcc') or 'cc'
+        subprocess.run([cc,'-std=gnu11','-Os','-Wall','-Wextra','-static','-s',source/'loopback.c','-o',binary],check=True)
     elif package=='qemu':
         image=dest/'letter.img';subprocess.run(['nasm','-f','bin',source/'letter.asm','-o',image],check=True)
         with image.open('r+b') as f:f.truncate(1474560)

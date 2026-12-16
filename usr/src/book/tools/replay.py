@@ -81,8 +81,11 @@ def main():
         for c in commits:
             version=git("show","-s","--format=%s",c).partition(":")[0]
             if not all(s.isdigit() for s in version.split(".")) or version.count(".")!=1:
-                p.error("unexpected non-checkpoint commit "+c)
+                # Maintenance commits don't introduce a numbered machine.
+                continue
             jobs.append((c,version,out,tmp,a.timeout))
+        if not jobs:
+            p.error("no numbered checkpoints through "+a.through)
         results=[]
         with ThreadPoolExecutor(max_workers=a.jobs) as pool:
             for r in pool.map(visit,jobs):

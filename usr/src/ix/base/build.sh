@@ -7,7 +7,6 @@ store=$(realpath -m "${IX_SOURCES:-$work/downloads}")
 ix=$work/ix
 host=$work/host-musl
 export IX=$ix JOBS=${JOBS:-4}
-export PATH="$host/bin:$PATH"
 mkdir -p "$work" "$store"
 fetch() { python3 "$here/fetch.py" "$store" "$@"; }
 extract() {
@@ -29,6 +28,9 @@ tree() {
   if [[ ! -d $dir ]]; then extract "$store/$file" "$dir"; fi
 }
 build_host() {
+  # Prefer a native musl toolchain, including on hosts with a wrapped gcc.
+  if command -v musl-gcc >/dev/null; then return; fi
+  export PATH="$host/bin:$PATH"
   tree musl musl.tgz
   [[ ! -x $host/bin/musl-gcc ]] || return 0
   mkdir -p "$work/host-obj" "$host"

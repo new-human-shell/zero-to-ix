@@ -4,7 +4,7 @@ From the repository root, run `make list` to see the available numbered machines
 
 To read a change, run `make diff AT=2.1`, or pass the paths from two `make where` commands to ordinary `diff -ru`. Edit the snapshot under `usr/sys` and issue the same make command to rebuild it. The wrapper copies the selected snapshot into `usr/obj/VERSION/work` and builds there. It discards that copy when the source changes. `make clean AT=2.1` discards only that version's products.
 
-The repository's teaching history is linear. The commit subject and lightweight tag both begin with the printed number. From a clean checkout, `make test-all JOBS=2` checks out every ancestor independently, runs its current default test, and saves outputs under `usr/obj/replay`. Each .0 checkout repeats its preceding machine. New source lives in a new directory and is directly comparable with earlier versions even without Git. `git switch --detach 5.1` also restores the manuscript as of that section.
+The repository's teaching history is linear. Each checkpoint's commit subject and lightweight tag begin with the printed number. From a clean checkout, `make test-all JOBS=2` checks out every numbered commit independently, runs its original default test, and saves outputs under `usr/obj/replay`. Each .0 checkout repeats its preceding machine. New source lives in a new directory and is directly comparable with earlier versions even without Git. `git switch --detach 5.1` also restores the manuscript as of that section.
 
 ## Host tools
 
@@ -14,6 +14,8 @@ Use an x86-64 GNU/Linux host with Python 3.11 or later. On Debian-family hosts t
       qemu-utils qemu-user ovmf genisoimage curl ca-certificates cpio xz-utils zstd gzip \
       bzip2 dpkg-dev patch pkg-config rsync mtools xorriso squashfs-tools busybox-static \
       fdisk util-linux dosfstools e2fsprogs mawk dash mount coreutils findutils tar
+
+On NixOS the installer checkpoints use `nix-build` with `<nixpkgs>` to supply the media tools, static BusyBox, musl compiler and UEFI firmware. See [installer.nix](tools/installer.nix). You still need the usual build tools, Python, NASM and QEMU on your path. An installed `musl-gcc` takes precedence. Set `IX_HOST_TOOLS` to use your own installer tool prefix instead, and `OVMF` to select firmware for disk tests.
 
 The 1991 checkpoints fetch checksum-pinned compiler or development-disk inputs on first use. Keep `JWBOOK_CACHE` between runs. TCG works without KVM. The jwnix EFI checkpoint needs a system firmware build with `OVMF_CODE_4M.fd` and `OVMF_VARS_4M.fd` in the same directory. Set `OVMF` to that directory when it differs from `/usr/share/OVMF`.
 

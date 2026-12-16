@@ -98,11 +98,15 @@ def build_initrd(out, prefix, env, live_only=False):
                     continue
                 path = Path(m[1])
                 soname = path.name
-                if "ld-linux" in soname:
+                if path.is_relative_to("/nix/store"):
+                    # Preserve absolute RPATHs and the interpreter name before ldd's "=>".
+                    requested = Path(line.split()[0])
+                    target = root / (requested if requested.is_absolute() else path).relative_to("/")
+                elif "ld-linux" in soname:
                     target = root / "lib64" / soname
                 else:
                     target = root / "lib" / soname
-                target.parent.mkdir(exist_ok=True)
+                target.parent.mkdir(parents=True, exist_ok=True)
                 if not target.exists():
                     shutil.copy2(path, target)
         config = prefix / "etc/mke2fs.conf"
