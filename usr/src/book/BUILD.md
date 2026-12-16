@@ -22,6 +22,32 @@ The 1991 checkpoints fetch checksum-pinned compiler or development-disk inputs o
 For the book, install LuaLaTeX plus the font and layout packages. A typical Debian installation is:
 
     sudo apt install texlive-luatex texlive-latex-extra texlive-fonts-recommended fonts-freefont-ttf fonts-dejavu-core
-    make book
+    make first-book
 
-The result is `usr/obj/book/Zero-to-ix.pdf`. To use a different LuaLaTeX executable set `LUALATEX`. The lesson sources are in `usr/src/book/lessons/`. Each source listing reads numbered lines directly from its actual snapshot. Set the listing's speaker to A for Jason, B for historical source or C for newly generated code. The default ink for bare TeX is black.
+This makes the small edition with Python, Make, NASM and LuaLaTeX. To use a different LuaLaTeX executable set `LUALATEX`. The lesson sources are in `usr/src/book/lessons/`. Each source listing reads numbered lines directly from its actual snapshot. Set the listing's speaker to A for Jason, B for historical source or C for newly generated code. The default ink for bare TeX is black.
+
+## Boot a PDF
+
+`make book` makes both editions in `usr/obj/book`. The full build also needs the [ix build tools](../ix/BUILD.md) and the installer tools above. Allow about half a GiB for the finished book in addition to the installer and its caches. The PDF includes the live system, the installer, the upstream archives and a copy of the book sources. In a Git checkout it takes your working copies of tracked files and the manuscript and boot sources under `usr/src/book`. Use a clean tree for public copies.
+
+`make boot-book` builds the book and opens the full edition in the current terminal. With just the PDF and QEMU, run this in the directory containing the file.
+
+    qemu-system-x86_64 -cpu max -m 2048 -no-reboot -nographic \
+      -drive file=Zero-to-ix.pdf,if=virtio,format=raw,readonly=on
+
+Leave the serial entry selected for a live ix shell. The PDF is the only disk. Linux reads the original SquashFS and layers your changes over it in RAM. Try `head -c 8 /Zero-to-ix.pdf`, `cat /usr/src/linux/init/main.c` and `sh /book/tinycc.sh`. Type `exit` to quit. The installer entries open the chapter 12 environment. Use `make iso` for ordinary installation media.
+
+`make first-book` builds the web edition without downloading ix. Boot it in a window and look in the upper left corner.
+
+    qemu-system-i386 -snapshot -drive file=Zero-to-ix-0.0.pdf,format=raw
+
+### The first thirteen bytes
+
+    head -c 13 Zero-to-ix.pdf | ndisasm -b 16 -
+    qpdf --show-object=trailer Zero-to-ix.pdf
+
+[cover.asm](boot/cover.asm) starts with a PDF version line that executes as five instructions in 16-bit mode. The next two bytes jump past the PDF stream declaration. In the small edition NASM includes the actual 0.0 program there. For the full edition [disk.py](tools/disk.py) adds the live menu to a private copy of the last installer and runs its pinned Limine BIOS installer. [bind.py](tools/bind.py) reads the original short jump to find Limine's entry point. It uses only the space ahead of that point for the PDF header. The disk signature stays at bytes 510 and 511.
+
+The trailer's `/IxDisk` reference identifies the uncompressed stream. Its length covers everything from the jump destination through the last byte of the disk image. The typeset pages follow it. Their object numbers stay the same and the binder adjusts the byte offsets in LuaLaTeX's cross-reference table. Saving the PDF through a reader or optimizer can rewrite the first sector. Keep the original to boot.
+
+Install `qpdf` and `poppler-utils` for `make test-book`. It compares both PDFs with the typeset text, checks the disk stream, boots the web edition through the first lesson's VGA and CPU checks, and runs `/book/verify-installed.sh` in the full edition. See `usr/obj/book/boot.log` for the serial transcript and `usr/obj/book/xorriso.log` for the ISO build. Set `ZERO_OBJ` to move the output tree and `QEMU64` to choose a different x86-64 emulator.

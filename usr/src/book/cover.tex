@@ -1,0 +1,16 @@
+\Front{sector}{Read the first sector}\phantomsection\label{cover}
+\Body{Here's a small problem with putting a computer in a book. The PDF reader would like the file to start with \texttt{\%PDF-1.7}. The processor would like it to start with an instruction.}
+\Body{What's the first instruction?}
+\RunLine{head -c 13 Zero-to-ix.pdf | ndisasm -b 16 -}
+\Body{The percent sign is hexadecimal 25. In 16-bit mode, that tells the processor to AND the next two bytes with AX. The next two bytes are P and D. By the time we get to the second percent sign we've executed five instructions. We've left DL alone. That's where the BIOS told us which disk to read.}
+\Credit{The front cover. \Inline{usr/src/book/boot/cover.asm}, 1–11.}
+\Lines[C]{repository}{usr/src/book/boot/cover.asm}{1}{11}
+\Body{The PDF reader takes the jump for part of a comment. The processor takes the jump. Where does it land? Right after \Inline{stream}. A PDF stream can hold arbitrary bytes. We told the reader how many to skip.}
+\Body{In the full edition the stream holds the rest of the boot sector, Linux, the filesystem and the sources. The jump lands on Limine. From the directory containing the PDF, try this.}
+\RunLine{qemu-system-x86\_64 -cpu max -m 2048 -nographic -no-reboot \textbackslash}
+\RunLine{\quad -drive file=Zero-to-ix.pdf,if=virtio,format=raw,readonly=on}
+\Body{Let the first entry boot. Look in \Inline{/usr/src/zero-to-ix} for the source of this page. Type \Inline{exit} when you're done. Your changes disappear with the contents of RAM.}
+\Body{The little edition on the website has the same pages. Its jump lands on the program in 0.0. Save it as \Inline{zero-to-ix.pdf} and try this instead.}
+\RunLine{qemu-system-i386 -snapshot -drive file=zero-to-ix.pdf,format=raw}
+\AtKeys{There's our A. Change it in \Inline{usr/sys/0.0-one-cell/boot.asm} and run \Inline{make first-book}. Look at the listing in 0.0. Now boot the new PDF.}
+\Borrow{Ange Albertini, \href{https://poc.filcab.net/pocorgtfo02.pdf\#page=21}{“This OS is also a PDF,”} PoC\textbar\textbar GTFO 0x02, §8.}

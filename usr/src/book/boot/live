@@ -1,0 +1,33 @@
+#!/bin/sh
+# A second initramfs gives the book its own entry point. /init still installs ix.
+set -eu
+export PATH=/bin
+mount -t devtmpfs dev /dev
+exec </dev/console >/dev/console 2>&1
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+
+for i in 1 2 3 4 5; do
+    for disk in /dev/vd? /dev/sd? /dev/sr? /dev/nvme?n?; do
+        [ -b "$disk" ] || continue
+        mount -t iso9660 -o ro "$disk" /cd 2>/dev/null || continue
+        [ ! -f /cd/live.gz ] || break 2
+        umount /cd
+    done
+    sleep 1
+done
+if [ ! -f /cd/live.gz ]; then
+    echo 'Cannot find the book. Type exit to stop.'
+    exec sh
+fi
+
+# Read both the lessons and ix from the book. Keep all edits in RAM.
+losetup -r /dev/loop0 /cd/system.sfs
+mount -t squashfs -o ro /dev/loop0 /payload
+mount -t tmpfs tmpfs /tmp
+mkdir /tmp/edits /tmp/work /ix
+mount -t overlay overlay -o lowerdir=/cd/pages:/payload,upperdir=/tmp/edits,workdir=/tmp/work /ix
+ln -s "$disk" /ix/Zero-to-ix.pdf
+echo 'The book is /Zero-to-ix.pdf. Try head -c 8 /Zero-to-ix.pdf'
+echo 'Read the source in /usr/src/zero-to-ix. Changes live in RAM until you exit.'
+exec switch_root /ix /init
