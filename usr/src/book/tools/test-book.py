@@ -5,7 +5,7 @@ import runpy
 import subprocess
 
 from checkpoint import catalog, select, snapshot
-from disk import PDF, command
+from disk import OUT, PDF, PRINT, SMALL, command
 
 
 def text(pdf):
@@ -47,12 +47,13 @@ def ix():
     table = catalog()
     latest = snapshot(table[select(table, "latest")])
     test = runpy.run_path(str(latest / "test.py"))
-    guest = test["Guest"](command(), PDF.with_name("boot.log"), 900)
+    guest = test["Guest"](command(), OUT / "boot.log", 900)
     try:
         guest.until("ix # ")
         guest.enter("head -c 8 /zero-to-ix.pdf; echo")
         guest.until(r"^%PDF-1\.7\r?\n")
-        test["enter_checked"](guest, "cd /usr/src/zero-to-ix && test -s usr/sys/0.0-one-cell/boot.asm && "
+        test["enter_checked"](guest, "cd /usr/src/zero-to-ix && test ! -e zero-to-ix.pdf && "
+                              "test -s usr/sys/0.0-one-cell/boot.asm && "
                               "test -x usr/src/ix/port/src/sys/toybox/build && cmp /etc/ix-ports etc/ix-ports && "
                               "echo hello > README.md && grep -qx hello README.md && cd /root", "BOOK-OK")
         guest.enter("sh /book/verify-installed.sh")
@@ -65,8 +66,7 @@ def ix():
 
 
 if __name__ == "__main__":
-    original = text(PDF.parent / "print" / PDF.name)
-    small = PDF.with_name("zero-to-ix-0.0.pdf")
-    letter(small, read(small, original))
+    original = text(PRINT)
+    letter(SMALL, read(SMALL, original))
     read(PDF, original)
     ix()

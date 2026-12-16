@@ -28,9 +28,9 @@ This makes the small edition with Python, Make, NASM and LuaLaTeX. To use a diff
 
 ## Boot a PDF
 
-`make book` makes both editions in `usr/obj/book`. The full build also needs the [ix build tools](../ix/BUILD.md) and the installer tools above. Allow about half a GiB for the finished book in addition to the installer and its caches. The PDF includes the live system, the installer, the upstream archives and a copy of the book sources. In a Git checkout it takes your working copies of tracked files and the manuscript and boot sources under `usr/src/book`. Use a clean tree for public copies.
+`make book` writes `zero-to-ix.pdf` beside the repository’s Makefile. The small edition and intermediate files live in `usr/obj/book`. The full build also needs the [ix build tools](../ix/BUILD.md) and the installer tools above. Allow about half a GiB for the finished book in addition to the installer and its caches. The PDF includes the live system, the installer, the upstream archives and a copy of the book sources. In a Git checkout it takes your working copies of tracked files and the manuscript and boot sources under `usr/src/book`. Use a clean tree for public copies.
 
-`make boot-book` builds the book and opens the full edition in the current terminal. With just the PDF and QEMU, run this in the directory containing the file.
+`make boot-book` builds the book and opens the full edition in the current terminal. Use `make book-book-simple` to boot the existing file directly. With just the PDF and QEMU, run this in the directory containing the file.
 
     qemu-system-x86_64 -cpu max -m 2048 -no-reboot -nographic \
       -drive file=zero-to-ix.pdf,if=virtio,format=raw,readonly=on
@@ -39,7 +39,7 @@ Leave the serial entry selected for a live ix shell. The PDF is the only disk. L
 
 `make first-book` builds the web edition without downloading ix. Boot it in a window and look in the upper left corner.
 
-    qemu-system-i386 -snapshot -drive file=zero-to-ix-0.0.pdf,format=raw
+    qemu-system-i386 -snapshot -drive file=usr/obj/book/zero-to-ix-0.0.pdf,format=raw
 
 ### The first thirteen bytes
 
@@ -50,4 +50,4 @@ Leave the serial entry selected for a live ix shell. The PDF is the only disk. L
 
 The trailer's `/IxDisk` reference identifies the uncompressed stream. Its length covers everything from the jump destination through the last byte of the disk image. The typeset pages follow it. Their object numbers stay the same and the binder adjusts the byte offsets in LuaLaTeX's cross-reference table. Saving the PDF through a reader or optimizer can rewrite the first sector. Keep the original to boot.
 
-Install `qpdf` and `poppler-utils` for `make test-book`. It compares both PDFs with the typeset text, checks the disk stream, boots the web edition through the first lesson's VGA and CPU checks, and runs `/book/verify-installed.sh` in the full edition. See `usr/obj/book/boot.log` for the serial transcript and `usr/obj/book/xorriso.log` for the ISO build. Set `ZERO_OBJ` to move the output tree and `QEMU64` to choose a different x86-64 emulator.
+Install `qpdf` and `poppler-utils` for `make test-book`. It compares both PDFs with the typeset text, checks the disk stream, boots the web edition through the first lesson's VGA and CPU checks, and runs `/book/verify-installed.sh` in the full edition. See `usr/obj/book/boot.log` for the serial transcript and `usr/obj/book/xorriso.log` for the ISO build. Set `ZERO_OBJ` to relocate the intermediate files and small edition and `QEMU64` to choose a different x86-64 emulator.

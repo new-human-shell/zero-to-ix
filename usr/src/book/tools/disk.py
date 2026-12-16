@@ -9,7 +9,10 @@ import sys
 
 from checkpoint import BOOK, ROOT, WORK, catalog, select, snapshot
 
-PDF = WORK / "book/zero-to-ix.pdf"
+PDF = ROOT / "zero-to-ix.pdf"
+OUT = WORK / "book"
+PRINT = OUT / "print" / PDF.name
+SMALL = OUT / "zero-to-ix-0.0.pdf"
 
 
 def source_tree(dest):
@@ -20,7 +23,7 @@ def source_tree(dest):
         files = {ROOT/os.fsdecode(name) for name in names.split(b"\0") if name}
         for pattern in ("*.tex", "lessons/*.tex", "tools/*.py", "boot/*"):
             files.update(BOOK.glob(pattern))
-        for source in sorted(files):
+        for source in sorted(files - {PDF}):
             if source.is_symlink() or source.is_file():
                 target = dest/source.relative_to(ROOT)
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -29,7 +32,7 @@ def source_tree(dest):
         # A source archive has no index. Leave the output tree behind.
         def ignore(directory, names):
             return [name for name in names if name in (".git", "obj", "__pycache__", "mnt")
-                    or Path(directory)/name == WORK]
+                    or Path(directory)/name in (WORK, PDF)]
         shutil.copytree(ROOT, dest, symlinks=True, ignore=ignore)
 
 
@@ -57,7 +60,7 @@ def build(disk):
     menu.write_text(settings + (BOOK/"boot/limine.conf").read_text() + slash + entries)
 
     source_tree(tmp/"source")
-    log = PDF.with_name("xorriso.log")
+    log = OUT / "xorriso.log"
     with log.open("wb") as diagnostics:
         result = subprocess.run([
             binary("xorriso", prefix), "-indev", obj/"ix.iso", "-outdev", disk,

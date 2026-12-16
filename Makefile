@@ -4,7 +4,6 @@ DRIVER := $(TOOLS)/checkpoint.py
 AT ?= latest
 ACTION ?= run
 PYTHON ?= python3
-ZERO_OBJ ?= usr/obj
 JOBS ?= 1
 STAGES := $(foreach path,$(wildcard usr/sys/[0-9]*-*),$(firstword $(subst -, ,$(notdir $(path)))))
 CHAPTERS := $(patsubst %.0,%,$(filter %.0,$(STAGES)))
@@ -35,7 +34,7 @@ boot-book: book
 	@$(PYTHON) -B $(TOOLS)/disk.py
 book-book-simple:
 	@qemu-system-x86_64 -cpu max -m 2G -nographic -no-reboot \
-		-drive file="$(ZERO_OBJ)/book/zero-to-ix.pdf",if=virtio,format=raw,readonly=on
+		-drive file=zero-to-ix.pdf,if=virtio,format=raw,readonly=on
 test-book: book
 	@$(PYTHON) -B $(TOOLS)/test-book.py
 test-all:

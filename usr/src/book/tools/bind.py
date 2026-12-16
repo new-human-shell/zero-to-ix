@@ -2,13 +2,13 @@
 """Put the disk in the first PDF stream without moving a single disk sector."""
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
 
-from checkpoint import BOOK, ROOT, WORK
-
-OUT = WORK / "book"
+from checkpoint import BOOK, ROOT
+from disk import OUT, PDF, PRINT, SMALL, build
 
 
 def cover(disk, number, first):
@@ -77,12 +77,11 @@ def bind(pages, disk, first):
 
 if __name__ == "__main__":
     first = sys.argv[1] == "first"
-    target = OUT / ("zero-to-ix-0.0.pdf" if first else "zero-to-ix.pdf")
+    target = SMALL if first else PDF
     with tempfile.TemporaryDirectory(dir=OUT) as folder:
         disk = Path(folder) / target.name
         if not first:
-            from disk import build
             build(disk)
-        bind((OUT/"print/zero-to-ix.pdf").read_bytes(), disk, first)
-        disk.replace(target)
+        bind(PRINT.read_bytes(), disk, first)
+        shutil.move(disk, target)
     print(target)
