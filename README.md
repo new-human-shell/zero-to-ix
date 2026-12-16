@@ -1,13 +1,13 @@
 # Zero to ιχ
 
-[Read the book (PDF)](https://old-world-code.org/zero-to-ix.pdf) · [Build guide](usr/src/book/BUILD.md) · [Installer guide](usr/src/book/INSTALL.md)
+[Read the book (PDF)](https://new-human-shell.org/zero-to-ix.pdf) · [Build guide](usr/src/book/BUILD.md) · [Installer guide](usr/src/book/INSTALL.md)
 
 The first computer in this book knows how to put an `A` in the top left corner of the screen. Here’s [the whole program](usr/sys/0.0-one-cell/boot.asm).
 
 On x86-64 Linux with Python 3.11+, GNU Make, NASM and QEMU for x86, try it.
 
 ```sh
-git clone https://github.com/old-world-code/zero-to-ix.git
+git clone https://github.com/new-human-shell/zero-to-ix.git
 cd zero-to-ix
 make 0.0
 ```
