@@ -1,8 +1,8 @@
 {
   "toybox": {
-    "filename": "box.tgz",
-    "url": "https://codeload.github.com/new-human-shell/box/tar.gz/dbe13569f12a2b7a54f56ab0df06fc084cb78679",
-    "sha256": "a59f584998938c43194c2f0adf6e92ca6793cf3e7ce08d0328ea98cc1046c7f5"
+    "filename": "toybox.tgz",
+    "url": "https://codeload.github.com/new-human-shell/toybox/tar.gz/dbe13569f12a2b7a54f56ab0df06fc084cb78679",
+    "sha256": "7927cb1869534f327cd87c16e9b988bdcbe4e505b2d51c9e0161c92a3d835159"
   },
   "musl": {
     "filename": "musl.tgz",

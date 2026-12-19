@@ -45,7 +45,7 @@ stage() {
   [[ ! -e $work/layers/$name ]] || return 0
   mkdir -p "$dir/src"
   case "$name" in
-    toybox) tree toybox box.tgz; build_host ;;
+    toybox) tree toybox toybox.tgz; build_host ;;
     musl) tree musl musl.tgz ;;
     tinycc) stage musl; tree tinycc tcc.tgz; build_host ;;
     cert) fetch cert; mkdir -p "$dir/src/tree"; cp "$store/cert.pem" "$dir/src/tree/.download" ;;
